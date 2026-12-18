@@ -5,16 +5,16 @@
 <h1 align="center">pi-zero</h1>
 
 <p align="center">
-  <strong>An ultra-tiny, lowest-RAM native coding agent for Linux x86-64 (12 KiB) &amp; Apple Silicon macOS (16 KiB), rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
+  <strong>An ultra-tiny, lowest-RAM native coding agent for Linux x86-64 (12 KiB) &amp; Apple Silicon macOS (32 KiB always-on daemon), rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/linux%20x86__64-12%2C150%20B-10B981?style=flat-square&logo=linux&logoColor=white" alt="Linux x86_64: 12,150 bytes" />
-  <img src="https://img.shields.io/badge/macOS%20arm64-16%2C800%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 16,800 bytes" />
+  <img src="https://img.shields.io/badge/macOS%20arm64-33%2C216%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 16,800 bytes" />
   <img src="https://img.shields.io/badge/RAM-24%E2%80%9356%20KiB%20RSS-10B981?style=flat-square" alt="RAM: 24-56 KiB RSS" />
   <img src="https://img.shields.io/badge/startup-0.457%20ms-38BDF8?style=flat-square" alt="Startup: 0.457 ms" />
   <img src="https://img.shields.io/badge/deps-0%20(no%20libc)-0F172A?style=flat-square" alt="Zero dynamic dependencies" />
-  <img src="https://img.shields.io/badge/tests-17%2F17%20passing-10B981?style=flat-square" alt="17/17 tests passing" />
+  <img src="https://img.shields.io/badge/tests-27%2F27%20passing-10B981?style=flat-square" alt="17/17 tests passing" />
   <img src="https://img.shields.io/badge/zerolang-v0.12.0-38BDF8?style=flat-square" alt="Zerolang v0.12.0" />
 </p>
 
@@ -42,18 +42,20 @@ Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@
 | 3-turn read/edit session peak RSS (`VmHWM`) | **56 KiB** | 127,188 KiB | **2,271× less RAM** |
 | 3-turn session latency (median of 5) | **1.890 ms** | 390.723 ms | **207× faster** |
 
-### Native Apple Silicon macOS (`darwin-arm64`) benchmarks
+### Native Apple Silicon macOS (`darwin-arm64` v0.2.0) benchmarks
 
-Measured natively on an M-series Mac (macOS 27.4, `arm64`) using the signed Mach-O ARM64 binary (`bin/pi-zero-darwin-arm64`) on the same 3-turn loopback read/edit workload:
+Measured natively on an M-series Mac (macOS 27.4, `arm64`) with HTTP/1.1 Keep-Alive, `TCP_NODELAY`, always-on `AF_UNIX` daemon mode, and `MADV_FREE_REUSABLE` idle RAM reclamation (`benchmarks/bench_mac_v2.py` + macOS `footprint`):
 
-| Metric | `pi-zero` (macOS Apple Silicon) |
-|---|---:|
-| Signed Mach-O ARM64 binary | **16,800 bytes** (16.4 KiB; 16,448 B unsigned) |
-| `--version` startup (median of 5) | **4.602 ms** |
-| `--version` peak RSS (`ru_maxrss`, incl. `dyld`/`libSystem`) | **1,440 KiB** (1.41 MiB) |
-| 3-turn read/edit session peak RSS | **1,520 KiB** (1.48 MiB; +80 KiB over idle) |
-| 3-turn read/edit session latency (median of 5) | **11.787 ms** |
-| Native Apple Silicon integration tests | **17/17 PASS** (`tests/TEST_DARWIN_ARM64.log`) |
+| Metric | `v0.1.0` (Mac) | `v0.2.0` (Mac) | Improvement |
+|---|---:|---:|---:|
+| Signed Mach-O ARM64 binary (`libSystem` only) | 16,800 B | **33,216 B** (32.4 KiB) | 2 × 16 KiB pages |
+| Cold `--version` startup (median of 10) | 4.602 ms | **3.838 ms** | **1.2× faster** |
+| 3-turn fresh CLI session (Keep-Alive + `TCP_NODELAY`) | 11.787 ms | **5.110 ms** | **2.3× faster** |
+| **3-turn always-on daemon (over `AF_UNIX` socket)** | 11.787 ms | **0.834 ms** (min `0.667 ms`) | **14.1× faster** |
+| TCP connections across 5 consecutive 3-turn prompts | 15 | **1** | **15× fewer handshakes** |
+| Always-on daemon idle CPU (`ps`) | — | **0.0% CPU** | Kernel sleep |
+| Always-on daemon idle physical footprint (`footprint`) | — | **1,120 KB** (1.09 MiB) | `144 KB` reclaimed via `MADV_FREE_REUSABLE` |
+| Apple Silicon verification suite | 17/17 | **27/27 PASS** (`tests/TEST_DARWIN_ARM64.log`) | 25 native + 2 emulator traces |
 
 > [!NOTE]
 > The measured native read/edit session uses direct Linux loopback sockets and launches **zero subprocesses**. Invoking the `bash` tool or remote HTTPS via `curl` adds the child process's memory while it runs.
@@ -64,12 +66,12 @@ Measured natively on an M-series Mac (macOS 27.4, `arm64`) using the signed Mach
 
 ### Requirements
 - **Linux `x86_64`:** Static PIE ELF64 (`bin/pi-zero`, 12,150 B) — no libc or dynamic loader needed for local loopback HTTP + file tools.
-- **macOS Apple Silicon (`arm64` / M-series):** Native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 16,800 B) — links only `/usr/lib/libSystem.B.dylib` (for `dyld` loading) with direct XNU `svc #0x80` syscalls and zero external libraries.
+- **macOS Apple Silicon (`arm64` / M-series):** Native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 33,216 B) — links only `/usr/lib/libSystem.B.dylib` (for `dyld` loading) with direct XNU `svc #0x80` syscalls and zero external libraries.
 - **Optional runtime helpers:** `/bin/bash` + `/usr/bin/timeout` (for the `bash` tool) and `/usr/bin/curl` (for remote HTTPS / authenticated endpoints).
 
 ### Option 1: One-line installer (Linux x86-64 & Apple Silicon macOS)
 
-Auto-detects your OS/architecture, downloads the matching prebuilt binary, verifies its SHA-256 (Linux: `c80f5a16...`; macOS arm64: `95ab6b46...`), verifies the macOS code signature, and installs it to `~/.local/bin/pi-zero`:
+Auto-detects your OS/architecture, downloads the matching prebuilt binary, verifies its SHA-256 (Linux: `c80f5a16...`; macOS arm64: `9b6949f8...`), verifies the macOS code signature, and installs it to `~/.local/bin/pi-zero`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/TeddyJubu/pi-zero/main/install.sh | sh
@@ -155,6 +157,27 @@ pi-zero -p \
   "Inspect src/tools.0 and explain how exact-match edit works."
 ```
 
+### 3. Always-On Mac Daemon Mode (`darwin-arm64` v0.2.0)
+
+Keep a single `pi-zero` process asleep in the macOS kernel at **0.0% CPU** and **~1.1 MiB physical footprint** (`MADV_FREE_REUSABLE` reclaims scratch pages between prompts), answering multi-turn prompts in **0.83 ms** over a private Unix socket while reusing warm HTTP/1.1 & HTTPS connections:
+
+```sh
+# Start the always-on daemon on a private Unix socket
+mkdir -p -m 700 ~/.pi-zero
+pi-zero --daemon   --socket ~/.pi-zero/agent.sock   --api-url http://127.0.0.1:8080/v1/chat/completions   --model local
+
+# Send prompts instantly from any shell or script
+pi-zero --client --socket ~/.pi-zero/agent.sock "Read README.md and summarize it."
+
+# Optional: build the lazy persistent HTTP/2+TLS worker (30s idle auto-exit)
+make build-https-worker
+
+# Optional: install as a macOS LaunchAgent (persistent or launchd on-demand)
+./macos/install-agent.sh
+```
+
+See [`docs/MACOS_DAEMON.md`](docs/MACOS_DAEMON.md) and [`docs/OPTIMIZATION_RESEARCH.md`](docs/OPTIMIZATION_RESEARCH.md) for the full architecture, `launchd` plists (`macos/com.pi-zero.agent.plist`, `macos/com.pi-zero.ondemand.plist`), and security details.
+
 ### CLI Flags & Environment Variables
 
 | Flag / Env | Default | Description |
@@ -165,6 +188,9 @@ pi-zero -p \
 | `--system TEXT` | Built-in Pi prompt | Replace the default coding-assistant system prompt |
 | `--max-turns N` | `10` | Maximum model requests per user prompt |
 | `--json` | off | Emit one JSONL assistant message per line (including tool calls) |
+| `--daemon` | off | *(macOS arm64)* Serve prompts over a Unix socket (`0%` idle CPU + `MADV_FREE_REUSABLE`) |
+| `--client` | off | *(macOS arm64)* Send one prompt (arg or stdin) to a running `--daemon` |
+| `--socket PATH` | `/tmp/pi-zero.sock` | *(macOS arm64)* Unix domain socket path for `--daemon` / `--client` |
 | `--version` | — | Print `pi-zero 0.1.0` and exit |
 | `--help` | — | Print usage summary and exit |
 | `--` | — | End option parsing (use before prompts beginning with `-`) |

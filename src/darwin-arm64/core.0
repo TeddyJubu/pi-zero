@@ -24,6 +24,16 @@ c0035fd6                          ; ret
 ; Copy x8 bytes forward; return end of destination in x6.
 copy:
 e70308aa                          ; mov x7, x8
+; Never overread at a page edge. Bulk path also handles forward compaction.
+ff4000f1                          ; cmp x7, #16
+03000054 @core_tail               ; b.lo core_tail
+core_bulk:
+6005c13c                          ; ldr q0, [x11], #16
+8005813c                          ; str q0, [x12], #16
+e74000d1                          ; sub x7, x7, #16
+ff4000f1                          ; cmp x7, #16
+02000054 @core_bulk               ; b.hs core_bulk
+core_tail:
 070000b4 @core_copy_done          ; cbz x7, core_copy_done
 core_copy_next:
 79154038                          ; ldrb w25, [x11], #1
@@ -67,6 +77,9 @@ fail:
 4b008052                          ; mov w11, #2
 00000094 @line                    ; bl line
 io_bad:
+1b000010 @daemon_peer             ; adr x27, daemon_peer
+660340b9                          ; ldr w6, [x27]
+06000035 @daemon_finish           ; cbnz w6, daemon_finish
 2c008052                          ; mov w12, #1
 e0030caa                          ; mov x0, x12
 300080d2                          ; mov x16, #1
@@ -86,6 +99,13 @@ ec0319aa                          ; mov x12, x25
 out:
 1e8f1ff8                          ; str x30, [x24, #-8]!
 out_body:
+; For a daemon request, route stdout and diagnostics directly to the peer.
+1b000010 @daemon_peer             ; adr x27, daemon_peer
+660340b9                          ; ldr w6, [x27]
+df000071                          ; cmp w6, #0
+c6040051                          ; sub w6, w6, #1
+cc108c1a                          ; csel w12, w6, w12, ne
+out_write:
 080000b4 @out_done                ; cbz x8, out_done
 e0030caa                          ; mov x0, x12
 e1030baa                          ; mov x1, x11
@@ -94,12 +114,12 @@ e20308aa                          ; mov x2, x8
 011000d4                          ; svc #0x80
 063480da                          ; cneg x6, x0, hs
 df1000b1                          ; cmn x6, #4
-00000054 @out_body                ; b.eq out_body
+00000054 @out_write               ; b.eq out_write
 df0000f1                          ; cmp x6, #0
 0d000054 @io_bad                  ; b.le io_bad
 6b0106ab                          ; adds x11, x11, x6
 080106eb                          ; subs x8, x8, x6
-00000014 @out_body                ; b out_body
+00000014 @out_write               ; b out_write
 out_done:
 1e8740f8                          ; ldr x30, [x24], #8
 c0035fd6                          ; ret
@@ -109,8 +129,8 @@ putc:
 putc_body:
 1b000010 @cursor                  ; adr x27, cursor
 660340f8                          ; ldur x6, [x27]
-08000090 @body_end                ; adrp x8, body_end
-08010091 @body_end                ; add x8, x8, body_end
+08000090 @body                    ; adrp x8, body
+08015091                          ; add x8, x8, #0x400, lsl #12
 df0008eb                          ; cmp x6, x8
 02000054 @full                    ; b.hs full
 cc140038                          ; strb w12, [x6], #1
@@ -180,7 +200,7 @@ e9030caa                          ; mov x9, x12
 1b000010 @cursor                  ; adr x27, cursor
 660340f8                          ; ldur x6, [x27]
 060000b5 @user                    ; cbnz x6, user
-06000010 @body                    ; adr x6, body
+06000090 @body                    ; adrp x6, body
 1b000010 @cursor                  ; adr x27, cursor
 660300f8                          ; stur x6, [x27]
 0c000010 @prefix                  ; adr x12, prefix
@@ -217,7 +237,7 @@ b9ab8f52                          ; mov w25, #0x7d5d
 d90000b8                          ; stur w25, [x6]
 1b000010 @url                     ; adr x27, url
 6c0340f8                          ; ldur x12, [x27]
-0b000010 @body                    ; adr x11, body
+0b000090 @body                    ; adrp x11, body
 00000094 @sendrequest             ; bl sendrequest
 060000b5 @received                ; cbnz x6, received
 0c000010 @err_post                ; adr x12, err_post
@@ -308,7 +328,6 @@ ec0309aa                          ; mov x12, x9
 0b000010 @id                      ; adr x11, id
 00000094 @required                ; bl required
 0b000090 @scratch                 ; adrp x11, scratch
-6b010091 @scratch                 ; add x11, x11, scratch
 08008252                          ; mov w8, #0x1000
 00000094 @unpack                  ; bl unpack
 00000094 @quote                   ; bl quote
@@ -327,7 +346,6 @@ ec0309aa                          ; mov x12, x9
 0b000010 @arguments               ; adr x11, arguments
 00000094 @required                ; bl required
 0b000090 @scratch                 ; adrp x11, scratch
-6b010091 @scratch                 ; add x11, x11, scratch
 28008052                          ; mov w8, #1
 0804a072                          ; movk w8, #0x20, lsl #16
 00000094 @unpack                  ; bl unpack
@@ -350,7 +368,6 @@ ec0314aa                          ; mov x12, x20
 0b000010 @content                 ; adr x11, content
 00000094 @required                ; bl required
 0b000090 @scratch                 ; adrp x11, scratch
-6b010091 @scratch                 ; add x11, x11, scratch
 28008052                          ; mov w8, #1
 0804a072                          ; movk w8, #0x20, lsl #16
 00000094 @unpack                  ; bl unpack
@@ -367,10 +384,15 @@ answered:
 098740f8                          ; ldr x9, [x24], #8
 1e8740f8                          ; ldr x30, [x24], #8
 c0035fd6                          ; ret
+; TX headroom doubles as RX staging after send. The linker asserts adjacency.
+.align 16384
+http_io:
+.buf 16384
+; Keep the 4-byte temporary JSON suffix in the same cold allocation.
+.align 16384
 body:
-.buf 4194304
-body_end:
-.buf 4
+.buf 4194308
+.align 16384
 scratch:
 .buf 2097153
 lf:

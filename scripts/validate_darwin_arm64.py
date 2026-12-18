@@ -89,7 +89,7 @@ def _layout(image):
     linkedit_addr = data_addr + data_vm_size
     _require(linkedit_addr + PAGE <= 1 << 64, "segment VM range overflows")
     _require(data == _segment(b"__DATA", data_addr, data_vm_size, 0, 0, 3, 1) +
-             _section(b"__bss", b"__DATA", data_addr, bss_size, 0, 4, 1),
+             _section(b"__bss", b"__DATA", data_addr, bss_size, 0, 14, 1),
              "unexpected __DATA or __bss fields")
 
     expect(0x19, _segment(b"__LINKEDIT", linkedit_addr, PAGE, text_vm_size,
@@ -156,6 +156,7 @@ def validate(path):
     code_addr, code_size, text_size, bss_size = _layout(image)
     branches = _validate_code(image, code_addr, code_size)
     print(f"{path}: valid ARM64 Mach-O ({len(image):,} bytes, 12 load commands, 16 KiB pages)")
+    print(f"  LC_MAIN entryoff={ENTRY:#x}; sole LC_LOAD_DYLIB: /usr/lib/libSystem.B.dylib")
     print(f"  __TEXT: {text_size:,} bytes; __bss: {bss_size:,} bytes; __LINKEDIT: 64 bytes")
     print(f"  Capstone: {code_size // 4:,} instructions, {branches:,} direct branches; "
           "no invalid instructions or bad direct branch targets")

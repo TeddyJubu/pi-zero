@@ -56,3 +56,22 @@ Measured natively on Apple Silicon (`arm64-apple-darwin27.4.0`, macOS 27.4) agai
 | 3-turn read/edit session latency (median of 5) | **11.787 ms** |
 | 3-turn read/edit session peak RSS (`ru_maxrss`) | **1,520 KiB** (1.48 MiB; +80 KiB over idle) |
 | Native Apple Silicon integration suite (`tests/TEST_DARWIN_ARM64.log`) | **17/17 PASS** (2.369 s) |
+
+## Apple Silicon macOS `v0.2.0` (HTTP/1.1 Keep-Alive, `TCP_NODELAY`, Always-On Daemon & `MADV_FREE_REUSABLE`)
+
+Measured natively on Apple Silicon (`arm64-apple-darwin27.4.0`, macOS 27.4) against the signed 33,216-byte Mach-O 64-bit ARM64 `v0.2.0` binary (`bin/pi-zero-darwin-arm64`, `sha256: 9b6949f8cb6ded40a88455d50684e45d134fb45b8caa2ed1c0a9de7f50cf35c4`, 32,832 B unsigned) across 10 runs via `benchmarks/bench_mac_v2.py`, `ps`, and macOS `footprint`:
+
+| Metric | `v0.1.0` (Mac) | `v0.2.0` (Mac) | Delta |
+|---|---:|---:|---:|
+| Signed Mach-O ARM64 binary (`libSystem` only) | 16,800 B | **33,216 B** | +16 KiB (2 pages; adds daemon + Keep-Alive + HTTPS worker) |
+| `--version` cold startup (median of 10) | 4.602 ms | **3.838 ms** | **1.2× faster** |
+| 3-turn fresh CLI session (HTTP/1.1 Keep-Alive + `TCP_NODELAY`) | 11.787 ms | **5.110 ms** | **2.3× faster** |
+| 3-turn always-on daemon via `--client` CLI | — | **4.609 ms** | Includes macOS `--client` spawn |
+| **3-turn always-on daemon over `AF_UNIX` socket** | 11.787 ms | **0.834 ms** (min **0.667 ms**) | **14.1× faster** (sub-millisecond!) |
+| TCP connections across 5 consecutive 3-turn prompts (15 turns) | 15 | **1** | **15× fewer TCP handshakes** |
+| HTTP `write()` syscalls per 3-turn session | 24 | **3** | **8× fewer syscalls** |
+| Always-on daemon idle CPU (`ps`) | — | **0.0% CPU** | Kernel sleep (`S+`) |
+| Always-on daemon idle physical footprint (`footprint`) | — | **1,120 KB** (1.09 MiB) | **144 KB** reclaimed via `MADV_FREE_REUSABLE` (`25 KB` dirty `__DATA`) |
+| Integration + v0.2.0 + HTTPS worker suite | 17/17 | **27/27** (25 native + 2 emulator traces) | Zero regressions |
+
+See full engineering breakdown in [`docs/OPTIMIZATION_RESEARCH.md`](../docs/OPTIMIZATION_RESEARCH.md) and LaunchAgent setup in [`docs/MACOS_DAEMON.md`](../docs/MACOS_DAEMON.md).

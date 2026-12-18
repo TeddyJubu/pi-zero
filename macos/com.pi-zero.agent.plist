@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.pi-zero.agent</string>
+  <key>ProgramArguments</key><array>
+    <string>__HOME__/.local/bin/pi-zero</string>
+    <string>--daemon</string><string>--socket</string><string>__HOME__/.pi-zero/agent.sock</string>
+    <string>--api-url</string><string>http://127.0.0.1:8080/v1/chat/completions</string>
+    <string>--model</string><string>local</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/.pi-zero/project</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+</dict></plist>

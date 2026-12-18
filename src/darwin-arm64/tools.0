@@ -36,7 +36,6 @@ ec030aaa                          ; mov x12, x10
 060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
 ec0306aa                          ; mov x12, x6
 0b000090 @tl_content              ; adrp x11, tl_content
-6b010091 @tl_content              ; add x11, x11, tl_content
 0802a052                          ; mov w8, #0x100000
 00000094 @decode                  ; bl decode
 060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
@@ -50,7 +49,6 @@ ec0306aa                          ; mov x12, x6
 eb03062a                          ; mov w11, w6
 tl_bash_run:
 0c000090 @tl_content              ; adrp x12, tl_content
-8c010091 @tl_content              ; add x12, x12, tl_content
 00000094 @shell                   ; bl shell
 060000b5 @tl_return               ; cbnz x6, tl_return
 06000010 @tl_err_shell            ; adr x6, tl_err_shell
@@ -165,7 +163,6 @@ ec030aaa                          ; mov x12, x10
 060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
 ec0306aa                          ; mov x12, x6
 0b000090 @tl_content              ; adrp x11, tl_content
-6b010091 @tl_content              ; add x11, x11, tl_content
 0802a052                          ; mov w8, #0x100000
 00000094 @decode                  ; bl decode
 060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
@@ -178,7 +175,6 @@ df0000f1                          ; cmp x6, #0
 f403062a                          ; mov w20, w6
 ec03062a                          ; mov w12, w6
 0b000090 @tl_content              ; adrp x11, tl_content
-6b010091 @tl_content              ; add x11, x11, tl_content
 e80315aa                          ; mov x8, x21
 00000094 @tl_write_all            ; bl tl_write_all
 df000071                          ; cmp w6, #0
@@ -224,7 +220,6 @@ ec0309aa                          ; mov x12, x9
 060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
 ec0306aa                          ; mov x12, x6
 0b000090 @tl_old                  ; adrp x11, tl_old
-6b010091 @tl_old                  ; add x11, x11, tl_old
 0802a052                          ; mov w8, #0x100000
 00000094 @decode                  ; bl decode
 060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
@@ -239,7 +234,6 @@ ec0309aa                          ; mov x12, x9
 060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
 ec0306aa                          ; mov x12, x6
 0b000090 @tl_content              ; adrp x11, tl_content
-6b010091 @tl_content              ; add x11, x11, tl_content
 0802a052                          ; mov w8, #0x100000
 00000094 @decode                  ; bl decode
 060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
@@ -288,7 +282,6 @@ ec03142a                          ; mov w12, w20
 8c010091 @tl_file                 ; add x12, x12, tl_file
 eb0315aa                          ; mov x11, x21
 08000090 @tl_old                  ; adrp x8, tl_old
-08010091 @tl_old                  ; add x8, x8, tl_old
 e7030a2a                          ; mov w7, w10
 00000094 @tl_find                 ; bl tl_find
 060000b4 @tl_edit_missing         ; cbz x6, tl_edit_missing
@@ -315,7 +308,6 @@ df000071                          ; cmp w6, #0
 04000054 @tl_write_error_close    ; b.mi tl_write_error_close
 ec03142a                          ; mov w12, w20
 0b000090 @tl_content              ; adrp x11, tl_content
-6b010091 @tl_content              ; add x11, x11, tl_content
 e80316aa                          ; mov x8, x22
 00000094 @tl_write_all            ; bl tl_write_all
 df000071                          ; cmp w6, #0
@@ -378,7 +370,6 @@ ec030aaa                          ; mov x12, x10
 060000b4 @tl_parse_path_ret       ; cbz x6, tl_parse_path_ret
 ec0306aa                          ; mov x12, x6
 0b000090 @tl_path                 ; adrp x11, tl_path
-6b010091 @tl_path                 ; add x11, x11, tl_path
 08008252                          ; mov w8, #0x1000
 00000094 @decode                  ; bl decode
 060000b4 @tl_parse_path_ret       ; cbz x6, tl_parse_path_ret
@@ -396,7 +387,6 @@ tl_open:
 1e8f1ff8                          ; str x30, [x24, #-8]!
 tl_open_body:
 0c000090 @tl_path                 ; adrp x12, tl_path
-8c010091 @tl_path                 ; add x12, x12, tl_path
 tl_open_retry:
 e0030caa                          ; mov x0, x12
 e1030baa                          ; mov x1, x11
@@ -450,7 +440,6 @@ tl_mkdir_parents:
 1e8f1ff8                          ; str x30, [x24, #-8]!
 tl_mkdir_parents_body:
 0c000090 @tl_path                 ; adrp x12, tl_path
-8c010091 @tl_path                 ; add x12, x12, tl_path
 8d050091                          ; add x13, x12, #1
 eb3f8052                          ; mov w11, #0x1ff
 tl_mkdir_scan:
@@ -511,20 +500,15 @@ tl_find:
 tl_find_body:
 098f1ff8                          ; str x9, [x24, #-8]!
 09000090 @tl_prefix               ; adrp x9, tl_prefix
-29010091 @tl_prefix               ; add x9, x9, tl_prefix
 3f0100b8                          ; stur wzr, [x9]
 e6031f2a                          ; mov w6, wzr
 2d008052                          ; mov w13, #1
 tl_prefix_loop:
 bf01076b                          ; cmp w13, w7
 02000054 @tl_find_start           ; b.hs tl_find_start
-1b010d8b                          ; add x27, x8, x13
-79034038                          ; ldurb w25, [x27]
-2e1f40b3                          ; bfxil x14, x25, #0, #8
+19696d38                          ; ldrb w25, [x8, x13]
 tl_prefix_compare:
-d91d0053                          ; uxtb w25, w14
-1b01068b                          ; add x27, x8, x6
-7a034038                          ; ldurb w26, [x27]
+1a696638                          ; ldrb w26, [x8, x6]
 3f031a6b                          ; cmp w25, w26
 00000054 @tl_prefix_extend        ; b.eq tl_prefix_extend
 06000034 @tl_prefix_store         ; cbz w6, tl_prefix_store
@@ -534,8 +518,7 @@ d91d0053                          ; uxtb w25, w14
 tl_prefix_extend:
 c6040031                          ; adds w6, w6, #1
 tl_prefix_store:
-3b090d8b                          ; add x27, x9, x13, lsl #2
-660300b8                          ; stur w6, [x27]
+26792db8                          ; str w6, [x9, x13, lsl #2]
 ad050031                          ; adds w13, w13, #1
 00000014 @tl_prefix_loop          ; b tl_prefix_loop
 tl_find_start:
@@ -545,13 +528,9 @@ e6031f2a                          ; mov w6, wzr
 tl_find_loop:
 bf010beb                          ; cmp x13, x11
 02000054 @tl_find_done            ; b.hs tl_find_done
-9b010d8b                          ; add x27, x12, x13
-79034038                          ; ldurb w25, [x27]
-2e1f40b3                          ; bfxil x14, x25, #0, #8
+99696d38                          ; ldrb w25, [x12, x13]
 tl_find_compare:
-d91d0053                          ; uxtb w25, w14
-1b01068b                          ; add x27, x8, x6
-7a034038                          ; ldurb w26, [x27]
+1a696638                          ; ldrb w26, [x8, x6]
 3f031a6b                          ; cmp w25, w26
 00000054 @tl_find_extend          ; b.eq tl_find_extend
 06000034 @tl_find_next            ; cbz w6, tl_find_next
@@ -631,13 +610,17 @@ tl_err_size:
 tl_err_shell:
 .str "Error: shell failed"
 
+.align 16384
 tl_path:
 .buf 4096
 tl_block:
+.align 16384
 tl_content:
 .buf 1048576
 tl_result:
+.align 16384
 tl_old:
 .buf 1048576
+.align 16384
 tl_prefix:
 .buf 4194304

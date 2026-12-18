@@ -1,4 +1,4 @@
-.PHONY: build build-mac lint lint-mac test test-mac bench rss install clean
+.PHONY: build build-mac build-https-worker lint lint-mac test test-mac bench bench-mac rss install install-mac-agent clean
 
 PREFIX ?= $(HOME)/.local
 UNAME_S := $(shell uname -s)
@@ -17,6 +17,10 @@ build:
 build-mac:
 	./scripts/build_darwin_arm64.sh
 
+build-https-worker:
+	clang -arch arm64 -Oz -Wall -Wextra -o bin/pi-zero-https-worker src/darwin-arm64/https_worker.c -lcurl
+	codesign -f -s - bin/pi-zero-https-worker
+
 lint:
 	zero lint-offsets --file bin/pi-zero.hex --json
 
@@ -28,9 +32,13 @@ test:
 
 test-mac:
 	./scripts/test_darwin_arm64.sh
+	python3 tests/test_https_worker.py -v
 
 bench:
 	python3 benchmarks/benchmark.py --target pi-zero --runs 5
+
+bench-mac:
+	python3 benchmarks/bench_mac_v2.py --runs 10
 
 rss:
 	python3 benchmarks/rss.py --target pi-zero
@@ -41,5 +49,8 @@ install:
 	@if [ "$(UNAME_S)" = "Darwin" ]; then codesign --verify --strict "$(PREFIX)/bin/pi-zero" 2>/dev/null || codesign -f -s - "$(PREFIX)/bin/pi-zero"; fi
 	"$(PREFIX)/bin/pi-zero" --version
 
+install-mac-agent:
+	./macos/install-agent.sh
+
 clean:
-	rm -f bin/pi-zero bin/pi-zero.hex bin/pi-zero-darwin-arm64 bin/pi-zero-darwin-arm64.hex
+	rm -f bin/pi-zero bin/pi-zero.hex bin/pi-zero-darwin-arm64 bin/pi-zero-darwin-arm64.hex bin/pi-zero-https-worker

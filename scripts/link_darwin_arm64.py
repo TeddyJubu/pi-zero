@@ -75,8 +75,10 @@ def parse(sources):
                                      data, tuple(fixups), size))
         sizes[section] += len(data) + size
 
+    cold = []
     for filename, source in sources:
         labels = []
+        page_aligned = False
         section = "text"
         for line_number, line in enumerate(source.split("\n"), 1):
             where = f"{filename}:{line_number}"
@@ -104,11 +106,22 @@ def parse(sources):
                     labels.append((label[1], where))
                     continue
                 words = line.split()
+                if words[0] == '.align':
+                    if words != ['.align', str(PAGE)] or page_aligned:
+                        raise LinkError(f'{where}: expected .align {PAGE} before a cold .buf')
+                    page_aligned = True
+                    continue
+                if page_aligned and words[0] != '.buf':
+                    raise LinkError(f'{where}: expected .buf after .align')
                 if words[0] == ".buf":
                     if len(words) != 2 or not re.fullmatch(r"[0-9]+", words[1]):
                         raise LinkError(f"{where}: expected .buf followed by a decimal byte count")
                     section = "bss"
-                    add(section, where, labels, size=int(words[1]))
+                    if page_aligned:
+                        cold.append((where, labels, int(words[1])))
+                        page_aligned = False
+                    else:
+                        add(section, where, labels, size=int(words[1]))
                 else:
                     data = bytearray()
                     fixups = []
@@ -128,8 +141,20 @@ def parse(sources):
                     section = "text"
                     add(section, where, labels, data=bytes(data), fixups=fixups)
             labels = []
+        if page_aligned:
+            raise LinkError(f'{filename}: dangling .align')
         if labels:
             add(section, labels[-1][1], labels)
+    # Stable partition: hot globals are reachable with ADR; the discardable
+    # arenas follow in graph order. Padding is virtual and costs no file bytes.
+    if sizes['bss'] > PAGE:
+        raise LinkError('hot BSS exceeds page zero')
+    sizes['bss'] = PAGE
+    add('bss', GRAPH, [('bss_cold_start', GRAPH)])
+    for where, names, n in cold:
+        add('bss', where, names, size=n)
+        sizes['bss'] = align(sizes['bss'], PAGE)
+    add('bss', GRAPH, [('bss_cold_end', GRAPH)])
     return sections, sizes, symbols
 
 
@@ -181,6 +206,8 @@ def path_command(command, path, *fields):
 
 def render(sources):
     sections, sizes, symbols = parse(sources)
+    if symbols['body'][1] != symbols['http_io'][1] + PAGE:
+        raise LinkError('HTTP staging must immediately precede body')
     entry = symbols.get("start")
     if not entry or entry[:2] != ("text", 0) or not sizes["text"]:
         raise LinkError("entry label 'start' must point to the first instruction")
@@ -204,7 +231,7 @@ def render(sources):
         ("LC_SEGMENT_64 __TEXT", segment(b"__TEXT", TEXT_VM, text_len, 0, text_len, 5,
             section(b"__text", b"__TEXT", bases["text"], sizes["text"], CODE_OFF, 2, 0x80000400))),
         ("LC_SEGMENT_64 __DATA", segment(b"__DATA", data_addr, data_len, 0, 0, 3,
-            section(b"__bss", b"__DATA", data_addr, sizes["bss"], 0, 4, 1))),
+            section(b"__bss", b"__DATA", data_addr, sizes["bss"], 0, 14, 1))),
         ("LC_SEGMENT_64 __LINKEDIT", segment(b"__LINKEDIT", link_addr, PAGE, text_len,
                                              len(fixups) + len(exports), 1)),
         ("LC_DYLD_CHAINED_FIXUPS", struct.pack("<4I", 0x80000034, 16, text_len, len(fixups))),

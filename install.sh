@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install the prebuilt pi-zero native executable with SHA-256 verification.
-# Supports Linux x86_64 (12,150 B static ELF64 PIE) and macOS Apple Silicon arm64 (16,800 B signed Mach-O).
+# Supports Linux x86_64 (12,150 B static ELF64 PIE) and macOS Apple Silicon arm64 (33,216 B signed Mach-O).
 #
 #   curl -fsSL https://raw.githubusercontent.com/TeddyJubu/pi-zero/main/install.sh | sh
 #
@@ -14,7 +14,7 @@ REF="${PI_ZERO_REF:-main}"
 PREFIX="${PI_ZERO_PREFIX:-${HOME:-}/.local}"
 
 SHA_LINUX_X64="c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b"
-SHA_DARWIN_ARM64="95ab6b46695ffc8d175b537709d95ec117e030ee1ef8f2f66d2633bddc577096"
+SHA_DARWIN_ARM64="9b6949f8cb6ded40a88455d50684e45d134fb45b8caa2ed1c0a9de7f50cf35c4"
 
 fail() {
   printf 'pi-zero install: %s\n' "$1" >&2

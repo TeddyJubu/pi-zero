@@ -1,5 +1,5 @@
 ; pi-zero | Darwin arm64 | transport
-; HTTPS/non-native path: rewind private body and optional header descriptors.
+; HTTPS/non-native path: try the optional worker before the one-shot adapter.
 post:
 0a8f1ff8                          ; str x10, [x24, #-8]!
 ea0318aa                          ; mov x10, x24
@@ -8,6 +8,11 @@ ea0318aa                          ; mov x10, x24
 168f1ff8                          ; str x22, [x24, #-8]!
 f4030caa                          ; mov x20, x12
 f6030baa                          ; mov x22, x11
+00000094 @tr_https_scheme         ; bl tr_https_scheme
+06000034 @tr_post_curl            ; cbz w6, tr_post_curl
+00000094 @tr_https_post           ; bl tr_https_post
+07000034 @tr_post_done            ; cbz w7, tr_post_done
+tr_post_curl:
 00000094 @tr_memfd                ; bl tr_memfd
 df000071                          ; cmp w6, #0
 04000054 @tr_post_early           ; b.mi tr_post_early
@@ -62,6 +67,14 @@ tr_post_common:
 068f1ff8                          ; str x6, [x24, #-8]!
 06000010 @tr_silent               ; adr x6, tr_silent
 068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_tcp_nodelay          ; adr x6, tr_tcp_nodelay
+068f1ff8                          ; str x6, [x24, #-8]!
+00000094 @tr_https_scheme         ; bl tr_https_scheme
+06000034 @tr_post_args_done       ; cbz w6, tr_post_args_done
+06000010 @tr_http2                ; adr x6, tr_http2
+068f1ff8                          ; str x6, [x24, #-8]!
+tr_post_args_done:
+; --disable must be first: never read curl config.
 06000010 @tr_disable              ; adr x6, tr_disable
 068f1ff8                          ; str x6, [x24, #-8]!
 0c000010 @tr_curl                 ; adr x12, tr_curl
@@ -82,7 +95,6 @@ ec03152a                          ; mov w12, w21
 e6031f2a                          ; mov w6, wzr
 14000035 @tr_post_done            ; cbnz w20, tr_post_done
 06000090 @tr_output               ; adrp x6, tr_output
-c6000091 @tr_output               ; add x6, x6, tr_output
 00000014 @tr_post_done            ; b tr_post_done
 tr_post_bad_body:
 ec03152a                          ; mov w12, w21
@@ -157,7 +169,6 @@ tr_shell_trunc:
 00000094 @tr_append               ; bl tr_append
 tr_shell_done:
 06000090 @tr_output               ; adrp x6, tr_output
-c6000091 @tr_output               ; add x6, x6, tr_output
 582100d1                          ; sub x24, x10, #8
 148740f8                          ; ldr x20, [x24], #8
 0a8740f8                          ; ldr x10, [x24], #8
@@ -169,11 +180,9 @@ tr_append:
 tr_append_body:
 0b8f1ff8                          ; str x11, [x24, #-8]!
 0c000090 @tr_output               ; adrp x12, tr_output
-8c010091 @tr_output               ; add x12, x12, tr_output
 00000094 @strlen                  ; bl strlen
 0b8740f8                          ; ldr x11, [x24], #8
 0c000090 @tr_output               ; adrp x12, tr_output
-8c010091 @tr_output               ; add x12, x12, tr_output
 8c0106ab                          ; adds x12, x12, x6
 tr_append_byte:
 79014038                          ; ldurb w25, [x11]
@@ -191,32 +200,9 @@ tr_auth:
 tr_auth_body:
 158f1ff8                          ; str x21, [x24, #-8]!
 168f1ff8                          ; str x22, [x24, #-8]!
-0c000010 @tr_base_env             ; adr x12, tr_base_env
-00000094 @tr_getenv               ; bl tr_getenv
-060000b4 @tr_auth_none            ; cbz x6, tr_auth_none
-eb0306aa                          ; mov x11, x6
-ec0314aa                          ; mov x12, x20
-00000094 @tr_baseok               ; bl tr_baseok
-06000034 @tr_auth_none            ; cbz w6, tr_auth_none
-0c000010 @tr_key_env              ; adr x12, tr_key_env
-00000094 @tr_getenv               ; bl tr_getenv
+00000094 @tr_auth_key             ; bl tr_auth_key
 060000b4 @tr_auth_none            ; cbz x6, tr_auth_none
 f60306aa                          ; mov x22, x6
-e70306aa                          ; mov x7, x6
-tr_key_scan:
-e8004038                          ; ldurb w8, [x7]
-191d0853                          ; lsl w25, w8, #0x18
-19000034 @tr_key_end              ; cbz w25, tr_key_end
-191d0053                          ; uxtb w25, w8
-3f870071                          ; cmp w25, #0x21
-03000054 @tr_auth_none            ; b.lo tr_auth_none
-3ffb0171                          ; cmp w25, #0x7e
-08000054 @tr_auth_none            ; b.hi tr_auth_none
-e70400b1                          ; adds x7, x7, #1
-00000014 @tr_key_scan             ; b tr_key_scan
-tr_key_end:
-e70016eb                          ; subs x7, x7, x22
-00000054 @tr_auth_none            ; b.eq tr_auth_none
 078f1ff8                          ; str x7, [x24, #-8]!
 00000094 @tr_memfd                ; bl tr_memfd
 078740f8                          ; ldr x7, [x24], #8
@@ -255,6 +241,41 @@ tr_auth_done:
 1e8740f8                          ; ldr x30, [x24], #8
 c0035fd6                          ; ret
 
+; x20 URL. Return x6=validated key or NULL, x7=key length.
+tr_auth_key:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+0c000010 @tr_base_env             ; adr x12, tr_base_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b4 @tr_key_none             ; cbz x6, tr_key_none
+eb0306aa                          ; mov x11, x6
+ec0314aa                          ; mov x12, x20
+00000094 @tr_baseok               ; bl tr_baseok
+06000034 @tr_key_none             ; cbz w6, tr_key_none
+0c000010 @tr_key_env              ; adr x12, tr_key_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b4 @tr_key_none             ; cbz x6, tr_key_none
+e70306aa                          ; mov x7, x6
+tr_key_scan:
+e8004038                          ; ldurb w8, [x7]
+191d0853                          ; lsl w25, w8, #0x18
+19000034 @tr_key_end              ; cbz w25, tr_key_end
+191d0053                          ; uxtb w25, w8
+3f870071                          ; cmp w25, #0x21
+03000054 @tr_key_none             ; b.lo tr_key_none
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @tr_key_none             ; b.hi tr_key_none
+e70400b1                          ; adds x7, x7, #1
+00000014 @tr_key_scan             ; b tr_key_scan
+tr_key_end:
+e70006eb                          ; subs x7, x7, x6
+00000054 @tr_key_none             ; b.eq tr_key_none
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_key_none:
+060080d2                          ; mov x6, #0
+070080d2                          ; mov x7, #0
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
 tr_getenv:
 1e8f1ff8                          ; str x30, [x24, #-8]!
 tr_getenv_body:
@@ -389,6 +410,9 @@ tr_base_url_scan:
 8c0500b1                          ; adds x12, x12, #1
 00000014 @tr_base_url_scan        ; b tr_base_url_scan
 tr_base_ok:
+ec0314aa                          ; mov x12, x20
+00000094 @tr_auth_path            ; bl tr_auth_path
+06000034 @tr_base_return          ; cbz w6, tr_base_return
 26008052                          ; mov w6, #1
 tr_base_return:
 1e8740f8                          ; ldr x30, [x24], #8
@@ -512,6 +536,356 @@ e6031f2a                          ; mov w6, wzr
 1e8740f8                          ; ldr x30, [x24], #8
 c0035fd6                          ; ret
 
+; w6 = whether x20 begins with https://, case insensitive.
+tr_https_scheme:
+07000010 @tr_https_prefix         ; adr x7, tr_https_prefix
+e80314aa                          ; mov x8, x20
+tr_https_scheme_loop:
+e6144038                          ; ldrb w6, [x7], #1
+06000034 @tr_https_scheme_yes     ; cbz w6, tr_https_scheme_yes
+19154038                          ; ldrb w25, [x8], #1
+dfe80071                          ; cmp w6, #0x3a
+09000054 @tr_https_scheme_cmp     ; b.ls tr_https_scheme_cmp
+39031b32                          ; orr w25, w25, #0x20
+tr_https_scheme_cmp:
+3f03066b                          ; cmp w25, w6
+00000054 @tr_https_scheme_loop    ; b.eq tr_https_scheme_loop
+06008052                          ; mov w6, #0
+c0035fd6                          ; ret
+tr_https_scheme_yes:
+26008052                          ; mov w6, #1
+c0035fd6                          ; ret
+
+; x12 = URL already checked for an http(s) origin and textual boundary.
+; Do not send a bearer if path normalization could leave the allowed subtree.
+tr_auth_path:
+99114039                          ; ldrb w25, [x12, #4]
+3fcf0171                          ; cmp w25, #0x73
+8c1d0091                          ; add x12, x12, #7
+01000054 @tr_auth_path_host       ; b.ne tr_auth_path_host
+8c050091                          ; add x12, x12, #1
+tr_auth_path_host:
+99154038                          ; ldrb w25, [x12], #1
+19000034 @tr_auth_path_yes        ; cbz w25, tr_auth_path_yes
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tr_auth_path_host       ; b.ne tr_auth_path_host
+tr_auth_segment:
+07008052                          ; mov w7, #0
+08008052                          ; mov w8, #0
+tr_auth_path_byte:
+99154038                          ; ldrb w25, [x12], #1
+19000034 @tr_auth_segment_end     ; cbz w25, tr_auth_segment_end
+3fff0071                          ; cmp w25, #0x3f
+00000054 @tr_auth_segment_end     ; b.eq tr_auth_segment_end
+3f8f0071                          ; cmp w25, #0x23
+00000054 @tr_auth_segment_end     ; b.eq tr_auth_segment_end
+3fbf0071                          ; cmp w25, #0x2f
+00000054 @tr_auth_segment_end     ; b.eq tr_auth_segment_end
+3f970071                          ; cmp w25, #0x25
+00000054 @tr_auth_path_no         ; b.eq tr_auth_path_no
+3fef0071                          ; cmp w25, #0x3b
+00000054 @tr_auth_path_no         ; b.eq tr_auth_path_no
+e7040011                          ; add w7, w7, #1
+3fbb0071                          ; cmp w25, #0x2e
+01000054 @tr_auth_path_byte       ; b.ne tr_auth_path_byte
+08050011                          ; add w8, w8, #1
+00000014 @tr_auth_path_byte       ; b tr_auth_path_byte
+tr_auth_segment_end:
+07000034 @tr_auth_segment_next    ; cbz w7, tr_auth_segment_next
+ff080071                          ; cmp w7, #2
+08000054 @tr_auth_segment_next    ; b.hi tr_auth_segment_next
+ff00086b                          ; cmp w7, w8
+00000054 @tr_auth_path_no         ; b.eq tr_auth_path_no
+tr_auth_segment_next:
+3fbf0071                          ; cmp w25, #0x2f
+00000054 @tr_auth_segment         ; b.eq tr_auth_segment
+tr_auth_path_yes:
+26008052                          ; mov w6, #1
+c0035fd6                          ; ret
+tr_auth_path_no:
+06008052                          ; mov w6, #0
+c0035fd6                          ; ret
+
+; x20 URL, x22 JSON. x6=result/null, w7=1 iff safe to try one-shot curl.
+; A worker must ACK a complete header before it receives any payload.
+; After that decision point, fall back on nothing: it might have POSTed.
+tr_https_post:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+178f1ff8                          ; str x23, [x24, #-8]!
+188300d1                          ; sub x24, x24, #32
+00000094 @tr_worker_ready         ; bl tr_worker_ready
+06000035 @tr_worker_fallback      ; cbnz w6, tr_worker_fallback
+ec0314aa                          ; mov x12, x20
+00000094 @strlen                  ; bl strlen
+df4040f1                          ; cmp x6, #16, lsl #12
+08000054 @tr_worker_fallback      ; b.hi tr_worker_fallback
+060300b9                          ; str w6, [x24]
+ec0316aa                          ; mov x12, x22
+00000094 @strlen                  ; bl strlen
+df0048f1                          ; cmp x6, #512, lsl #12
+08000054 @tr_worker_fallback      ; b.hi tr_worker_fallback
+060700b9                          ; str w6, [x24, #4]
+00000094 @tr_auth_key             ; bl tr_auth_key
+ff1040f1                          ; cmp x7, #4, lsl #12
+08000054 @tr_worker_fallback      ; b.hi tr_worker_fallback
+070b00b9                          ; str w7, [x24, #8]
+060b00f9                          ; str x6, [x24, #16]
+15000090 @tr_worker_state         ; adrp x21, tr_worker_state
+b5020091 @tr_worker_state         ; add x21, x21, tr_worker_state
+b50640b9                          ; ldr w21, [x21, #4]
+ec03152a                          ; mov w12, w21
+eb0318aa                          ; mov x11, x24
+880180d2                          ; mov x8, #12
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_worker_fallback      ; cbnz w6, tr_worker_fallback
+ec03152a                          ; mov w12, w21
+0b630091                          ; add x11, x24, #24
+880080d2                          ; mov x8, #4
+0f778152                          ; mov w15, #3000
+00000094 @tr_worker_read          ; bl tr_worker_read
+06000035 @tr_worker_fallback      ; cbnz w6, tr_worker_fallback
+061b40b9                          ; ldr w6, [x24, #24]
+df080071                          ; cmp w6, #2
+01000054 @tr_worker_fallback      ; b.ne tr_worker_fallback
+ec03152a                          ; mov w12, w21
+eb0314aa                          ; mov x11, x20
+080340b9                          ; ldr w8, [x24]
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_worker_failed        ; cbnz w6, tr_worker_failed
+ec03152a                          ; mov w12, w21
+0b0b40f9                          ; ldr x11, [x24, #16]
+080b40b9                          ; ldr w8, [x24, #8]
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_worker_failed        ; cbnz w6, tr_worker_failed
+ec03152a                          ; mov w12, w21
+eb0316aa                          ; mov x11, x22
+080740b9                          ; ldr w8, [x24, #4]
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_worker_failed        ; cbnz w6, tr_worker_failed
+ec03152a                          ; mov w12, w21
+0b630091                          ; add x11, x24, #24
+880080d2                          ; mov x8, #4
+0f099d52                          ; mov w15, #0xe848
+2f00a072                          ; movk w15, #1, lsl #16
+00000094 @tr_worker_read          ; bl tr_worker_read
+06000035 @tr_worker_failed        ; cbnz w6, tr_worker_failed
+081b40b9                          ; ldr w8, [x24, #24]
+08000034 @tr_worker_null          ; cbz w8, tr_worker_null
+1f014871                          ; cmp w8, #512, lsl #12
+08000054 @tr_worker_failed        ; b.hi tr_worker_failed
+17000090 @tr_output               ; adrp x23, tr_output
+ec03152a                          ; mov w12, w21
+eb0317aa                          ; mov x11, x23
+0f778152                          ; mov w15, #3000
+00000094 @tr_worker_read          ; bl tr_worker_read
+06000035 @tr_worker_failed        ; cbnz w6, tr_worker_failed
+081b40b9                          ; ldr w8, [x24, #24]
+ff6a2838                          ; strb wzr, [x23, x8]
+e60317aa                          ; mov x6, x23
+07008052                          ; mov w7, #0
+00000014 @tr_worker_post_done     ; b tr_worker_post_done
+tr_worker_fallback:
+00000094 @tr_worker_reset         ; bl tr_worker_reset
+060080d2                          ; mov x6, #0
+27008052                          ; mov w7, #1
+00000014 @tr_worker_post_done     ; b tr_worker_post_done
+tr_worker_failed:
+00000094 @tr_worker_reset         ; bl tr_worker_reset
+tr_worker_null:
+060080d2                          ; mov x6, #0
+07008052                          ; mov w7, #0
+tr_worker_post_done:
+18830091                          ; add x24, x24, #32
+178740f8                          ; ldr x23, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Read exactly x8 bytes into x11 from w12; w15 = poll timeout in ms.
+; A readable HUP is consumed by read as EOF. Return 0 or -1.
+tr_worker_read:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+182300d1                          ; sub x24, x24, #8
+0c0300b9                          ; str w12, [x24]
+39008052                          ; mov w25, #1
+190700b9                          ; str w25, [x24, #4]
+tr_worker_read_poll:
+e00318aa                          ; mov x0, x24
+21008052                          ; mov w1, #1
+e2030f2a                          ; mov w2, w15
+d01c80d2                          ; mov x16, #230
+011000d4                          ; svc #0x80
+02000054 @tr_worker_poll_error    ; b.hs tr_worker_poll_error
+00000034 @tr_worker_read_fail     ; cbz w0, tr_worker_read_fail
+e0030c2a                          ; mov w0, w12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+02000054 @tr_worker_poll_error    ; b.hs tr_worker_poll_error
+000000b4 @tr_worker_read_fail     ; cbz x0, tr_worker_read_fail
+6b01008b                          ; add x11, x11, x0
+080100eb                          ; subs x8, x8, x0
+01000054 @tr_worker_read_poll     ; b.ne tr_worker_read_poll
+06008052                          ; mov w6, #0
+00000014 @tr_worker_read_done     ; b tr_worker_read_done
+tr_worker_poll_error:
+1f100071                          ; cmp w0, #4
+00000054 @tr_worker_read_poll     ; b.eq tr_worker_read_poll
+tr_worker_read_fail:
+06008012                          ; mov w6, #-1
+tr_worker_read_done:
+18230091                          ; add x24, x24, #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; State is {pid, socket}. A queued event here means EOF or broken protocol.
+; Both parent exit and child idle expiry close the socket in the kernel.
+tr_worker_ready:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+184300d1                          ; sub x24, x24, #16
+08000090 @tr_worker_state         ; adrp x8, tr_worker_state
+08010091 @tr_worker_state         ; add x8, x8, tr_worker_state
+060140b9                          ; ldr w6, [x8]
+06000034 @tr_worker_spawn         ; cbz w6, tr_worker_spawn
+060540b9                          ; ldr w6, [x8, #4]
+060300b9                          ; str w6, [x24]
+26008052                          ; mov w6, #1
+060700b9                          ; str w6, [x24, #4]
+e00318aa                          ; mov x0, x24
+21008052                          ; mov w1, #1
+02008052                          ; mov w2, #0
+d01c80d2                          ; mov x16, #230
+011000d4                          ; svc #0x80
+02000054 @tr_worker_replace       ; b.hs tr_worker_replace
+00000034 @tr_worker_good          ; cbz w0, tr_worker_good
+tr_worker_replace:
+00000094 @tr_worker_reset         ; bl tr_worker_reset
+tr_worker_spawn:
+; Avoid fork and socketpair entirely if the optional helper is not installed.
+00000010 @tr_worker_path          ; adr x0, tr_worker_path
+81008052                          ; mov w1, #4
+02008052                          ; mov w2, #0
+b00080d2                          ; mov x16, #5
+011000d4                          ; svc #0x80
+02000054 @tr_worker_unavailable   ; b.hs tr_worker_unavailable
+ec03002a                          ; mov w12, w0
+00000094 @tr_close                ; bl tr_close
+20008052                          ; mov w0, #1
+21008052                          ; mov w1, #1
+02008052                          ; mov w2, #0
+e30318aa                          ; mov x3, x24
+f01080d2                          ; mov x16, #135
+011000d4                          ; svc #0x80
+02000054 @tr_worker_unavailable   ; b.hs tr_worker_unavailable
+; Protect against SIGPIPE even if the idle timeout races with a new request.
+000340b9                          ; ldr w0, [x24]
+e1ff9f52                          ; mov w1, #0xffff
+42048252                          ; mov w2, #0x1022
+03230091                          ; add x3, x24, #8
+84008052                          ; mov w4, #4
+26008052                          ; mov w6, #1
+660000b9                          ; str w6, [x3]
+300d80d2                          ; mov x16, #105
+011000d4                          ; svc #0x80
+02000054 @tr_worker_close_pair    ; b.hs tr_worker_close_pair
+000340b9                          ; ldr w0, [x24]
+41008052                          ; mov w1, #2
+22008052                          ; mov w2, #1
+900b80d2                          ; mov x16, #92
+011000d4                          ; svc #0x80
+02000054 @tr_worker_close_pair    ; b.hs tr_worker_close_pair
+500080d2                          ; mov x16, #2
+011000d4                          ; svc #0x80
+02000054 @tr_worker_close_pair    ; b.hs tr_worker_close_pair
+010000b5 @tr_worker_child         ; cbnz x1, tr_worker_child
+08000090 @tr_worker_state         ; adrp x8, tr_worker_state
+08010091 @tr_worker_state         ; add x8, x8, tr_worker_state
+000100b9                          ; str w0, [x8]
+060340b9                          ; ldr w6, [x24]
+060500b9                          ; str w6, [x8, #4]
+0c0740b9                          ; ldr w12, [x24, #4]
+00000094 @tr_close                ; bl tr_close
+0c0340b9                          ; ldr w12, [x24]
+0b230091                          ; add x11, x24, #8
+880080d2                          ; mov x8, #4
+0f778152                          ; mov w15, #3000
+00000094 @tr_worker_read          ; bl tr_worker_read
+06000035 @tr_worker_bad_ready     ; cbnz w6, tr_worker_bad_ready
+060b40b9                          ; ldr w6, [x24, #8]
+df040071                          ; cmp w6, #1
+00000054 @tr_worker_good          ; b.eq tr_worker_good
+tr_worker_bad_ready:
+00000094 @tr_worker_reset         ; bl tr_worker_reset
+00000014 @tr_worker_unavailable   ; b tr_worker_unavailable
+tr_worker_child:
+0c0340b9                          ; ldr w12, [x24]
+00000094 @tr_close                ; bl tr_close
+000740b9                          ; ldr w0, [x24, #4]
+00000034 @tr_worker_exec          ; cbz w0, tr_worker_exec
+01008052                          ; mov w1, #0
+500b80d2                          ; mov x16, #90
+011000d4                          ; svc #0x80
+02000054 @tr_child_failed         ; b.hs tr_child_failed
+0c0740b9                          ; ldr w12, [x24, #4]
+00000094 @tr_close                ; bl tr_close
+tr_worker_exec:
+; fd 0 is the full-duplex anonymous socket. No secrets in argv/envp.
+00000010 @tr_worker_path          ; adr x0, tr_worker_path
+007f00a9                          ; stp x0, xzr, [x24]
+e10318aa                          ; mov x1, x24
+02000090 @tr_emptyenv             ; adrp x2, tr_emptyenv
+42000091 @tr_emptyenv             ; add x2, x2, tr_emptyenv
+700780d2                          ; mov x16, #59
+011000d4                          ; svc #0x80
+00000014 @tr_child_failed         ; b tr_child_failed
+tr_worker_close_pair:
+0c0340b9                          ; ldr w12, [x24]
+00000094 @tr_close                ; bl tr_close
+0c0740b9                          ; ldr w12, [x24, #4]
+00000094 @tr_close                ; bl tr_close
+tr_worker_unavailable:
+06008012                          ; mov w6, #-1
+00000014 @tr_worker_ready_done    ; b tr_worker_ready_done
+tr_worker_good:
+06008052                          ; mov w6, #0
+tr_worker_ready_done:
+18430091                          ; add x24, x24, #16
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Close, stop, and reap a failed/expired worker before replacing it.
+tr_worker_reset:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+08000090 @tr_worker_state         ; adrp x8, tr_worker_state
+08010091 @tr_worker_state         ; add x8, x8, tr_worker_state
+060140b9                          ; ldr w6, [x8]
+06000034 @tr_worker_reset_done    ; cbz w6, tr_worker_reset_done
+0c0540b9                          ; ldr w12, [x8, #4]
+1f0100b9                          ; str wzr, [x8]
+068f1fb8                          ; str w6, [x24, #-8]!
+00000094 @tr_close                ; bl tr_close
+000340b9                          ; ldr w0, [x24]
+21018052                          ; mov w1, #9
+b00480d2                          ; mov x16, #37
+011000d4                          ; svc #0x80
+tr_worker_reap:
+000340b9                          ; ldr w0, [x24]
+010080d2                          ; mov x1, #0
+02008052                          ; mov w2, #0
+030080d2                          ; mov x3, #0
+f00080d2                          ; mov x16, #7
+011000d4                          ; svc #0x80
+03000054 @tr_worker_reaped        ; b.lo tr_worker_reaped
+1f100071                          ; cmp w0, #4
+00000054 @tr_worker_reap          ; b.eq tr_worker_reap
+tr_worker_reaped:
+18230091                          ; add x24, x24, #8
+tr_worker_reset_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
 tr_run:
 1e8f1ff8                          ; str x30, [x24, #-8]!
 tr_run_body:
@@ -560,7 +934,6 @@ f403062a                          ; mov w20, w6
 4cc15bb8                          ; ldur w12, [x10, #-0x44]
 00000094 @tr_close                ; bl tr_close
 09000090 @tr_output               ; adrp x9, tr_output
-29010091 @tr_output               ; add x9, x9, tr_output
 f5031f2a                          ; mov w21, wzr
 f6031f2a                          ; mov w22, wzr
 f7031f2a                          ; mov w23, wzr
@@ -598,7 +971,6 @@ tr_cap_ready:
 0801166b                          ; subs w8, w8, w22
 01000054 @tr_read_call            ; b.ne tr_read_call
 0b000090 @tr_discard              ; adrp x11, tr_discard
-6b010091 @tr_discard              ; add x11, x11, tr_discard
 08008252                          ; mov w8, #0x1000
 tr_read_call:
 e0030caa                          ; mov x0, x12
@@ -611,7 +983,6 @@ df000071                          ; cmp w6, #0
 00000054 @tr_block_wait           ; b.eq tr_block_wait
 04000054 @tr_read_error           ; b.mi tr_read_error
 08000090 @tr_discard              ; adrp x8, tr_discard
-08010091 @tr_discard              ; add x8, x8, tr_discard
 7f0108eb                          ; cmp x11, x8
 00000054 @tr_read_overflow        ; b.eq tr_read_overflow
 d602062b                          ; adds w22, w22, w6
@@ -675,7 +1046,6 @@ tr_run_close_both:
 00000094 @tr_close                ; bl tr_close
 tr_run_early:
 06000090 @tr_output               ; adrp x6, tr_output
-c6000091 @tr_output               ; add x6, x6, tr_output
 df000038                          ; sturb wzr, [x6]
 06008012                          ; mov w6, #-1
 e8031f2a                          ; mov w8, wzr
@@ -853,9 +1223,11 @@ tr_shell_truncated:
 .str "\n[output truncated]\n"
 tr_emptyenv:
 .buf 8
+.align 16384
 tr_discard:
 .buf 4096
 tl_file:
+.align 16384
 tr_output:
 .buf 2097280
 
@@ -865,3 +1237,14 @@ tr_tmp_prefix:
 .str "/tmp/pi-zero-"
 tr_tmp:
 .buf 24
+
+tr_https_prefix:
+.str "https://"
+tr_tcp_nodelay:
+.str "--tcp-nodelay"
+tr_http2:
+.str "--http2"
+tr_worker_path:
+.str "/usr/local/libexec/pi-zero-https"
+tr_worker_state:
+.buf 8

@@ -1,33 +1,22 @@
 ; pi-zero | Darwin arm64 | json
+; Leaf: accept exactly JSON SP, HT, LF, CR; compact JSON returns immediately.
 skipws:
-1e8f1ff8                          ; str x30, [x24, #-8]!
-skipws_body:
 0c0000b4 @j_ws_end                ; cbz x12, j_ws_end
 j_ws_loop:
-86014038                          ; ldurb w6, [x12]
-d91c0053                          ; uxtb w25, w6
-3f830071                          ; cmp w25, #0x20
+86014039                          ; ldrb w6, [x12]
+df800071                          ; cmp w6, #32
+08000054 @j_ws_end                ; b.hi j_ws_end
 00000054 @j_ws_next               ; b.eq j_ws_next
-39270071                          ; subs w25, w25, #9
-261f40b3                          ; bfxil x6, x25, #0, #8
-d91c0053                          ; uxtb w25, w6
-3f130071                          ; cmp w25, #4
-09000054 @j_ws_range              ; b.ls j_ws_range
-e6030caa                          ; mov x6, x12
-1e8740f8                          ; ldr x30, [x24], #8
-c0035fd6                          ; ret
-j_ws_range:
-d91c0053                          ; uxtb w25, w6
-3f0b0071                          ; cmp w25, #2
-00000054 @j_ws_end                ; b.eq j_ws_end
-3f0f0071                          ; cmp w25, #3
-00000054 @j_ws_end                ; b.eq j_ws_end
+df340071                          ; cmp w6, #13
+00000054 @j_ws_next               ; b.eq j_ws_next
+c6240051                          ; sub w6, w6, #9
+df040071                          ; cmp w6, #1
+08000054 @j_ws_end                ; b.hi j_ws_end
 j_ws_next:
-8c0500b1                          ; adds x12, x12, #1
+8c050091                          ; add x12, x12, #1
 00000014 @j_ws_loop               ; b j_ws_loop
 j_ws_end:
 e6030caa                          ; mov x6, x12
-1e8740f8                          ; ldr x30, [x24], #8
 c0035fd6                          ; ret
 
 ; Decode one UTF-8 unit, advancing x12. w6 is packed little-endian; w7 is length, 0 or -1.

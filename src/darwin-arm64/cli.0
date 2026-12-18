@@ -80,6 +80,18 @@ cli_next:
 0b000010 @cli_flag_version_short  ; adr x11, cli_flag_version_short
 00000094 @eq                      ; bl eq
 06000035 @cli_version             ; cbnz w6, cli_version
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_daemon         ; adr x11, cli_flag_daemon
+00000094 @eq                      ; bl eq
+06000035 @cli_daemon_flag         ; cbnz w6, cli_daemon_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_client         ; adr x11, cli_flag_client
+00000094 @eq                      ; bl eq
+06000035 @cli_client_flag         ; cbnz w6, cli_client_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_socket         ; adr x11, cli_flag_socket
+00000094 @eq                      ; bl eq
+06000035 @cli_socket_flag         ; cbnz w6, cli_socket_flag
 0c000010 @cli_err_flag            ; adr x12, cli_err_flag
 00000014 @fail                    ; b fail
 
@@ -98,6 +110,23 @@ cli_json_flag:
 39008052                          ; mov w25, #1
 d90000b8                          ; stur w25, [x6]
 00000014 @cli_next                ; b cli_next
+cli_daemon_flag:
+27008052                          ; mov w7, #1
+00000014 @cli_set_mode            ; b cli_set_mode
+cli_client_flag:
+47008052                          ; mov w7, #2
+cli_set_mode:
+06000010 @cli_mode                ; adr x6, cli_mode
+d90040b9                          ; ldr w25, [x6]
+19000034 @cli_store_mode          ; cbz w25, cli_store_mode
+3f03076b                          ; cmp w25, w7
+01000054 @cli_mode_error          ; b.ne cli_mode_error
+cli_store_mode:
+c70000b9                          ; str w7, [x6]
+00000014 @cli_next                ; b cli_next
+cli_socket_flag:
+17000010 @cli_socket_path         ; adr x23, cli_socket_path
+00000014 @cli_take_value          ; b cli_take_value
 cli_model_flag:
 17000010 @model                   ; adr x23, model
 00000014 @cli_take_value          ; b cli_take_value
@@ -171,13 +200,22 @@ cli_invalid_turns:
 0c000010 @cli_err_turns           ; adr x12, cli_err_turns
 00000014 @fail                    ; b fail
 
+cli_mode_error:
+0c000010 @cli_err_mode            ; adr x12, cli_err_mode
+00000014 @fail                    ; b fail
 cli_run:
+06000010 @cli_mode                ; adr x6, cli_mode
+c60040b9                          ; ldr w6, [x6]
+06000035 @cli_socket_run          ; cbnz w6, cli_socket_run
+06000010 @cli_socket_path         ; adr x6, cli_socket_path
+c60040f9                          ; ldr x6, [x6]
+060000b5 @cli_mode_error          ; cbnz x6, cli_mode_error
 090000b4 @cli_stdin               ; cbz x9, cli_stdin
 ec0309aa                          ; mov x12, x9
 00000094 @ask                     ; bl ask
 15000035 @cli_exit                ; cbnz w21, cli_exit
 cli_stdin:
-0a000010 @cli_input               ; adr x10, cli_input
+0a000090 @cli_input               ; adrp x10, cli_input
 fcff9fd2                          ; mov x28, #0xffff
 49011c8b                          ; add x9, x10, x28
 f4030aaa                          ; mov x20, x10
@@ -190,7 +228,7 @@ df0217eb                          ; cmp x22, x23
 cli_read_chunk:
 e6031f2a                          ; mov w6, wzr
 ec031f2a                          ; mov w12, wzr
-0b000010 @cli_chunk               ; adr x11, cli_chunk
+0b000090 @cli_chunk               ; adrp x11, cli_chunk
 08008252                          ; mov w8, #0x1000
 e0030caa                          ; mov x0, x12
 e1030baa                          ; mov x1, x11
@@ -270,6 +308,340 @@ cli_no_prompt:
 0c000010 @cli_err_no_prompt       ; adr x12, cli_err_no_prompt
 00000014 @fail                    ; b fail
 
+; Bind first. On EADDRINUSE only, check for an abandoned socket once.
+cli_socket_run:
+df040071                          ; cmp w6, #1
+01000054 @cli_client              ; b.ne cli_client
+090000b5 @cli_mode_error          ; cbnz x9, cli_mode_error
+00000094 @cli_make_socket         ; bl cli_make_socket
+1b000010 @daemon_listener         ; adr x27, daemon_listener
+740300b9                          ; str w20, [x27]
+e00780d2                          ; mov x0, #0x3f
+900780d2                          ; mov x16, #60
+011000d4                          ; svc #0x80
+f50300aa                          ; mov x21, x0
+17008052                          ; mov w23, #0
+daemon_bind:
+e00314aa                          ; mov x0, x20
+01000010 @cli_sockaddr            ; adr x1, cli_sockaddr
+420d80d2                          ; mov x2, #106
+100d80d2                          ; mov x16, #104
+011000d4                          ; svc #0x80
+03000054 @daemon_bound            ; b.lo daemon_bound
+17000035 @cli_bind_error          ; cbnz w23, cli_bind_error
+1fc00071                          ; cmp w0, #48
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+37008052                          ; mov w23, #1
+; Darwin stat64: reject non-socket files, symlinks and foreign sockets.
+00000010 @cli_sockaddr            ; adr x0, cli_sockaddr
+00080091                          ; add x0, x0, #2
+018302d1                          ; sub x1, x24, #160
+902a80d2                          ; mov x16, #340
+011000d4                          ; svc #0x80
+02000054 @cli_bind_error          ; b.hs cli_bind_error
+06435678                          ; ldurh w6, [x24, #-156]
+c67c0c53                          ; lsr w6, w6, #12
+df300071                          ; cmp w6, #12
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+300380d2                          ; mov x16, #25
+011000d4                          ; svc #0x80
+060357b8                          ; ldur w6, [x24, #-144]
+df00006b                          ; cmp w6, w0
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+; Probe using a separate descriptor. Only ECONNREFUSED indicates a stale node.
+20008052                          ; mov w0, #1
+21008052                          ; mov w1, #1
+02008052                          ; mov w2, #0
+300c80d2                          ; mov x16, #97
+011000d4                          ; svc #0x80
+02000054 @cli_bind_error          ; b.hs cli_bind_error
+f603002a                          ; mov w22, w0
+01000010 @cli_sockaddr            ; adr x1, cli_sockaddr
+420d80d2                          ; mov x2, #106
+500c80d2                          ; mov x16, #98
+011000d4                          ; svc #0x80
+03000054 @cli_bind_error          ; b.lo cli_bind_error
+1ff40071                          ; cmp w0, #61
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+e003162a                          ; mov w0, w22
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+; Check device/inode again before unlink. Use a private parent directory.
+00000010 @cli_sockaddr            ; adr x0, cli_sockaddr
+00080091                          ; add x0, x0, #2
+010305d1                          ; sub x1, x24, #320
+902a80d2                          ; mov x16, #340
+011000d4                          ; svc #0x80
+02000054 @cli_bind_error          ; b.hs cli_bind_error
+010305d1                          ; sub x1, x24, #320
+261c40a9                          ; ldp x6, x7, [x1]
+28244aa9                          ; ldp x8, x9, [x1, #160]
+df0008eb                          ; cmp x6, x8
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+ff0009eb                          ; cmp x7, x9
+01000054 @cli_bind_error          ; b.ne cli_bind_error
+00000010 @cli_sockaddr            ; adr x0, cli_sockaddr
+00080091                          ; add x0, x0, #2
+500180d2                          ; mov x16, #10
+011000d4                          ; svc #0x80
+02000054 @cli_bind_error          ; b.hs cli_bind_error
+00000014 @daemon_bind             ; b daemon_bind
+daemon_bound:
+e00315aa                          ; mov x0, x21
+900780d2                          ; mov x16, #60
+011000d4                          ; svc #0x80
+e00314aa                          ; mov x0, x20
+010280d2                          ; mov x1, #16
+500d80d2                          ; mov x16, #106
+011000d4                          ; svc #0x80
+02000054 @cli_bind_error          ; b.hs cli_bind_error
+
+; Idle blocking accept. Treat transient resource and peer errors as retryable.
+daemon_accept:
+; Reap a timed-out worker even when no new prompts arrive. Block indefinitely
+; on both descriptors only while a worker exists; no periodic timer.
+08000010 @tr_worker_state         ; adr x8, tr_worker_state
+060140b9                          ; ldr w6, [x8]
+06000034 @daemon_block            ; cbz w6, daemon_block
+07000010 @daemon_listener         ; adr x7, daemon_listener
+e70040b9                          ; ldr w7, [x7]
+080540b9                          ; ldr w8, [x8, #4]
+26008052                          ; mov w6, #1
+004300d1                          ; sub x0, x24, #16
+07180029                          ; stp w7, w6, [x0]
+08180129                          ; stp w8, w6, [x0, #8]
+41008052                          ; mov w1, #2
+02008012                          ; mov w2, #-1
+d01c80d2                          ; mov x16, #230
+011000d4                          ; svc #0x80
+02000054 @daemon_block            ; b.hs daemon_block
+06e35f78                          ; ldurh w6, [x24, #-2]
+06000034 @daemon_block            ; cbz w6, daemon_block
+00000094 @tr_worker_reset         ; bl tr_worker_reset
+00000014 @daemon_accept           ; b daemon_accept
+daemon_block:
+1b000010 @daemon_listener         ; adr x27, daemon_listener
+600340b9                          ; ldr w0, [x27]
+e1031faa                          ; mov x1, xzr
+e2031faa                          ; mov x2, xzr
+d00380d2                          ; mov x16, #30
+011000d4                          ; svc #0x80
+03000054 @daemon_peer_open        ; b.lo daemon_peer_open
+1f100071                          ; cmp w0, #4
+00000054 @daemon_accept           ; b.eq daemon_accept
+e0031faa                          ; mov x0, xzr
+e1031faa                          ; mov x1, xzr
+820c80d2                          ; mov x2, #100
+d01c80d2                          ; mov x16, #230
+011000d4                          ; svc #0x80
+00000014 @daemon_accept           ; b daemon_accept
+daemon_peer_open:
+f403002a                          ; mov w20, w0
+86060011                          ; add w6, w20, #1
+1b000010 @daemon_peer             ; adr x27, daemon_peer
+660300b9                          ; str w6, [x27]
+; Reclaim the arenas before any request uses them. Advice is best effort.
+020180d2                          ; mov x2, #8
+00000094 @daemon_advise           ; bl daemon_advise
+00000094 @cli_configure_socket    ; bl cli_configure_socket
+02000054 @daemon_finish           ; b.hs daemon_finish
+ec03142a                          ; mov w12, w20
+00000094 @cli_read_prompt         ; bl cli_read_prompt
+060000b4 @daemon_finish           ; cbz x6, daemon_finish
+00000094 @cli_submit_line         ; bl cli_submit_line
+daemon_finish:
+; Also reached from an abandoned ask/fail stack. Restore the launch x24.
+f8134091                          ; add x24, sp, #4, lsl #12
+1b000010 @cursor                  ; adr x27, cursor
+7f0300f9                          ; str xzr, [x27]
+e20080d2                          ; mov x2, #7
+00000094 @daemon_advise           ; bl daemon_advise
+1b000010 @daemon_peer             ; adr x27, daemon_peer
+600340b9                          ; ldr w0, [x27]
+7f0300b9                          ; str wzr, [x27]
+00040051                          ; sub w0, w0, #1
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+00000014 @daemon_accept           ; b daemon_accept
+
+daemon_advise:
+00000090 @bss_cold_start          ; adrp x0, bss_cold_start
+01000090 @bss_cold_end            ; adrp x1, bss_cold_end
+210000cb                          ; sub x1, x1, x0
+700980d2                          ; mov x16, #75
+011000d4                          ; svc #0x80
+c0035fd6                          ; ret
+
+; Read a single request into cli_input, leaving one byte for its terminator.
+; x12 is the input fd. Return null for an empty request, otherwise x6 = text.
+cli_read_prompt:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+0a000090 @cli_input               ; adrp x10, cli_input
+49414091                          ; add x9, x10, #16, lsl #12
+f4030aaa                          ; mov x20, x10
+cli_prompt_read:
+9f0209eb                          ; cmp x20, x9
+02000054 @cli_read_full           ; b.hs cli_read_full
+eb0314aa                          ; mov x11, x20
+280114cb                          ; sub x8, x9, x20
+00000094 @cli_read_fd             ; bl cli_read_fd
+df0000f1                          ; cmp x6, #0
+04000054 @cli_prompt_read_error   ; b.mi cli_prompt_read_error
+00000054 @cli_prompt_end          ; b.eq cli_prompt_end
+9602068b                          ; add x22, x20, x6
+cli_prompt_scan:
+99024039                          ; ldrb w25, [x20]
+19000034 @cli_read_nul            ; cbz w25, cli_read_nul
+3f2b0071                          ; cmp w25, #10
+00000054 @cli_prompt_end          ; b.eq cli_prompt_end
+94060091                          ; add x20, x20, #1
+9f0216eb                          ; cmp x20, x22
+01000054 @cli_prompt_scan         ; b.ne cli_prompt_scan
+00000014 @cli_prompt_read         ; b cli_prompt_read
+cli_prompt_end:
+9f020039                          ; strb wzr, [x20]
+9f020aeb                          ; cmp x20, x10
+46119f9a                          ; csel x6, x10, xzr, ne
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+cli_prompt_read_error:
+0c000010 @cli_err_request_read    ; adr x12, cli_err_request_read
+00000014 @fail                    ; b fail
+
+; Client sends one line (or an EOF-terminated request), then relays output
+; as it arrives. Its half-close leaves the response side open.
+cli_client:
+090000b5 @cli_client_prepare      ; cbnz x9, cli_client_prepare
+ec031f2a                          ; mov w12, wzr
+00000094 @cli_read_prompt         ; bl cli_read_prompt
+060000b4 @cli_no_prompt           ; cbz x6, cli_no_prompt
+e90306aa                          ; mov x9, x6
+cli_client_prepare:
+f6031faa                          ; mov x22, xzr
+fcff9f52                          ; mov w28, #0xffff
+cli_client_length:
+39697638                          ; ldrb w25, [x9, x22]
+19000034 @cli_client_connect      ; cbz w25, cli_client_connect
+3f2b0071                          ; cmp w25, #10
+00000054 @cli_client_connect      ; b.eq cli_client_connect
+df021ceb                          ; cmp x22, x28
+02000054 @cli_read_full           ; b.hs cli_read_full
+d6060091                          ; add x22, x22, #1
+00000014 @cli_client_length       ; b cli_client_length
+cli_client_connect:
+160000b4 @cli_no_prompt           ; cbz x22, cli_no_prompt
+00000094 @cli_make_socket         ; bl cli_make_socket
+e00314aa                          ; mov x0, x20
+01000010 @cli_sockaddr            ; adr x1, cli_sockaddr
+420d80d2                          ; mov x2, #106
+500c80d2                          ; mov x16, #98
+011000d4                          ; svc #0x80
+02000054 @cli_connect_error       ; b.hs cli_connect_error
+ec0314aa                          ; mov x12, x20
+eb0309aa                          ; mov x11, x9
+e80316aa                          ; mov x8, x22
+00000094 @out                     ; bl out
+e00314aa                          ; mov x0, x20
+210080d2                          ; mov x1, #1
+d01080d2                          ; mov x16, #134
+011000d4                          ; svc #0x80
+02000054 @cli_connect_error       ; b.hs cli_connect_error
+cli_client_relay:
+ec0314aa                          ; mov x12, x20
+0b000090 @cli_chunk               ; adrp x11, cli_chunk
+080082d2                          ; mov x8, #4096
+00000094 @cli_read_fd             ; bl cli_read_fd
+df0000f1                          ; cmp x6, #0
+04000054 @cli_connect_error       ; b.mi cli_connect_error
+00000054 @cli_client_close        ; b.eq cli_client_close
+e80306aa                          ; mov x8, x6
+2c008052                          ; mov w12, #1
+00000094 @out                     ; bl out
+00000014 @cli_client_relay        ; b cli_client_relay
+cli_client_close:
+e00314aa                          ; mov x0, x20
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+00000014 @cli_exit                ; b cli_exit
+
+; Read with EINTR retry. Keep the fd, buffer and count for the caller.
+cli_read_fd:
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df1000b1                          ; cmn x6, #4
+00000054 @cli_read_fd             ; b.eq cli_read_fd
+c0035fd6                          ; ret
+
+; Open a blocking AF_UNIX stream. The path is at most 103 bytes plus NUL.
+; x20 returns the fd; x9 and x22 survive for the client prompt.
+cli_make_socket:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+1b000010 @cli_socket_path         ; adr x27, cli_socket_path
+6c0340f9                          ; ldr x12, [x27]
+0c0000b5 @cli_have_path           ; cbnz x12, cli_have_path
+0c000010 @cli_default_socket      ; adr x12, cli_default_socket
+cli_have_path:
+00000094 @strlen                  ; bl strlen
+060000b4 @cli_path_error          ; cbz x6, cli_path_error
+df9c01f1                          ; cmp x6, #103
+08000054 @cli_path_error          ; b.hi cli_path_error
+c8040091                          ; add x8, x6, #1
+eb030caa                          ; mov x11, x12
+0c000010 @cli_sockaddr            ; adr x12, cli_sockaddr
+592d8052                          ; mov w25, #0x016a
+99250078                          ; strh w25, [x12], #2
+00000094 @copy                    ; bl copy
+200080d2                          ; mov x0, #1
+210080d2                          ; mov x1, #1
+e2031faa                          ; mov x2, xzr
+300c80d2                          ; mov x16, #97
+011000d4                          ; svc #0x80
+02000054 @cli_socket_error        ; b.hs cli_socket_error
+f403002a                          ; mov w20, w0
+00000094 @cli_configure_socket    ; bl cli_configure_socket
+02000054 @cli_socket_error        ; b.hs cli_socket_error
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; FD_CLOEXEC prevents tool/helper programs inheriting either daemon socket.
+; Set SO_NOSIGPIPE before any write; an EPIPE aborts only the current request.
+; Return carry on error; do not change x20 (fd).
+cli_configure_socket:
+e00314aa                          ; mov x0, x20
+410080d2                          ; mov x1, #2
+220080d2                          ; mov x2, #1
+900b80d2                          ; mov x16, #92
+011000d4                          ; svc #0x80
+02000054 @cli_configure_done      ; b.hs cli_configure_done
+e00314aa                          ; mov x0, x20
+e1ff9fd2                          ; mov x1, #0xffff
+420482d2                          ; mov x2, #0x1022
+03000010 @cli_socket_one          ; adr x3, cli_socket_one
+840080d2                          ; mov x4, #4
+25008052                          ; mov w5, #1
+650000b9                          ; str w5, [x3]
+300d80d2                          ; mov x16, #105
+011000d4                          ; svc #0x80
+cli_configure_done:
+c0035fd6                          ; ret
+
+cli_path_error:
+0c000010 @cli_err_path            ; adr x12, cli_err_path
+00000014 @fail                    ; b fail
+cli_socket_error:
+0c000010 @cli_err_socket          ; adr x12, cli_err_socket
+00000014 @fail                    ; b fail
+cli_bind_error:
+0c000010 @cli_err_bind            ; adr x12, cli_err_bind
+00000014 @fail                    ; b fail
+cli_connect_error:
+0c000010 @cli_err_connect         ; adr x12, cli_err_connect
+00000014 @fail                    ; b fail
+
 envp:
 .buf 8
 model:
@@ -286,8 +658,22 @@ cursor:
 .buf 8
 toolname:
 .buf 128
+cli_socket_path:
+.buf 8
+cli_mode:
+.buf 4
+daemon_listener:
+.buf 4
+daemon_peer:
+.buf 4
+cli_socket_one:
+.buf 4
+cli_sockaddr:
+.buf 112
+.align 16384
 cli_input:
 .buf 65536
+.align 16384
 cli_chunk:
 .buf 4096
 cli_default_model:
@@ -319,9 +705,9 @@ cli_flag_version:
 cli_flag_version_short:
 .str "-v"
 cli_version_text:
-.str "pi-zero 0.1.0"
+.str "pi-zero 0.2.0"
 cli_usage:
-.str "Usage: pi-zero [options] [--] [prompt]\n  -p, --print  Ask once (prompt or stdin)\n  --model MODEL (gpt-4o-mini)\n  --api-url URL (full endpoint)\n  --system TEXT\n  --max-turns N (10)\n  --json  Assistant JSONL\n  -v, --version   -h, --help\nDefault: line REPL until EOF."
+.str "Usage: pi-zero [options] [--] [prompt]\n  -p, --print  Ask once (prompt or stdin)\n  --model MODEL (gpt-4o-mini)\n  --api-url URL (full endpoint)\n  --system TEXT\n  --max-turns N (10)\n  --json  Assistant JSONL\n  --daemon  Serve one prompt per local connection (no prompt argument)\n  --client  Send one prompt (argument or stdin line) to the daemon\n  --socket PATH  Unix socket (default /tmp/pi-zero.sock)\n  -v, --version   -h, --help\nDefault: line REPL until EOF.\nUse a private socket directory. Refused, same-owner stale sockets are replaced."
 cli_err_flag:
 .str "pi-zero: unknown option (see --help)"
 cli_err_extra:
@@ -333,8 +719,28 @@ cli_err_turns:
 cli_err_read:
 .str "pi-zero: could not read stdin"
 cli_err_full:
-.str "pi-zero: stdin prompt exceeds 65535 bytes"
+.str "pi-zero: prompt exceeds 65535 bytes"
 cli_err_nul:
-.str "pi-zero: stdin prompt contains a NUL byte"
+.str "pi-zero: prompt contains a NUL byte"
 cli_err_no_prompt:
 .str "pi-zero: no prompt provided"
+cli_flag_daemon:
+.str "--daemon"
+cli_flag_client:
+.str "--client"
+cli_flag_socket:
+.str "--socket"
+cli_default_socket:
+.str "/tmp/pi-zero.sock"
+cli_err_mode:
+.str "pi-zero: choose --daemon (no prompt) or --client; --socket requires either mode"
+cli_err_path:
+.str "pi-zero: socket path must be 1 to 103 bytes"
+cli_err_socket:
+.str "pi-zero: could not create or configure Unix socket"
+cli_err_bind:
+.str "pi-zero: could not bind or listen on Unix socket"
+cli_err_connect:
+.str "pi-zero: Unix socket connection failed"
+cli_err_request_read:
+.str "pi-zero: could not read request"

@@ -17,6 +17,26 @@ test_stdin_print_and_invalid_options (__main__.Integration.test_stdin_print_and_
 test_tool_failures_are_reported_and_loop_continues (__main__.Integration.test_tool_failures_are_reported_and_loop_continues) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 2.168s
+Ran 17 tests in 2.270s
 
 OK
+test_chunked_three_turn_read_edit (__main__.MacV2.test_chunked_three_turn_read_edit) ... ok
+test_daemon_client_multi_turn_and_shutdown (__main__.MacV2.test_daemon_client_multi_turn_and_shutdown) ... ok
+test_explicit_connection_close (__main__.MacV2.test_explicit_connection_close) ... ok
+test_keepalive_three_turn_read_edit (__main__.MacV2.test_keepalive_three_turn_read_edit) ... ok
+test_safe_socket_collision (__main__.MacV2.test_safe_socket_collision) ... ok
+test_stale_eof_reconnect (__main__.MacV2.test_stale_eof_reconnect) ... ok
+test_tcp_nodelay_trace (__main__.MacV2.test_tcp_nodelay_trace) ... skipped 'syscall trace is provided by the emulator'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.180s
+
+OK (skipped=1)
+test_arm64_guest_to_tls (__main__.HTTPSWorker.test_arm64_guest_to_tls) ... skipped 'fixture relocation requires the unsigned zero pack image'
+test_idle_exit_and_eof (__main__.HTTPSWorker.test_idle_exit_and_eof) ... ok
+test_tls_reuse_auth_reset_redirect_and_cap (__main__.HTTPSWorker.test_tls_reuse_auth_reset_redirect_and_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.924s
+
+OK (skipped=1)
