@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/RAM-24%E2%80%9356%20KiB%20RSS-10B981?style=flat-square" alt="RAM: 24-56 KiB RSS" />
   <img src="https://img.shields.io/badge/startup-0.457%20ms-38BDF8?style=flat-square" alt="Startup: 0.457 ms" />
   <img src="https://img.shields.io/badge/deps-0%20(no%20libc)-0F172A?style=flat-square" alt="Zero dynamic dependencies" />
-  <img src="https://img.shields.io/badge/tests-27%2F27%20passing-10B981?style=flat-square" alt="17/17 tests passing" />
+  <img src="https://img.shields.io/badge/tests-54%2F54%20passing-10B981?style=flat-square" alt="17/17 tests passing" />
   <img src="https://img.shields.io/badge/zerolang-v0.12.0-38BDF8?style=flat-square" alt="Zerolang v0.12.0" />
 </p>
 
@@ -177,6 +177,21 @@ make build-https-worker
 ```
 
 See [`docs/MACOS_DAEMON.md`](docs/MACOS_DAEMON.md) and [`docs/OPTIMIZATION_RESEARCH.md`](docs/OPTIMIZATION_RESEARCH.md) for the full architecture, `launchd` plists (`macos/com.pi-zero.agent.plist`, `macos/com.pi-zero.ondemand.plist`), and security details.
+
+### 4. Native Terminal UI (`pi-zero-tui`)
+
+A separate zero-dependency POSIX C99 terminal UI (**69424 B** signed on Apple Silicon macOS with **1.34 MiB** idle footprint / **0.0%** idle CPU; **63712 B** static musl on Linux x86-64; zero Node, zero Python, zero ncurses) so your always-on `pi-zero --daemon` stays untouched at 1.09 MiB:
+
+```sh
+# Attach to your always-on Mac daemon (sub-millisecond handoff)
+pi-zero-tui --socket ~/.pi-zero/agent.sock
+
+# Or run standalone (spawns pi-zero --json directly)
+pi-zero-tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
+```
+
+- **Features:** Live status bar (mode, model, turns, tools, latency ms, scroll offset), formatted tool-call cards (`read`, `write`, `edit`, `bash`), strict ANSI/OSC escape-injection sanitization, full line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, prompt history Up/Down, bracketed paste up to 64 KiB), scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, mouse wheel), slash commands (`/help`, `/clear`, `/status`, `/raw`, `/model NAME`, `/quit`), dynamic `SIGWINCH` resize, `Ctrl-C` mid-turn cancel, and guaranteed `termios` restoration.
+- **Verified across 27 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)).
 
 ### CLI Flags & Environment Variables
 

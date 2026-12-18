@@ -15,6 +15,8 @@ PREFIX="${PI_ZERO_PREFIX:-${HOME:-}/.local}"
 
 SHA_LINUX_X64="c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b"
 SHA_DARWIN_ARM64="9b6949f8cb6ded40a88455d50684e45d134fb45b8caa2ed1c0a9de7f50cf35c4"
+SHA_TUI_LINUX_X64="4f72068ba6e4eb5c26ba7c1983727f9f919a16bf3077e1a5b7b77db057ed3eb3"
+SHA_TUI_DARWIN_ARM64="1446d281fadbec9d858a97bd9727734192ba3818711f5736a696572168044373"
 
 fail() {
   printf 'pi-zero install: %s\n' "$1" >&2
@@ -27,10 +29,14 @@ case "${os}:${arch}" in
   Linux:x86_64)
     asset="bin/pi-zero"
     expected_sha="$SHA_LINUX_X64"
+    tui_asset="bin/pi-zero-tui"
+    tui_expected_sha="$SHA_TUI_LINUX_X64"
     ;;
   Darwin:arm64)
     asset="bin/pi-zero-darwin-arm64"
     expected_sha="$SHA_DARWIN_ARM64"
+    tui_asset="bin/pi-zero-tui-darwin-arm64"
+    tui_expected_sha="$SHA_TUI_DARWIN_ARM64"
     ;;
   *)
     fail "unsupported platform ${os} ${arch} (supported: Linux x86_64, macOS Apple Silicon arm64)"
@@ -70,6 +76,20 @@ fi
 
 printf 'Installed pi-zero (%s bytes) to %s/bin/pi-zero\n' "$(wc -c < "$PREFIX/bin/pi-zero" | tr -d ' ')" "$PREFIX"
 "$PREFIX/bin/pi-zero" --version
+
+tui_url="https://raw.githubusercontent.com/${REPO}/${REF}/${tui_asset}"
+printf 'Downloading pi-zero-tui (%s %s) from %s ...\n' "$os" "$arch" "$tui_url"
+curl -fsSL "$tui_url" -o "$tmpdir/pi-zero-tui"
+tui_actual_sha="$($sha_cmd "$tmpdir/pi-zero-tui" | awk '{print $1}')"
+if [ "$REF" = "main" ] && [ "$tui_actual_sha" != "$tui_expected_sha" ]; then
+  fail "pi-zero-tui SHA-256 mismatch (expected ${tui_expected_sha}, got ${tui_actual_sha})"
+fi
+install -m 755 "$tmpdir/pi-zero-tui" "$PREFIX/bin/pi-zero-tui"
+if [ "$os" = "Darwin" ]; then
+  codesign --verify --strict "$PREFIX/bin/pi-zero-tui" 2>/dev/null || codesign -f -s - "$PREFIX/bin/pi-zero-tui"
+fi
+printf 'Installed pi-zero-tui (%s bytes) to %s/bin/pi-zero-tui\n' "$(wc -c < "$PREFIX/bin/pi-zero-tui" | tr -d ' ')" "$PREFIX"
+"$PREFIX/bin/pi-zero-tui" --version
 
 case ":${PATH:-}:" in
   *":$PREFIX/bin:"*) ;;
