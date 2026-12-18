@@ -21,7 +21,7 @@ import tty
 
 
 NODE = Path('/tmp/baseline/node_modules/.bin/pi')
-ZERO = Path(__file__).resolve().parent / 'bin/pi-zero'
+ZERO = Path(__file__).resolve().parent.parent / 'bin/pi-zero'
 TIMEOUT = 15
 PATH = '/usr/local/bin:/usr/bin:/bin'
 WRITE_SYSCALLS = {'x86_64': {'1', '20'}, 'aarch64': {'64', '66'}}  # write, writev

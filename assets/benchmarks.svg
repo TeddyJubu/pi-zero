@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="pi-zero 0.1.0 vs Node.js Pi 1.10.0 benchmark comparison">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="mutedBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#1E293B"/>
+    </pattern>
+  </defs>
+
+  <!-- Card frame -->
+  <rect x="0.5" y="0.5" width="879" height="429" rx="16" fill="url(#bg)" stroke="#1E293B"/>
+  <rect x="1" y="1" width="878" height="428" rx="15" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">pi-zero 0.1.0 vs Node.js Pi 1.10.0</text>
+  <text x="32" y="64" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5">Linux x86-64 · Same 3-turn mock-LLM read/edit workload · Measured via /proc VmHWM (median of 5 runs)</text>
+
+  <!-- Legend pills -->
+  <rect x="598" y="25" width="118" height="26" rx="13" fill="#064E3B" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="614" cy="38" r="4.5" fill="#10B981"/>
+  <text x="626" y="42.5" fill="#ECFDF5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">pi-zero</text>
+
+  <rect x="726" y="25" width="122" height="26" rx="13" fill="#1E293B" stroke="#475569" stroke-opacity="0.6"/>
+  <circle cx="742" cy="38" r="4.5" fill="#64748B"/>
+  <text x="754" y="42.5" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">Node.js Pi</text>
+
+  <line x1="32" y1="82" x2="848" y2="82" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Metric 1: --version Peak RSS -->
+  <g transform="translate(32, 104)">
+    <text x="0" y="0" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13.5" font-weight="600">--version Peak RAM (VmHWM)</text>
+    <rect x="698" y="-14" width="118" height="22" rx="6" fill="#064E3B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="757" y="1" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">4,748× less RAM</text>
+
+    <!-- pi-zero bar -->
+    <text x="0" y="26" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">pi-zero</text>
+    <rect x="92" y="15" width="560" height="14" rx="4" fill="#111827"/>
+    <rect x="92" y="15" width="6" height="14" rx="3" fill="url(#accent)"/>
+    <text x="664" y="26" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">24 KiB</text>
+
+    <!-- Node Pi bar -->
+    <text x="0" y="48" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Node Pi</text>
+    <rect x="92" y="37" width="560" height="14" rx="4" fill="url(#mutedBar)"/>
+    <text x="664" y="48" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">113,964 KiB</text>
+  </g>
+
+  <!-- Metric 2: 3-Turn Session Peak RSS -->
+  <g transform="translate(32, 182)">
+    <text x="0" y="0" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13.5" font-weight="600">3-Turn Read/Edit Session Peak RAM (VmHWM)</text>
+    <rect x="698" y="-14" width="118" height="22" rx="6" fill="#064E3B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="757" y="1" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">2,271× less RAM</text>
+
+    <text x="0" y="26" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">pi-zero</text>
+    <rect x="92" y="15" width="560" height="14" rx="4" fill="#111827"/>
+    <rect x="92" y="15" width="7" height="14" rx="3" fill="url(#accent)"/>
+    <text x="664" y="26" fill="#34D399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">56 KiB</text>
+
+    <text x="0" y="48" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Node Pi</text>
+    <rect x="92" y="37" width="560" height="14" rx="4" fill="url(#mutedBar)"/>
+    <text x="664" y="48" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">127,188 KiB</text>
+  </g>
+
+  <!-- Metric 3: Startup Latency -->
+  <g transform="translate(32, 260)">
+    <text x="0" y="0" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13.5" font-weight="600">Cold Startup Time (--version, median of 5)</text>
+    <rect x="708" y="-14" width="108" height="22" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="762" y="1" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">557× faster</text>
+
+    <text x="0" y="26" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">pi-zero</text>
+    <rect x="92" y="15" width="560" height="14" rx="4" fill="#111827"/>
+    <rect x="92" y="15" width="8" height="14" rx="3" fill="url(#accent)"/>
+    <text x="664" y="26" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">0.457 ms</text>
+
+    <text x="0" y="48" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Node Pi</text>
+    <rect x="92" y="37" width="560" height="14" rx="4" fill="url(#mutedBar)"/>
+    <text x="664" y="48" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">254.532 ms</text>
+  </g>
+
+  <!-- Metric 4: 3-Turn Session Latency -->
+  <g transform="translate(32, 338)">
+    <text x="0" y="0" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13.5" font-weight="600">3-Turn Tool-Calling Session Latency (median of 5)</text>
+    <rect x="708" y="-14" width="108" height="22" rx="6" fill="#0C4A6E" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="762" y="1" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">207× faster</text>
+
+    <text x="0" y="26" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">pi-zero</text>
+    <rect x="92" y="15" width="560" height="14" rx="4" fill="#111827"/>
+    <rect x="92" y="15" width="11" height="14" rx="3" fill="url(#accent)"/>
+    <text x="664" y="26" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">1.890 ms</text>
+
+    <text x="0" y="48" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Node Pi</text>
+    <rect x="92" y="37" width="560" height="14" rx="4" fill="url(#mutedBar)"/>
+    <text x="664" y="48" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">390.723 ms</text>
+  </g>
+
+  <!-- Footer strip -->
+  <text x="32" y="412" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Binary: 12,150 B static PIE ELF64 · 0 dynamic deps · 0 libc · 17/17 integration tests passed · Bars scaled linearly (min 6 px visible)</text>
+</svg>

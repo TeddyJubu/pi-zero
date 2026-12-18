@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Benchmark fresh CLI executions on Linux (Python 3.9+, /proc and pidfds).
 
-Run: python3 benchmark.py [--runs 3] [--target node|pi-zero|both]
+Run: python3 benchmarks/benchmark.py [--runs 3] [--target node|pi-zero|both]
 Times are wall-clock spawn-to-exit; filesystem caches are not flushed. The Node
 compile cache is disabled. RSS is the CLI process's own VmHWM, not a process-tree
 sum (in particular, it does not include pi-zero's curl helpers).
@@ -24,7 +24,7 @@ import time
 
 
 NODE = Path('/tmp/baseline/node_modules/.bin/pi')
-ZERO = Path(__file__).resolve().parent / 'bin/pi-zero'
+ZERO = Path(__file__).resolve().parent.parent / 'bin/pi-zero'
 MODEL = 'benchmark-model'
 PROVIDER = 'benchmark-local'
 KEY = 'dummy-loopback-benchmark-key'

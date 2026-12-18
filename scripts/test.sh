@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 export PATH="$HOME/.zerolang/bin:$PATH"
 # Probe the requested interfaces, not substitutes shadowing the installed binary.
 probe() {
@@ -11,6 +11,6 @@ probe() {
 probe check --json
 probe build
 rm -f bin/pi-zero bin/pi-zero.hex
-./build.sh
+./scripts/build.sh
 zero lint-offsets --file bin/pi-zero.hex --json
-python3 tests.py -v
+python3 tests/test_integration.py -v

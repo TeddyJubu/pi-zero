@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="pi-zero Zerolang build pipeline and ELF64 runtime architecture">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#1E293B"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="459" rx="16" fill="url(#bg2)" stroke="#1E293B"/>
+  <rect x="1" y="1" width="878" height="458" rx="15" fill="url(#grid2)" opacity="0.55"/>
+
+  <!-- Title -->
+  <text x="32" y="40" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3">Architecture &amp; Zerolang Build Pipeline</text>
+  <text x="32" y="61" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12.5">Six hand-authored x86-64 hex modules linked into a single 12,150-byte static PIE with demand-paged BSS and zero heap</text>
+
+  <!-- Row 1: 6 Source Modules -->
+  <text x="32" y="92" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">1. SOURCE MODULES (zero.graph)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, monospace">
+    <rect x="32" y="102" width="128" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="44" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/cli.0</text>
+    <text x="44" y="140" fill="#94A3B8" font-size="10">Args, stdin,</text>
+    <text x="44" y="153" fill="#94A3B8" font-size="10">print &amp; REPL</text>
+
+    <rect x="170" y="102" width="128" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="182" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/core.0</text>
+    <text x="182" y="140" fill="#94A3B8" font-size="10">Prompt, history,</text>
+    <text x="182" y="153" fill="#94A3B8" font-size="10">agent loop</text>
+
+    <rect x="308" y="102" width="128" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="320" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/json.0</text>
+    <text x="320" y="140" fill="#94A3B8" font-size="10">Zero-DOM walker,</text>
+    <text x="320" y="153" fill="#94A3B8" font-size="10">UTF-8 &amp; encoder</text>
+
+    <rect x="446" y="102" width="128" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="458" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/tools.0</text>
+    <text x="458" y="140" fill="#94A3B8" font-size="10">read, write,</text>
+    <text x="458" y="153" fill="#94A3B8" font-size="10">KMP exact edit</text>
+
+    <rect x="584" y="102" width="128" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="596" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/http.0</text>
+    <text x="596" y="140" fill="#94A3B8" font-size="10">Raw Linux TCP</text>
+    <text x="596" y="153" fill="#94A3B8" font-size="10">loopback HTTP</text>
+
+    <rect x="722" y="102" width="126" height="62" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="734" y="123" fill="#F8FAFC" font-size="12" font-weight="700">src/transport.0</text>
+    <text x="734" y="140" fill="#94A3B8" font-size="10">fork/execve</text>
+    <text x="734" y="153" fill="#94A3B8" font-size="10">bash &amp; curl TLS</text>
+  </g>
+
+  <!-- Connector bracket down to pipeline -->
+  <path d="M 96 164 L 96 178 L 785 178 L 785 164" fill="none" stroke="#334155" stroke-width="1.2"/>
+  <line x1="440" y1="178" x2="440" y2="202" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Build Pipeline -->
+  <text x="32" y="199" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">2. REPRODUCIBLE BUILD</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, monospace">
+    <rect x="32" y="210" width="230" height="66" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="48" y="233" fill="#7DD3FC" font-size="12.5" font-weight="700">scripts/link.py</text>
+    <text x="48" y="250" fill="#CBD5E1" font-size="10.5">Resolves @rel32 / %rel8 fixups</text>
+    <text x="48" y="264" fill="#94A3B8" font-size="10">Emits ELF64 + PT_LOAD headers</text>
+
+    <line x1="262" y1="243" x2="306" y2="243" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <rect x="314" y="210" width="234" height="66" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="330" y="233" fill="#7DD3FC" font-size="12.5" font-weight="700">bin/pi-zero.hex</text>
+    <text x="330" y="250" fill="#CBD5E1" font-size="10.5">3,197 lines · 467 labels · 0 gaps</text>
+    <text x="330" y="264" fill="#94A3B8" font-size="10">Verified via zero lint-offsets</text>
+
+    <line x1="548" y1="243" x2="592" y2="243" stroke="#10B981" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+    <rect x="600" y="210" width="248" height="66" rx="10" fill="#064E3B" fill-opacity="0.5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="616" y="233" fill="#34D399" font-size="12.5" font-weight="700">bin/pi-zero (12,150 B)</text>
+    <text x="616" y="250" fill="#ECFDF5" font-size="10.5">zero pack --executable</text>
+    <text x="616" y="264" fill="#A7F3D0" font-size="10">Static PIE ELF64 · No libc</text>
+  </g>
+
+  <!-- Row 3: Runtime Memory & Execution Model -->
+  <line x1="32" y1="298" x2="848" y2="298" stroke="#1E293B" stroke-width="1"/>
+  <text x="32" y="321" fill="#10B981" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">3. RUNTIME MEMORY LAYOUT &amp; EXECUTION PATHS</text>
+
+  <!-- Left box: ELF64 Memory Map -->
+  <rect x="32" y="332" width="400" height="104" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="48" y="353" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12.5" font-weight="700">Zero-Heap ELF64 Address Space</text>
+
+  <rect x="48" y="364" width="110" height="32" rx="5" fill="#065F46" stroke="#10B981"/>
+  <text x="103" y="378" text-anchor="middle" fill="#ECFDF5" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PT_LOAD R-X</text>
+  <text x="103" y="391" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, monospace" font-size="9.5">12.1 KB image</text>
+
+  <rect x="166" y="364" width="146" height="32" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="239" y="378" text-anchor="middle" fill="#E0F2FE" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PT_LOAD RW- (BSS)</text>
+  <text x="239" y="391" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="9.5">Demand-paged (24–56 KiB)</text>
+
+  <rect x="320" y="364" width="96" height="32" rx="5" fill="#1E293B" stroke="#64748B"/>
+  <text x="368" y="378" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="10" font-weight="700">GNU_STACK</text>
+  <text x="368" y="391" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">RW- (NX)</text>
+
+  <text x="48" y="420" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">No malloc · No DOM · Read/edit buffers alias safely</text>
+
+  <!-- Right box: Execution paths -->
+  <rect x="448" y="332" width="400" height="104" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="464" y="353" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12.5" font-weight="700">Syscall-Direct Execution Paths</text>
+
+  <rect x="464" y="364" width="178" height="58" rx="6" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="476" y="381" fill="#34D399" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Native (0 subprocesses)</text>
+  <text x="476" y="396" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">• read / write / edit</text>
+  <text x="476" y="410" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">• 127.0.0.1 HTTP sockets</text>
+
+  <rect x="652" y="364" width="180" height="58" rx="6" fill="#1E293B" stroke="#475569"/>
+  <text x="664" y="381" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">Adapters (fork/execve)</text>
+  <text x="664" y="396" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">• bash via GNU timeout</text>
+  <text x="664" y="410" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">• HTTPS/auth via curl FD</text>
+</svg>

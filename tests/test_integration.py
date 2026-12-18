@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local CLI integration tests. Run `python3 tests.py` or `python3 tests.py bench`."""
+"""Local CLI integration tests. Run `python3 tests/test_integration.py` or `python3 tests/test_integration.py bench`."""
 
 import contextlib
 import http.server
@@ -14,7 +14,7 @@ import time
 import unittest
 
 
-BIN = Path(__file__).resolve().parent / "bin" / "pi-zero"
+BIN = Path(__file__).resolve().parent.parent / "bin" / "pi-zero"
 ENDPOINT = "/mock/v1/chat/completions"
 TIMEOUT = 15
 

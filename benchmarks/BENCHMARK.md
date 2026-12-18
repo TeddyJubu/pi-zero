@@ -30,14 +30,14 @@ The host lacked `file`; the output above used `/tmp/filecmd/file -m /tmp/filecmd
 ## Reproduce
 
 ```sh
-./test.sh
+./scripts/test.sh
 # The Node baseline is optional and only used by the comparison scripts.
 npm install --prefix /tmp/baseline --no-audit --no-fund @earendil-works/pi-coding-agent@1.10.0
-python3 benchmark.py --runs 5
-python3 rss.py
+python3 benchmarks/benchmark.py --runs 5
+python3 benchmarks/rss.py
 # Native only: append --target pi-zero to either command.
 # Optional adapter check with a synthetic bearer against localhost:
-python3 benchmark.py --target pi-zero --curl --runs 1
+python3 benchmarks/benchmark.py --target pi-zero --curl --runs 1
 ```
 
 - Fresh processes, new isolated home/config/work directories and disabled Node compile cache. Startup is spawn through exit, including harness launch/wait overhead. **Cold process, not cold disk**: filesystem caches were not cleared. The CLI’s version write was measured separately by flow-stopping a raw PTY, confirming the target executable and blocked write, reading `/proc/<pid>/status` `VmHWM`, and releasing it. This avoids counting the Python parent’s pre-exec RSS.
