@@ -422,7 +422,7 @@ class SocketTests(unittest.TestCase):
                 for prompt in (b"native first", b"native second"):
                     tui.send(prompt + b"\r")
                     self.redraw(tui, b"Native reply: " + prompt, b"idle")
-                self.assertEqual([body["messages"][-1]["content"] for _, body in requests],
+                self.assertEqual([body["messages"][-1]["content"] for _, body, _auth in requests],
                                  ["native first", "native second"])
                 self.quit(tui)
             finally:

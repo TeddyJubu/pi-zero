@@ -53,7 +53,7 @@ class TUI:
     the same read; EOF and timeout assertions include recent terminal output.
     """
 
-    def __init__(self, *args, cwd=None):
+    def __init__(self, *args, cwd=None, setup=None):
         self.master = self.slave = None
         self.proc = None
         self.pending = bytearray()
@@ -65,9 +65,13 @@ class TUI:
             os.set_blocking(self.master, False)
             self.before = termios.tcgetattr(self.slave)
             self.resize(120, 36)
+            env = clean_env(self.home.name)
+            if setup is not None:
+                # Let a test pre-seed $HOME and adjust the environment before spawn.
+                setup(self.home.name, env)
             self.proc = subprocess.Popen(
                 [TUI_BIN, "--tui", *args], cwd=cwd if cwd is not None else self.home.name,
-                env=clean_env(self.home.name), stdin=self.slave, stdout=self.slave,
+                env=env, stdin=self.slave, stdout=self.slave,
                 stderr=self.slave, start_new_session=True,
             )
             self.startup = self.expect(b"pi-zero-tui")
@@ -234,7 +238,7 @@ def mock_http(*replies):
                 body = repr(exc)
             with lock:
                 index = len(requests)
-                requests.append((self.path, body))
+                requests.append((self.path, body, self.headers.get("Authorization")))
             if self.path != ENDPOINT or not isinstance(body, dict) or index >= len(replies):
                 status, data = 400, b'{"error":{"message":"unexpected request"}}'
             else:
@@ -394,7 +398,7 @@ class DirectTests(unittest.TestCase):
     def bodies(self, requests, count):
         self.assertEqual(len(requests), count, requests)
         bodies = []
-        for path, body in requests:
+        for path, body, _auth in requests:
             self.assertEqual(path, ENDPOINT)
             self.assertIsInstance(body, dict)
             self.assertFalse(body.get("stream", False))
@@ -486,6 +490,53 @@ class DirectTests(unittest.TestCase):
         for body, prompt in ((first, "Initial model request."), (second, "Custom model request.")):
             self.assertEqual(body["messages"][0], {"role": "system", "content": system})
             self.assertEqual(body["messages"][-1], {"role": "user", "content": prompt})
+
+    def test_url_and_key_commands(self):
+        with mock_http(assistant("Keyed reply.")) as (url, requests):
+            with TUI("--pi-bin", PI_BIN, "--api-url", "http://127.0.0.1:9/none", cwd=self.cwd) as ui:
+                ui.send(f"/url {url}\r".encode())
+                ui.expect(b"API URL changed")
+                ui.send(b"/key fw-secret-123\r")
+                ui.expect(b"API key set")
+                ui.send(b"Hello.\r")
+                self.idle_output(ui, b"Keyed reply.")
+                ui.send(b"\x1b[A")  # Up arrow must recall the prompt, never the key
+                frame = ui.expect(b"Hello.")
+                self.assertNotIn(b"fw-secret-123", frame)
+                saved = Path(ui.home.name) / ".pi-zero" / "key"
+                self.assertEqual(saved.read_text(), "fw-secret-123\n")
+                self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
+            self.bodies(requests, 1)
+            self.assertEqual(requests[0][2], "Bearer fw-secret-123")
+
+    def test_key_save_replaces_symlink_without_following(self):
+        with TUI("--pi-bin", PI_BIN, "--api-url", "http://127.0.0.1:9/none", cwd=self.cwd) as ui:
+            victim = Path(ui.home.name) / "victim.txt"
+            victim.write_text("untouched")
+            keydir = Path(ui.home.name) / ".pi-zero"
+            keydir.mkdir(mode=0o700)
+            saved = keydir / "key"
+            saved.symlink_to(victim)
+            ui.send(b"/key new-secret\r")
+            ui.expect(b"API key set")
+            self.assertEqual(victim.read_text(), "untouched")
+            self.assertFalse(saved.is_symlink())
+            self.assertEqual(saved.read_text(), "new-secret\n")
+            self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
+
+    def test_saved_key_loaded_at_startup(self):
+        def setup(home, env):
+            env.pop("OPENAI_API_KEY", None)
+            keydir = Path(home) / ".pi-zero"
+            keydir.mkdir(mode=0o700)
+            (keydir / "key").write_text("saved-secret\n")
+
+        with mock_http(assistant("Saved-key reply.")) as (url, requests):
+            with TUI("--pi-bin", PI_BIN, "--api-url", url, setup=setup, cwd=self.cwd) as ui:
+                ui.send(b"Hello.\r")
+                self.idle_output(ui, b"Saved-key reply.")
+            self.bodies(requests, 1)
+            self.assertEqual(requests[0][2], "Bearer saved-secret")
 
     def test_invalid_http_responses_and_recovery(self):
         for reply in ((500, b'{"error":{"message":"mock failure"}}'), (200, b"not JSON"),

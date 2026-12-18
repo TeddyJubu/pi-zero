@@ -265,7 +265,7 @@ void key(unsigned char c)
     switch (c) {
     case '\r': case '\n':
         if (!overflow && len && (!busy || !strcmp(input, "/quit"))) {
-            remember();
+            if (strncmp(input, "/key ", 5)) remember();  /* never keep secrets in Up-arrow history */
             scroll_view(-1000000);
             submit();
             clear_input();

@@ -86,7 +86,7 @@ macOS 27.4 (26D5036g), Apple clang 21.0.0, `benchmarks/bench_mac_v2.py --runs 30
 
 | Metric | v0.2.0 (`pi-zero` + `pi-zero-tui`) | Unified `pi-zero` |
 |---|---:|---:|
-| Signed, stripped size | 33,216 B + 69,424 B = 102,640 B | **85,904 B** (`sha256: 4e426de789fd346620d780c082ddc9b9f2eda2a140dff532ca12e9b09ff1f09b`) |
+| Signed, stripped size | 33,216 B + 69,424 B = 102,640 B | **86,352 B** (`sha256: d96dfde3ec73aa74690c09614209e3436365bbed85a59b79e3325ea2a1ee1b73`) |
 | `otool -L` | `libSystem.B.dylib` | `libSystem.B.dylib` |
 | `codesign --verify --strict` | valid | valid |
 | `--version` startup (median) | 2.84–3.16 ms | 3.19–3.23 ms |
@@ -107,7 +107,7 @@ Built and tested in Docker `alpine:3.22` (`linux/amd64`, gcc 14.2.0, musl) on th
 
 | Metric | v0.2.0 (`pi-zero` + `pi-zero-tui`) | Unified `pi-zero` |
 |---|---:|---:|
-| Stripped size | 12,150 B + 63,712 B = 75,862 B | **79,840 B** (`sha256: 84a0d057edab205d936e1fdbf6364aac0320f4271ecc1d77ee6e1eab9ac0bcab`) |
+| Stripped size | 12,150 B + 63,712 B = 75,862 B | **79,840 B** (`sha256: 031452223b69a31e156ff30feb056e60c6cbb9592292e9bb98199b12819f2b8a`) |
 | Type | static PIE (no libc) + static musl | static-PIE, musl linked statically, full RELRO kept |
 | `--version`, 500 spawns × 5, best per-spawn mean (emulated) | 1.58–1.63 ms | 1.62–1.65 ms |
 | Integration / TUI suites | — | 17/17 and 26 passed + 1 macOS-only skip |

@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/linux%20x86__64-79%2C840%20B-10B981?style=flat-square&logo=linux&logoColor=white" alt="Linux x86_64: 79,840 bytes" />
-  <img src="https://img.shields.io/badge/macOS%20arm64-85%2C904%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 85,904 bytes" />
+  <img src="https://img.shields.io/badge/macOS%20arm64-86%2C352%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 86,352 bytes" />
   <img src="https://img.shields.io/badge/daemon%20footprint-1.1%20MiB-10B981?style=flat-square" alt="Idle daemon footprint: 1.1 MiB" />
   <img src="https://img.shields.io/badge/daemon%20turn-0.83%20ms-38BDF8?style=flat-square" alt="3-turn daemon session: 0.83 ms" />
   <img src="https://img.shields.io/badge/dynamic%20deps-0%20(Linux)%20%C2%B7%20libSystem%20(macOS)-0F172A?style=flat-square" alt="No dynamic dependencies on Linux; libSystem only on macOS" />
@@ -68,7 +68,7 @@ Measured on the same Mac (macOS 27.4, Apple clang 21) with `benchmarks/bench_mac
 
 | Metric (Apple Silicon macOS) | v0.2.0 pair | **Unified `pi-zero`** | Notes |
 |---|---:|---:|---|
-| Shipped bytes (signed, stripped) | 33,216 + 69,424 = 102,640 B | **85,904 B** | 16,736 B (16%) smaller than the pair; `libSystem` only |
+| Shipped bytes (signed, stripped) | 33,216 + 69,424 = 102,640 B | **86,352 B** | 16,288 B (16%) smaller than the pair; `libSystem` only |
 | **3-turn always-on daemon over `AF_UNIX`** (median) | 0.81–0.85 ms | **0.76–0.84 ms** (min 0.646 ms) | Unchanged |
 | Always-on daemon idle footprint (`footprint`) | 1,136–1,152 KB | **1,136–1,152 KB** | Unchanged; idle CPU 0.0% |
 | Always-on daemon idle `ps` RSS | 1,552–1,568 KiB | 1,600 KiB | +32–48 KiB of clean, file-backed pages |
@@ -92,7 +92,7 @@ Measured on the same Mac (macOS 27.4, Apple clang 21) with `benchmarks/bench_mac
 
 ### Requirements
 - **Linux `x86_64`:** One static-PIE ELF64 (`bin/pi-zero`, 79,840 B) — no dynamic loader or shared libraries. musl is linked statically for the TUI only; the agent core runs no libc code.
-- **macOS Apple Silicon (`arm64` / M-series):** One native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 85,904 B, macOS 14+) — links only `/usr/lib/libSystem.B.dylib`; the agent core uses direct XNU `svc #0x80` syscalls.
+- **macOS Apple Silicon (`arm64` / M-series):** One native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 86,352 B, macOS 14+) — links only `/usr/lib/libSystem.B.dylib`; the agent core uses direct XNU `svc #0x80` syscalls.
 - **Optional runtime helpers:** `/bin/bash` + `/usr/bin/timeout` (for the `bash` tool) and `/usr/bin/curl` (for remote HTTPS / authenticated endpoints).
 
 ### Option 1: One-line installer (Linux x86-64 & Apple Silicon macOS)
@@ -219,8 +219,9 @@ pi-zero --tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
 
 In standalone mode the TUI finds its own executable (`_NSGetExecutablePath` on macOS, `/proc/self/exe` on Linux, falling back to `argv[0]`), so no sibling binary or `PATH` entry is needed; `--pi-bin PATH` still selects a different backend.
 
-- **Features:** Live status bar (mode, model, turns, tools, latency ms, scroll offset), formatted tool-call cards (`read`, `write`, `edit`, `bash`), strict ANSI/OSC escape-injection sanitization, full line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, prompt history Up/Down, bracketed paste up to 64 KiB), scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, mouse wheel), slash commands (`/help`, `/clear`, `/status`, `/raw`, `/model NAME`, `/quit`), dynamic `SIGWINCH` resize, `Ctrl-C` mid-turn cancel, and guaranteed `termios` restoration.
-- **Verified across 27 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)) and 26 on Linux x86-64 (one scenario is macOS-daemon-only; [`tests/TEST_LINUX_UNIFIED.log`](tests/TEST_LINUX_UNIFIED.log)).
+- **Features:** Live status bar (mode, model, turns, tools, latency ms, scroll offset), formatted tool-call cards (`read`, `write`, `edit`, `bash`), strict ANSI/OSC escape-injection sanitization, full line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, prompt history Up/Down, bracketed paste up to 64 KiB), scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, mouse wheel), slash commands (`/help`, `/clear`, `/status`, `/raw`, `/model NAME`, `/url URL`, `/key KEY` (saved owner-only to `~/.pi-zero/key`, kept out of history), `/quit`), dynamic `SIGWINCH` resize, `Ctrl-C` mid-turn cancel, and guaranteed `termios` restoration.
+- **API key handling:** an exported `OPENAI_API_KEY` wins over `~/.pi-zero/key`; a key from `/key` or the saved file is passed to the child process via its environment, so it reaches the default self-re-executed backend — or whatever `--pi-bin` names — and is only sent to the endpoint given with `/url`/`--api-url`.
+- **Verified across 30 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)) and 29 on Linux x86-64 (one scenario is macOS-daemon-only; [`tests/TEST_LINUX_UNIFIED.log`](tests/TEST_LINUX_UNIFIED.log)).
 
 ### CLI Flags & Environment Variables
 
@@ -310,7 +311,7 @@ pi-zero/
 ├── bin/
 │   ├── pi-zero                # Unified 79,840 B static-PIE Linux x86-64 binary (core + TUI)
 │   ├── pi-zero.hex            # Resolved Linux x86-64 Zerolang hex source (standalone core image)
-│   ├── pi-zero-darwin-arm64   # Unified 85,904 B signed Apple Silicon Mach-O binary (core + TUI)
+│   ├── pi-zero-darwin-arm64   # Unified 86,352 B signed Apple Silicon Mach-O binary (core + TUI)
 │   └── pi-zero-darwin-arm64.hex # Resolved ARM64 Mach-O hex source (standalone core image)
 ├── src/
 │   ├── {cli,core,json,tools,http,transport}.0            # Linux x86-64 machine-code modules
@@ -326,11 +327,11 @@ pi-zero/
 │   └── verify_arm64_emu.py    # Capstone disassembler + Unicorn ARM64 XNU test harness
 ├── tests/
 │   ├── test_integration.py    # 17 end-to-end integration tests (Linux + macOS arm64)
-│   ├── test_tui.py / socket_cases.py # 27 PTY scenarios against `pi-zero --tui`
+│   ├── test_tui.py / socket_cases.py # 30 PTY scenarios against `pi-zero --tui`
 │   ├── test_mac_v2.py / test_https_worker.py # macOS daemon, Keep-Alive and HTTPS worker tests
-│   ├── TEST_LINUX_UNIFIED.log # Unified Linux x86-64 output (17/17 + 26 passed, 1 macOS-only skip)
+│   ├── TEST_LINUX_UNIFIED.log # Unified Linux x86-64 output (17/17 + 29 passed, 1 macOS-only skip)
 │   ├── TEST_DARWIN_ARM64.log  # Unified Apple Silicon output (17/17, 6 + 1 skip, 2 + 1 skip)
-│   ├── TUI_TEST_DARWIN_ARM64.log # Unified Apple Silicon TUI output (27/27)
+│   ├── TUI_TEST_DARWIN_ARM64.log # Unified Apple Silicon TUI output (30/30)
 │   ├── TEST.log               # Standalone Linux core output from v0.1.0 (17/17 OK)
 │   └── EMU_DARWIN_ARM64.log   # Unicorn ARM64 emulator verification log (standalone core)
 └── benchmarks/
