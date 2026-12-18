@@ -6,6 +6,9 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 #include <poll.h>
 #include <signal.h>
 #include <stdio.h>
@@ -21,9 +24,14 @@
 
 int busy, raw, rows = 24, cols = 80, turns, tools;
 long latency;
-const char *model = "gpt-4o-mini", *sock;
+/* No initialized pointers here: a rebase would dirty a data page in core mode. */
+const char *model, *sock;
 static const char *binary, *url, *system_text, *limit;
-static char *sibling, *custom;
+static const char *self;
+static char *custom;
+#ifdef __APPLE__
+static char self_path[PATH_MAX];
+#endif
 static int alt = 1, wakeup[2], channel = -1, connecting, reply;
 static volatile sig_atomic_t done;
 static pid_t child;
@@ -112,15 +120,22 @@ static int launch(void)
         signal(SIGPIPE, SIG_DFL);
         signal(SIGQUIT, SIG_DFL);
         signal(SIGTSTP, SIG_DFL);
-        args[n++] = binary ? binary : "pi-zero";
+        args[n++] = binary ? binary : self;
         args[n++] = "--json";
         args[n++] = "--model"; args[n++] = model;
         if (url) { args[n++] = "--api-url"; args[n++] = url; }
         if (limit) { args[n++] = "--max-turns"; args[n++] = limit; }
         if (system_text) { args[n++] = "--system"; args[n++] = system_text; }
         args[n] = NULL;
+        /* Without --pi-bin the backend is this same executable's core. */
+        if (!binary) {
+#ifdef __APPLE__
+            if (*self_path) execv(self_path, (char *const *)args);
+#else
+            execv("/proc/self/exe", (char *const *)args);
+#endif
+        }
         execvp(args[0], (char *const *)args);
-        if (!binary && sibling) execv(sibling, (char *const *)args);
         static const char msg[] = "Cannot execute pi-zero; check --pi-bin\n";
         (void)write(2, msg, sizeof msg - 1);
         _exit(127);
@@ -303,7 +318,7 @@ static int options(int argc, char **argv)
             puts("pi-zero-tui 0.2.0"); exit(0);
         }
         if (!strcmp(a, "-h") || !strcmp(a, "--help")) {
-            puts("Usage: pi-zero-tui [--socket PATH | --pi-bin PATH] [--api-url URL]\n"
+            puts("Usage: pi-zero --tui [--socket PATH | --pi-bin PATH] [--api-url URL]\n"
                  "  [--model MODEL] [--system TEXT] [--max-turns N] [--no-alt-screen]\n"
                  "  -h, --help    -v, --version\nSocket mode uses the daemon's API settings. Type /help in the editor.");
             exit(0);
@@ -324,24 +339,22 @@ static int options(int argc, char **argv)
         } else return -1;
     }
     if (sock && (strlen(sock) >= sizeof(((struct sockaddr_un *)0)->sun_path) || binary || url || system_text || limit)) return -1;
-    if (!binary && !sock) {
-        const char *slash = strrchr(argv[0], '/');
-        if (slash) {
-            size_t n = (size_t)(slash - argv[0]) + 1;
-            sibling = malloc(n + 8);
-            if (sibling) { memcpy(sibling, argv[0], n); strcpy(sibling + n, "pi-zero"); }
-        }
-    }
+#ifdef __APPLE__
+    uint32_t size = sizeof self_path;
+    if (_NSGetExecutablePath(self_path, &size)) *self_path = 0;
+#endif
     return 0;
 }
 
-int main(int argc, char **argv)
+int pi_zero_tui_main(int argc, char **argv, const char *argv0)
 {
     struct termios old, tty;
     struct sigaction sa = {0};
+    self = argv0;
+    model = "gpt-4o-mini";
     if (options(argc, argv)) { fputs("Invalid option or value; try --help\n", stderr); return 2; }
     if (!isatty(0) || !isatty(1) || tcgetattr(0, &old)) {
-        fputs("pi-zero-tui needs a TTY on stdin and stdout\n", stderr); return 1;
+        fputs("pi-zero --tui needs a TTY on stdin and stdout\n", stderr); return 1;
     }
     if (pipe(wakeup) || nonblock(wakeup[0]) || nonblock(wakeup[1])) return 1;
     sigemptyset(&sa.sa_mask);

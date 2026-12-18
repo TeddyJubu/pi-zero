@@ -75,3 +75,41 @@ Measured natively on Apple Silicon (`arm64-apple-darwin27.4.0`, macOS 27.4) agai
 | Integration + v0.2.0 + HTTPS worker suite | 17/17 | **27/27** (25 native + 2 emulator traces) | Zero regressions |
 
 See full engineering breakdown in [`docs/OPTIMIZATION_RESEARCH.md`](../docs/OPTIMIZATION_RESEARCH.md) and LaunchAgent setup in [`docs/MACOS_DAEMON.md`](../docs/MACOS_DAEMON.md).
+
+## Unified single binary (core + `--tui` in one executable)
+
+`bin/pi-zero` and `bin/pi-zero-darwin-arm64` now each contain the unmodified core (byte-for-byte the linked image in `bin/*.hex`, verified per build by `scripts/link*.py --verify`) plus the C99 TUI. Every section above was measured on the standalone core images, which remain reproducible with `make build-core` / `make build-core-mac`.
+
+### Apple Silicon macOS
+
+macOS 27.4 (26D5036g), Apple clang 21.0.0, `benchmarks/bench_mac_v2.py --runs 30`, four rounds per binary interleaved in one session (ranges are the four medians), `footprint` sampled six times after 3 s idle. The v0.2.0 column is the previous release's binaries re-measured in that same session; the machine was busier than for the v0.2.0 table above (load average ~3), which is why its `--version` and session medians differ from that table.
+
+| Metric | v0.2.0 (`pi-zero` + `pi-zero-tui`) | Unified `pi-zero` |
+|---|---:|---:|
+| Signed, stripped size | 33,216 B + 69,424 B = 102,640 B | **85,904 B** (`sha256: 4e426de789fd346620d780c082ddc9b9f2eda2a140dff532ca12e9b09ff1f09b`) |
+| `otool -L` | `libSystem.B.dylib` | `libSystem.B.dylib` |
+| `codesign --verify --strict` | valid | valid |
+| `--version` startup (median) | 2.84–3.16 ms | 3.19–3.23 ms |
+| 3-turn fresh CLI session (median) | 4.12–4.45 ms | 4.56–4.65 ms |
+| 3-turn `--client` session (median) | 4.17–4.30 ms | 4.50–4.65 ms |
+| **3-turn daemon session over `AF_UNIX`** (median / min) | 0.81–0.85 ms / 0.656 ms | **0.76–0.84 ms / 0.646 ms** |
+| Daemon idle CPU / state (`ps`) | 0.0% / `S` | 0.0% / `S` |
+| Daemon idle physical footprint (`footprint`) | 1,136–1,152 KB | **1,136–1,152 KB** |
+| Daemon idle `ps` RSS | 1,552–1,568 KiB | 1,600 KiB |
+| TUI idle physical footprint | 1,392 KB | 1,360–1,376 KB |
+| `--tui --version` startup (300-spawn medians) | 3.18–3.20 ms (`pi-zero-tui`) | 3.14–3.21 ms |
+
+What got worse, and why: every *process start* of the core (`--version`, `-p`, `--client`) costs about 0.25 ms more, because `dyld` now maps three `__TEXT` pages and a `__DATA_CONST` page and binds the ~60 `libSystem` symbols the TUI imports, even though the core never calls them. Idle daemon RSS is 32–48 KiB higher for the same reason (clean, file-backed pages); its dirty memory and physical footprint are unchanged because the TUI's data has no load-time fixups and its BSS is never touched in core mode. Request handling inside the daemon is unchanged.
+
+### Linux x86-64
+
+Built and tested in Docker `alpine:3.22` (`linux/amd64`, gcc 14.2.0, musl) on the Apple Silicon host, i.e. under x86-64 emulation.
+
+| Metric | v0.2.0 (`pi-zero` + `pi-zero-tui`) | Unified `pi-zero` |
+|---|---:|---:|
+| Stripped size | 12,150 B + 63,712 B = 75,862 B | **79,840 B** (`sha256: 84a0d057edab205d936e1fdbf6364aac0320f4271ecc1d77ee6e1eab9ac0bcab`) |
+| Type | static PIE (no libc) + static musl | static-PIE, musl linked statically, full RELRO kept |
+| `--version`, 500 spawns × 5, best per-spawn mean (emulated) | 1.58–1.63 ms | 1.62–1.65 ms |
+| Integration / TUI suites | — | 17/17 and 26 passed + 1 macOS-only skip |
+
+The unified Linux binary is 3,978 B larger than the old pair. Native x86-64 Linux startup and `VmHWM` were **not** re-measured: no native host was available, and the emulator pre-faults the entire image (the *old* 12,150 B core also shows ~15.3 MiB RSS there, against 24–56 KiB natively), so emulated RSS is not comparable with the native figures above. By construction the core path is the old one — the ELF entry stub jumps to `start` on the kernel's stack before any libc code runs — but treat the native 24–56 KiB / 0.457 ms figures as belonging to the standalone core until someone re-runs `make rss` and `make bench` on real hardware.

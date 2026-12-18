@@ -1,3 +1,4 @@
+python3 tests/test_tui.py -v
 test_connection_refused (__main__.DirectTests.test_connection_refused) ... ok
 test_invalid_http_responses_and_recovery (__main__.DirectTests.test_invalid_http_responses_and_recovery) ... ok
 test_max_turns_and_tool_failure (__main__.DirectTests.test_max_turns_and_tool_failure) ... ok
@@ -5,7 +6,7 @@ test_model_command_and_custom_system (__main__.DirectTests.test_model_command_an
 test_read_edit_bash_and_conversation_context (__main__.DirectTests.test_read_edit_bash_and_conversation_context) ... ok
 test_real_write_long_prompt_and_clear_context (__main__.DirectTests.test_real_write_long_prompt_and_clear_context) ... ok
 test_resize_storm_idle_and_busy (__main__.DirectTests.test_resize_storm_idle_and_busy) ... ok
-test_sibling_lookup_and_missing_binary (__main__.DirectTests.test_sibling_lookup_and_missing_binary) ... ok
+test_self_launch_and_missing_binary (__main__.DirectTests.test_self_launch_and_missing_binary) ... ok
 test_slow_cancel_then_next_turn_succeeds (__main__.DirectTests.test_slow_cancel_then_next_turn_succeeds) ... ok
 test_cancel_slow_turn_and_send_another (socket_cases.SocketTests.test_cancel_slow_turn_and_send_another) ... ok
 test_empty_and_truncated_reply_then_reconnect (socket_cases.SocketTests.test_empty_and_truncated_reply_then_reconnect) ... ok
@@ -27,6 +28,6 @@ test_pty_hangup_exits (__main__.TerminalTests.test_pty_hangup_exits) ... ok
 test_terminal_cleanup (__main__.TerminalTests.test_terminal_cleanup) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 3.114s
+Ran 27 tests in 2.982s
 
 OK

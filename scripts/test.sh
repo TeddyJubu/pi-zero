@@ -1,16 +1,12 @@
 #!/bin/sh
+# Build and test the unified Linux x86-64 binary. Off Linux x86-64 this re-runs
+# itself in the same Alpine container that scripts/build.sh uses.
 set -eu
 cd "$(dirname "$0")/.."
-export PATH="$HOME/.zerolang/bin:$PATH"
-# Probe the requested interfaces, not substitutes shadowing the installed binary.
-probe() {
-    if result=$(zero "$@" 2>&1); then printf '%s\n' "$result"; return; fi
-    case "$result" in *'"error":"unknown-command"'*) echo "UNAVAILABLE: zero $* — $result";;
-    *) echo "$result" >&2; exit 1;; esac
-}
-probe check --json
-probe build
-rm -f bin/pi-zero bin/pi-zero.hex
+if [ "$(uname -s)-$(uname -m)" != Linux-x86_64 ]; then
+  exec docker run --rm --platform linux/amd64 -v "$PWD":/src -w /src alpine:3.22 \
+    sh -c 'apk add --no-cache gcc musl-dev python3 bash coreutils curl >/dev/null && ./scripts/test.sh'
+fi
 ./scripts/build.sh
-zero lint-offsets --file bin/pi-zero.hex --json
 python3 tests/test_integration.py -v
+python3 tests/test_tui.py -v

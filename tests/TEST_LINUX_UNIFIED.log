@@ -1,0 +1,56 @@
+./scripts/test.sh
+verified 11918 core bytes and 970 fixups in build/pi-zero
+test_bad_api_responses (__main__.Integration.test_bad_api_responses) ... ok
+test_bad_cli_arguments (__main__.Integration.test_bad_cli_arguments) ... ok
+test_bounded_file_and_edit_edges (__main__.Integration.test_bounded_file_and_edit_edges) ... ok
+test_curl_adapter_and_auth_scope (__main__.Integration.test_curl_adapter_and_auth_scope) ... ok
+test_empty_write_and_bounded_read (__main__.Integration.test_empty_write_and_bounded_read) ... ok
+test_help_and_version (__main__.Integration.test_help_and_version) ... ok
+test_max_turns_bounds_requests (__main__.Integration.test_max_turns_bounds_requests) ... ok
+test_multi_call_multi_turn_all_tools (__main__.Integration.test_multi_call_multi_turn_all_tools) ... ok
+test_pretty_json_and_raw_utf8 (__main__.Integration.test_pretty_json_and_raw_utf8) ... ok
+test_print_jsonl (__main__.Integration.test_print_jsonl) ... ok
+test_print_model_system_and_escaped_json (__main__.Integration.test_print_model_system_and_escaped_json) ... ok
+test_read_edit_session (__main__.Integration.test_read_edit_session) ... ok
+test_reject_invalid_json_and_roles (__main__.Integration.test_reject_invalid_json_and_roles) ... ok
+test_repl_retains_history_and_exits_at_eof (__main__.Integration.test_repl_retains_history_and_exits_at_eof) ... ok
+test_shell_timeout_truncation_and_nonzero (__main__.Integration.test_shell_timeout_truncation_and_nonzero) ... ok
+test_stdin_print_and_invalid_options (__main__.Integration.test_stdin_print_and_invalid_options) ... ok
+test_tool_failures_are_reported_and_loop_continues (__main__.Integration.test_tool_failures_are_reported_and_loop_continues) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.190s
+
+OK
+test_connection_refused (__main__.DirectTests.test_connection_refused) ... ok
+test_invalid_http_responses_and_recovery (__main__.DirectTests.test_invalid_http_responses_and_recovery) ... ok
+test_max_turns_and_tool_failure (__main__.DirectTests.test_max_turns_and_tool_failure) ... ok
+test_model_command_and_custom_system (__main__.DirectTests.test_model_command_and_custom_system) ... ok
+test_read_edit_bash_and_conversation_context (__main__.DirectTests.test_read_edit_bash_and_conversation_context) ... ok
+test_real_write_long_prompt_and_clear_context (__main__.DirectTests.test_real_write_long_prompt_and_clear_context) ... ok
+test_resize_storm_idle_and_busy (__main__.DirectTests.test_resize_storm_idle_and_busy) ... ok
+test_self_launch_and_missing_binary (__main__.DirectTests.test_self_launch_and_missing_binary) ... ok
+test_slow_cancel_then_next_turn_succeeds (__main__.DirectTests.test_slow_cancel_then_next_turn_succeeds) ... ok
+test_cancel_slow_turn_and_send_another (socket_cases.SocketTests.test_cancel_slow_turn_and_send_another) ... ok
+test_empty_and_truncated_reply_then_reconnect (socket_cases.SocketTests.test_empty_and_truncated_reply_then_reconnect) ... ok
+test_input_limit_rejects_overflow_then_recovers (socket_cases.SocketTests.test_input_limit_rejects_overflow_then_recovers) ... ok
+test_line_editor_and_large_bracketed_paste (socket_cases.SocketTests.test_line_editor_and_large_bracketed_paste) ... ok
+test_live_inetd_socket_with_real_pi_zero (socket_cases.SocketTests.test_live_inetd_socket_with_real_pi_zero) ... ok
+test_local_commands_and_retroactive_raw_toggle (socket_cases.SocketTests.test_local_commands_and_retroactive_raw_toggle) ... ok
+test_native_macos_daemon (socket_cases.SocketTests.test_native_macos_daemon) ... skipped 'native daemon requires Apple Silicon macOS'
+test_offline_midtool_eof_and_restart (socket_cases.SocketTests.test_offline_midtool_eof_and_restart) ... ok
+test_plain_and_jsonl_on_successive_connections (socket_cases.SocketTests.test_plain_and_jsonl_on_successive_connections) ... ok
+test_resize_while_idle_and_busy (socket_cases.SocketTests.test_resize_while_idle_and_busy) ... ok
+test_scrollback_page_control_mouse_and_new_prompt (socket_cases.SocketTests.test_scrollback_page_control_mouse_and_new_prompt) ... ok
+test_terminal_escape_injection_and_unicode (socket_cases.SocketTests.test_terminal_escape_injection_and_unicode) ... ok
+test_unicode_editor_ctrl_c_draft_and_paste_newlines (socket_cases.SocketTests.test_unicode_editor_ctrl_c_draft_and_paste_newlines) ... ok
+test_help_version_and_bad_flags (__main__.TerminalTests.test_help_version_and_bad_flags) ... ok
+test_no_alternate_screen (__main__.TerminalTests.test_no_alternate_screen) ... ok
+test_non_tty_on_either_stream (__main__.TerminalTests.test_non_tty_on_either_stream) ... ok
+test_pty_hangup_exits (__main__.TerminalTests.test_pty_hangup_exits) ... ok
+test_terminal_cleanup (__main__.TerminalTests.test_terminal_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 2.999s
+
+OK (skipped=1)

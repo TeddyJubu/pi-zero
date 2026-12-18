@@ -1,3 +1,4 @@
+./scripts/test_darwin_arm64.sh
 test_bad_api_responses (__main__.Integration.test_bad_api_responses) ... ok
 test_bad_cli_arguments (__main__.Integration.test_bad_cli_arguments) ... ok
 test_bounded_file_and_edit_edges (__main__.Integration.test_bounded_file_and_edit_edges) ... ok
@@ -17,7 +18,7 @@ test_stdin_print_and_invalid_options (__main__.Integration.test_stdin_print_and_
 test_tool_failures_are_reported_and_loop_continues (__main__.Integration.test_tool_failures_are_reported_and_loop_continues) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 2.270s
+Ran 17 tests in 2.318s
 
 OK
 test_chunked_three_turn_read_edit (__main__.MacV2.test_chunked_three_turn_read_edit) ... ok
@@ -29,14 +30,15 @@ test_stale_eof_reconnect (__main__.MacV2.test_stale_eof_reconnect) ... ok
 test_tcp_nodelay_trace (__main__.MacV2.test_tcp_nodelay_trace) ... skipped 'syscall trace is provided by the emulator'
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.180s
+Ran 7 tests in 0.075s
 
 OK (skipped=1)
+python3 tests/test_https_worker.py -v
 test_arm64_guest_to_tls (__main__.HTTPSWorker.test_arm64_guest_to_tls) ... skipped 'fixture relocation requires the unsigned zero pack image'
 test_idle_exit_and_eof (__main__.HTTPSWorker.test_idle_exit_and_eof) ... ok
 test_tls_reuse_auth_reset_redirect_and_cap (__main__.HTTPSWorker.test_tls_reuse_auth_reset_redirect_and_cap) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.924s
+Ran 3 tests in 2.132s
 
 OK (skipped=1)

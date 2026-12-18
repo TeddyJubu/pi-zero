@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 from dataclasses import dataclass
 
@@ -287,14 +288,159 @@ def render(sources):
     return "\n".join(lines) + "\n"
 
 
+CHUNK = 1 << 22  # ARM64_RELOC_ADDEND is a signed 24-bit field; anchor BSS every 4 MiB.
+ADR, ADRP, ADD = 0x10000000, 0x90000000, 0x91000000
+
+
+def checked(sources):
+    sections, sizes, symbols = parse(sources)
+    if symbols['body'][1] != symbols['http_io'][1] + PAGE:
+        raise LinkError('HTTP staging must immediately precede body')
+    if symbols.get("start", ())[:2] != ("text", 0) or not sizes["text"]:
+        raise LinkError("entry label 'start' must point to the first instruction")
+    return sections, sizes, symbols
+
+
+def blob_fixups(sections, sizes, symbols):
+    """Yield (row, pos, word, symbol, section, offset-in-blob-or-bss) for text."""
+    for row in sections["text"]:
+        for pos, name in row.fixups:
+            if name not in symbols:
+                raise LinkError(f"{row.where}: undefined symbol {name!r}")
+            sec, off, _ = symbols[name]
+            word, = WORD.unpack_from(row.data, pos)
+            yield row, pos, word, name, sec, off + (sizes["text"] if sec == "rodata" else 0)
+
+
+def is_adr(word):
+    return word & 0x9F000000 == ADR
+
+
+def render_asm(sources):
+    """Relocatable core for the unified binary: text+rodata as one __text blob.
+
+    Blob-internal branches and ADRs are pre-patched (same section, fixed
+    distance). ADRP/ADD become @PAGE/@PAGEOFF relocations. Apple's assembler
+    cannot relocate ADR across sections, so each ADR->bss becomes a branch to
+    an ADRP+ADD veneer that branches back (B clobbers neither LR nor flags).
+    """
+    sections, sizes, symbols = checked(sources)
+    chunks = -(-sizes["bss"] // CHUNK)
+    fix = {(id(row), pos): rest for row, pos, *rest in blob_fixups(sections, sizes, symbols)}
+    out = [f"; Generated from {GRAPH} by link_darwin_arm64.py --emit-asm",
+           ".section __TEXT,__text,regular,pure_instructions", ".p2align 2",
+           ".globl _pi_zero_core_main", "_pi_zero_core_main:"]
+    veneers = []
+    for row in sections["text"]:
+        out += [f"Lpz_{label}:" for label in row.labels]
+        for pos in range(0, len(row.data), 4):
+            word, = WORD.unpack_from(row.data, pos)
+            if (id(row), pos) not in fix:
+                out.append(f".long 0x{word:08x}")
+                continue
+            _, name, sec, off = fix[id(row), pos]
+            rd, rn = word & 31, word >> 5 & 31
+            if sec == "bss":
+                k = min(off // CHUNK, chunks - 1)
+                ref = f"_pz_bss{k}+{off - k * CHUNK}"
+            else:
+                ref = f"Lpz_{name}"
+            if word & 0x9F000000 == ADRP:
+                out.append(f"adrp x{rd}, {ref}@PAGE")
+            elif word & 0xFFC00000 == ADD:
+                out.append(f"add x{rd}, x{rn}, {ref}@PAGEOFF")
+            elif sec != "bss":
+                out.append(f".long 0x{patch_instruction(word, row.offset + pos, off, row.where, name):08x}")
+            elif is_adr(word):
+                n = len(veneers)
+                veneers.append(f"Lpz_v{n}:\nadrp x{rd}, {ref}@PAGE\nadd x{rd}, x{rd}, {ref}@PAGEOFF\nb Lpz_r{n}")
+                out += [f"b Lpz_v{n}", f"Lpz_r{n}:"]
+            else:
+                raise LinkError(f"{row.where}: cannot relocate 0x{word:08x} to bss @{name}")
+    for row in sections["rodata"]:
+        out += [f"Lpz_{label}:" for label in row.labels]
+        out += [".byte " + ",".join(map(str, row.data[i:i + 16])) for i in range(0, len(row.data), 16)]
+    out += [".p2align 2", *veneers]
+    # 16 KiB alignment keeps the cold arenas page-aligned for MADV_FREE_REUSABLE.
+    out += [f".zerofill __DATA,__pz_bss,_pz_bss{k},{min(CHUNK, sizes['bss'] - k * CHUNK)},14"
+            for k in range(chunks)]
+    return "\n".join(out) + "\n"
+
+
+def verify(sources, binary):
+    """Check every core byte and fixup in an unstripped unified Mach-O."""
+    sections, sizes, symbols = checked(sources)
+    image = Path(binary).read_bytes()
+    addr = {}
+    for line in subprocess.run(["nm", binary], check=True, capture_output=True, text=True).stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3:
+            addr[parts[2]] = int(parts[0], 16)
+    segments, offset = [], 32
+    for _ in range(struct.unpack_from("<I", image, 16)[0]):
+        cmd, size = struct.unpack_from("<II", image, offset)
+        if cmd == 0x19:
+            segments.append(struct.unpack_from("<QQQQ", image, offset + 24))
+        offset += size
+
+    def read(vm, n):
+        for vmaddr, _, fileoff, filesize in segments:
+            if vmaddr <= vm and vm + n <= vmaddr + filesize:
+                return image[vm - vmaddr + fileoff:vm - vmaddr + fileoff + n]
+        raise LinkError(f"0x{vm:x} is not file-backed")
+
+    def word_at(vm):
+        return WORD.unpack(read(vm, 4))[0]
+
+    def expect(vm, want, what):
+        if word_at(vm) != want:
+            raise LinkError(f"{what}: 0x{vm:x} holds 0x{word_at(vm):08x}, expected 0x{want:08x}")
+
+    blob, bss = addr["_pi_zero_core_main"], addr["_pz_bss0"]
+    for k in range(-(-sizes["bss"] // CHUNK)):
+        if addr[f"_pz_bss{k}"] != bss + k * CHUNK:
+            raise LinkError("BSS chunks are not contiguous")
+    if bss % PAGE:
+        raise LinkError("BSS is not 16 KiB aligned")
+    expected = bytearray(b"".join(row.data for name in ("text", "rodata") for row in sections[name]))
+    actual = bytearray(read(blob, len(expected)))
+    count = 0
+    for row, pos, word, name, sec, off in blob_fixups(sections, sizes, symbols):
+        at = row.offset + pos
+        target = (bss if sec == "bss" else blob) + off
+        what = f"{row.where} @{name}"
+        if sec == "bss" and is_adr(word):
+            delta = word_at(blob + at) & 0x3FFFFFF
+            veneer = blob + at + 4 * (delta - (delta >> 25 << 26))
+            rd = word & 31
+            expect(blob + at, patch_instruction(0x14000000, blob + at, veneer, what, name), what)
+            expect(veneer, patch_instruction(ADRP | rd, veneer, target, what, name), what)
+            expect(veneer + 4, patch_instruction(ADD | rd << 5 | rd, veneer + 4, target, what, name), what)
+            expect(veneer + 8, patch_instruction(0x14000000, veneer + 8, blob + at + 4, what, name), what)
+        else:
+            expect(blob + at, patch_instruction(word, blob + at, target, what, name), what)
+        expected[at:at + 4] = actual[at:at + 4]
+        count += 1
+    if actual != expected:
+        raise LinkError("core bytes outside fixups differ from the authored image")
+    print(f"verified {len(expected)} core bytes and {count} fixups in {binary}")
+
+
 def main():
     try:
-        output = render(graph_sources(ROOT))
-        path = ROOT / "bin" / "pi-zero-darwin-arm64.hex"
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(output, encoding="utf-8")
-    except (OSError, ValueError) as exc:
-        print(f"link_darwin_arm64.py: {exc}", file=sys.stderr)
+        sources = graph_sources(ROOT)
+        if sys.argv[1:2] == ["--emit-asm"] and len(sys.argv) == 3:
+            Path(sys.argv[2]).write_text(render_asm(sources), encoding="utf-8")
+        elif sys.argv[1:2] == ["--verify"] and len(sys.argv) == 3:
+            verify(sources, sys.argv[2])
+        elif len(sys.argv) > 1:
+            raise LinkError("usage: link_darwin_arm64.py [--emit-asm OUT.s | --verify BINARY]")
+        else:
+            path = ROOT / "bin" / "pi-zero-darwin-arm64.hex"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(render(sources), encoding="utf-8")
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        print(f"link_darwin_arm64.py: {exc!r}", file=sys.stderr)
         return 1
     return 0
 

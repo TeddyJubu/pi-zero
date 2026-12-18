@@ -5,30 +5,35 @@
 <h1 align="center">pi-zero</h1>
 
 <p align="center">
-  <strong>An ultra-tiny, lowest-RAM native coding agent for Linux x86-64 (12 KiB) &amp; Apple Silicon macOS (32 KiB always-on daemon), rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
+  <strong>An ultra-tiny, lowest-RAM native coding agent in ONE executable — agent core, always-on daemon and terminal UI (<code>pi-zero --tui</code>) — for Linux x86-64 (78 KiB) &amp; Apple Silicon macOS (84 KiB), rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/linux%20x86__64-12%2C150%20B-10B981?style=flat-square&logo=linux&logoColor=white" alt="Linux x86_64: 12,150 bytes" />
-  <img src="https://img.shields.io/badge/macOS%20arm64-33%2C216%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 16,800 bytes" />
-  <img src="https://img.shields.io/badge/RAM-24%E2%80%9356%20KiB%20RSS-10B981?style=flat-square" alt="RAM: 24-56 KiB RSS" />
-  <img src="https://img.shields.io/badge/startup-0.457%20ms-38BDF8?style=flat-square" alt="Startup: 0.457 ms" />
-  <img src="https://img.shields.io/badge/deps-0%20(no%20libc)-0F172A?style=flat-square" alt="Zero dynamic dependencies" />
-  <img src="https://img.shields.io/badge/tests-54%2F54%20passing-10B981?style=flat-square" alt="17/17 tests passing" />
+  <img src="https://img.shields.io/badge/linux%20x86__64-79%2C840%20B-10B981?style=flat-square&logo=linux&logoColor=white" alt="Linux x86_64: 79,840 bytes" />
+  <img src="https://img.shields.io/badge/macOS%20arm64-85%2C904%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 85,904 bytes" />
+  <img src="https://img.shields.io/badge/daemon%20footprint-1.1%20MiB-10B981?style=flat-square" alt="Idle daemon footprint: 1.1 MiB" />
+  <img src="https://img.shields.io/badge/daemon%20turn-0.83%20ms-38BDF8?style=flat-square" alt="3-turn daemon session: 0.83 ms" />
+  <img src="https://img.shields.io/badge/dynamic%20deps-0%20(Linux)%20%C2%B7%20libSystem%20(macOS)-0F172A?style=flat-square" alt="No dynamic dependencies on Linux; libSystem only on macOS" />
+  <img src="https://img.shields.io/badge/tests-52%20macOS%20%C2%B7%2043%20Linux%20passing-10B981?style=flat-square" alt="52 macOS and 43 Linux tests passing" />
   <img src="https://img.shields.io/badge/zerolang-v0.12.0-38BDF8?style=flat-square" alt="Zerolang v0.12.0" />
 </p>
 
 ---
 
-**`pi-zero`** is a **12,150-byte static PIE Linux x86-64 executable** built from six hand-authored [Zerolang](https://github.com/vercel-labs/zerolang) machine-code modules. It implements the core coding-agent loop, CLI, bounded conversation history, OpenAI Chat Completions JSON engine, native file tools (`read`, `write`, `edit`), native loopback HTTP sockets, and `bash` / HTTPS adapters—with **no Node.js, no Python runtime, no libc, no dynamic loader, and no heap allocator**.
+**`pi-zero`** ships as **one executable per platform** (`bin/pi-zero` for Linux x86-64, `bin/pi-zero-darwin-arm64` for Apple Silicon macOS). Each contains:
 
-Designed to run on the most memory-constrained Linux x86-64 environments (tiny containers, microVMs, rescue shells, low-RAM SBCs, and dense agent sandboxes).
+- **The agent core** — six hand-authored [Zerolang](https://github.com/vercel-labs/zerolang) machine-code modules, embedded byte-for-byte: the coding-agent loop, CLI, bounded conversation history, OpenAI Chat Completions JSON engine, native file tools (`read`, `write`, `edit`), native loopback HTTP sockets, `bash` / HTTPS adapters and (macOS) the always-on `AF_UNIX` daemon. The core uses raw syscalls, no libc and no heap allocator.
+- **The terminal UI** — ~1,500 lines of portable POSIX C99 (no ncurses), reached with `pi-zero --tui` or `pi-zero tui`.
+
+Every invocation other than `--tui` / `tui` jumps straight into the unmodified core, so the daemon, print mode, JSONL mode and REPL behave exactly as the standalone core did, and the TUI's memory pages are never touched. No Node.js, no Python runtime, no dynamic loader on Linux.
+
+Designed to run on the most memory-constrained environments (tiny containers, microVMs, rescue shells, low-RAM SBCs, and dense agent sandboxes).
 
 ---
 
 ## Benchmarks
 
-Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@1.10.0` on the same 3-turn mock-LLM read/edit workload. Full methodology and raw logs live in [`benchmarks/BENCHMARK.md`](benchmarks/BENCHMARK.md).
+The Linux table below was measured natively on the **standalone 12,150-byte core image** (still reproducible with `make build-core`); the unified `bin/pi-zero` enters that same machine code directly from its ELF entry point without running any libc code, but it has **not** been re-measured on native x86-64 Linux hardware (see [Unified binary](#unified-single-binary-measured)). Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@1.10.0` on the same 3-turn mock-LLM read/edit workload. Full methodology and raw logs live in [`benchmarks/BENCHMARK.md`](benchmarks/BENCHMARK.md).
 
 <p align="center">
   <img src="assets/benchmarks.svg" alt="pi-zero 0.1.0 vs Node.js Pi 1.10.0 benchmark comparison" width="100%" />
@@ -36,7 +41,7 @@ Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@
 
 | Metric | `pi-zero` 0.1.0 | Node.js Pi 1.10.0 | Improvement |
 |---|---:|---:|---:|
-| Binary size (`bin/pi-zero`) | **12,150 bytes** (11.9 KiB) | Node runtime + npm tree | Static PIE, zero libc |
+| Binary size (standalone core) | **12,150 bytes** (11.9 KiB) | Node runtime + npm tree | Static PIE, zero libc |
 | Cold `--version` startup (median of 5) | **0.457 ms** | 254.532 ms | **557× faster** |
 | `--version` peak RSS (`VmHWM`) | **24 KiB** | 113,964 KiB | **4,748× less RAM** |
 | 3-turn read/edit session peak RSS (`VmHWM`) | **56 KiB** | 127,188 KiB | **2,271× less RAM** |
@@ -57,6 +62,27 @@ Measured natively on an M-series Mac (macOS 27.4, `arm64`) with HTTP/1.1 Keep-Al
 | Always-on daemon idle physical footprint (`footprint`) | — | **1,120 KB** (1.09 MiB) | `144 KB` reclaimed via `MADV_FREE_REUSABLE` |
 | Apple Silicon verification suite | 17/17 | **27/27 PASS** (`tests/TEST_DARWIN_ARM64.log`) | 25 native + 2 emulator traces |
 
+### Unified single binary (measured)
+
+Measured on the same Mac (macOS 27.4, Apple clang 21) with `benchmarks/bench_mac_v2.py --runs 30`, four interleaved rounds per binary in one session, plus macOS `footprint`. "v0.2.0 pair" is the previous release's separate `pi-zero` + `pi-zero-tui` binaries re-measured in the same session (so the absolute numbers differ slightly from the table above, which was taken on a quieter machine).
+
+| Metric (Apple Silicon macOS) | v0.2.0 pair | **Unified `pi-zero`** | Notes |
+|---|---:|---:|---|
+| Shipped bytes (signed, stripped) | 33,216 + 69,424 = 102,640 B | **85,904 B** | 16,736 B (16%) smaller than the pair; `libSystem` only |
+| **3-turn always-on daemon over `AF_UNIX`** (median) | 0.81–0.85 ms | **0.76–0.84 ms** (min 0.646 ms) | Unchanged |
+| Always-on daemon idle footprint (`footprint`) | 1,136–1,152 KB | **1,136–1,152 KB** | Unchanged; idle CPU 0.0% |
+| Always-on daemon idle `ps` RSS | 1,552–1,568 KiB | 1,600 KiB | +32–48 KiB of clean, file-backed pages |
+| `--version` process startup (median) | 2.84–3.16 ms | 3.19–3.23 ms | **~0.25 ms slower**: `dyld` maps a larger image and binds ~60 `libSystem` imports for the TUI |
+| 3-turn fresh CLI session (median) | 4.12–4.45 ms | 4.56–4.65 ms | Same per-process cost |
+| 3-turn `--client` CLI session (median) | 4.17–4.30 ms | 4.50–4.65 ms | Same per-process cost |
+| TUI idle footprint (`pi-zero --tui`) | 1,392 KB | **1,360–1,376 KB** | Idle CPU 0.0% |
+
+| Metric (Linux x86-64) | v0.2.0 pair | **Unified `pi-zero`** | Notes |
+|---|---:|---:|---|
+| Shipped bytes (stripped) | 12,150 + 63,712 = 75,862 B | **79,840 B** | 3,978 B (5%) larger: static-PIE musl with RELRO; no dynamic dependencies |
+| `--version` startup, 500-spawn loop under emulation | 1.58–1.63 ms | 1.62–1.65 ms | Equal within noise (Docker `linux/amd64` on Apple Silicon) |
+| Native RSS / startup | 24–56 KiB / 0.457 ms (standalone core) | not re-measured | No native x86-64 Linux host was available; the emulator pre-faults the whole BSS (~15 MiB RSS for old and new alike), so its RSS figures are not meaningful. Expect file-backed RSS to rise by a few pages because the file is larger. |
+
 > [!NOTE]
 > The measured native read/edit session uses direct Linux loopback sockets and launches **zero subprocesses**. Invoking the `bash` tool or remote HTTPS via `curl` adds the child process's memory while it runs.
 
@@ -65,13 +91,13 @@ Measured natively on an M-series Mac (macOS 27.4, `arm64`) with HTTP/1.1 Keep-Al
 ## Installation
 
 ### Requirements
-- **Linux `x86_64`:** Static PIE ELF64 (`bin/pi-zero`, 12,150 B) — no libc or dynamic loader needed for local loopback HTTP + file tools.
-- **macOS Apple Silicon (`arm64` / M-series):** Native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 33,216 B) — links only `/usr/lib/libSystem.B.dylib` (for `dyld` loading) with direct XNU `svc #0x80` syscalls and zero external libraries.
+- **Linux `x86_64`:** One static-PIE ELF64 (`bin/pi-zero`, 79,840 B) — no dynamic loader or shared libraries. musl is linked statically for the TUI only; the agent core runs no libc code.
+- **macOS Apple Silicon (`arm64` / M-series):** One native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 85,904 B, macOS 14+) — links only `/usr/lib/libSystem.B.dylib`; the agent core uses direct XNU `svc #0x80` syscalls.
 - **Optional runtime helpers:** `/bin/bash` + `/usr/bin/timeout` (for the `bash` tool) and `/usr/bin/curl` (for remote HTTPS / authenticated endpoints).
 
 ### Option 1: One-line installer (Linux x86-64 & Apple Silicon macOS)
 
-Auto-detects your OS/architecture, downloads the matching prebuilt binary, verifies its SHA-256 (Linux: `c80f5a16...`; macOS arm64: `9b6949f8...`), verifies the macOS code signature, and installs it to `~/.local/bin/pi-zero`:
+Auto-detects your OS/architecture, downloads the **single** matching prebuilt binary, verifies its SHA-256 (Linux: `84a0d057...`; macOS arm64: `4e426de7...`), verifies the macOS code signature, and installs it to `~/.local/bin/pi-zero` (the TUI is `pi-zero --tui`; there is no separate `pi-zero-tui` any more):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/TeddyJubu/pi-zero/main/install.sh | sh
@@ -88,31 +114,32 @@ PI_ZERO_PREFIX=/usr/local curl -fsSL https://raw.githubusercontent.com/TeddyJubu
 ```sh
 git clone https://github.com/TeddyJubu/pi-zero.git
 cd pi-zero
-make install        # installs bin/pi-zero to ~/.local/bin/pi-zero
+make install        # installs the one binary to ~/.local/bin/pi-zero
 pi-zero --version
+pi-zero --tui --version
 ```
 
-### Option 3: Rebuild from source with Zerolang v0.12.0
+### Option 3: Rebuild from source
 
-Install the official [vercel-labs/zerolang v0.12.0](https://github.com/vercel-labs/zerolang/releases/tag/v0.12.0) Linux x64 toolchain (`zero` and `guest-exec`), then rebuild:
+The unified binaries need only Python 3.10+ (stdlib) and a C compiler; the build is byte-reproducible (the committed binaries rebuild to the same SHA-256 with the toolchains below):
 
 ```sh
-# 1. Install Zerolang v0.12.0
+make build-mac && make test-mac && make test-tui   # Apple Silicon macOS (Xcode command line tools, Apple clang 21)
+make build && make test                            # Linux x86-64 (gcc + musl); elsewhere runs in Docker alpine:3.22 linux/amd64
+```
+
+Both builds first regenerate the resolved hex images (`bin/pi-zero.hex`, `bin/pi-zero-darwin-arm64.hex`), then embed the same linked bytes and verify every core byte and fixup in the final executable.
+
+To pack the **pure-Zerolang standalone core** (no TUI, no libc — 12,150 B on Linux) install the official [vercel-labs/zerolang v0.12.0](https://github.com/vercel-labs/zerolang/releases/tag/v0.12.0) toolchain:
+
+```sh
 ZEROLANG_VERSION=0.12.0 curl -fsSL https://zerolang.ai/install.sh | sh
 export PATH="$HOME/.zerolang/bin:$PATH"
-zero --version
-
-# 2. Rebuild from modular sources (requires Python 3.10+ stdlib only)
-make build && make test         # Linux x86-64
-make build-mac && make test-mac # Apple Silicon macOS (arm64)
+make build-core       # bin/pi-zero-core               (Linux x86-64)
+make build-core-mac   # bin/pi-zero-core-darwin-arm64  (Apple Silicon macOS)
 ```
 
-You can also pack `bin/pi-zero` directly from the resolved hex source **without Python**:
-
-```sh
-zero lint-offsets --file bin/pi-zero.hex --json
-zero pack --file bin/pi-zero.hex --out bin/pi-zero --executable
-```
+The standalone cores are optional build outputs and are not committed; the `.hex` images they are packed from are.
 
 ---
 
@@ -178,25 +205,28 @@ make build-https-worker
 
 See [`docs/MACOS_DAEMON.md`](docs/MACOS_DAEMON.md) and [`docs/OPTIMIZATION_RESEARCH.md`](docs/OPTIMIZATION_RESEARCH.md) for the full architecture, `launchd` plists (`macos/com.pi-zero.agent.plist`, `macos/com.pi-zero.ondemand.plist`), and security details.
 
-### 4. Native Terminal UI (`pi-zero-tui`)
+### 4. Native Terminal UI (`pi-zero --tui`)
 
-A separate zero-dependency POSIX C99 terminal UI (**69424 B** signed on Apple Silicon macOS with **1.34 MiB** idle footprint / **0.0%** idle CPU; **63712 B** static musl on Linux x86-64; zero Node, zero Python, zero ncurses) so your always-on `pi-zero --daemon` stays untouched at 1.09 MiB:
+The zero-dependency POSIX C99 terminal UI lives in the same executable (zero Node, zero Python, zero ncurses; **1.33 MiB** idle footprint / **0.0%** idle CPU on Apple Silicon). `pi-zero --tui` and `pi-zero tui` are equivalent. Running it does not affect an always-on `pi-zero --daemon`, which is a separate process that never touches the TUI's pages:
 
 ```sh
 # Attach to your always-on Mac daemon (sub-millisecond handoff)
-pi-zero-tui --socket ~/.pi-zero/agent.sock
+pi-zero --tui --socket ~/.pi-zero/agent.sock
 
-# Or run standalone (spawns pi-zero --json directly)
-pi-zero-tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
+# Or run standalone: the TUI re-executes its own binary as `pi-zero --json ...`
+pi-zero --tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
 ```
 
+In standalone mode the TUI finds its own executable (`_NSGetExecutablePath` on macOS, `/proc/self/exe` on Linux, falling back to `argv[0]`), so no sibling binary or `PATH` entry is needed; `--pi-bin PATH` still selects a different backend.
+
 - **Features:** Live status bar (mode, model, turns, tools, latency ms, scroll offset), formatted tool-call cards (`read`, `write`, `edit`, `bash`), strict ANSI/OSC escape-injection sanitization, full line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, prompt history Up/Down, bracketed paste up to 64 KiB), scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, mouse wheel), slash commands (`/help`, `/clear`, `/status`, `/raw`, `/model NAME`, `/quit`), dynamic `SIGWINCH` resize, `Ctrl-C` mid-turn cancel, and guaranteed `termios` restoration.
-- **Verified across 27 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)).
+- **Verified across 27 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)) and 26 on Linux x86-64 (one scenario is macOS-daemon-only; [`tests/TEST_LINUX_UNIFIED.log`](tests/TEST_LINUX_UNIFIED.log)).
 
 ### CLI Flags & Environment Variables
 
 | Flag / Env | Default | Description |
 |---|---|---|
+| `--tui` / `tui` (first argument) | off | Run the built-in terminal UI; remaining arguments are TUI options (`pi-zero --tui --help`) |
 | `-p`, `--print` | off | Run a single prompt (from positional arg or stdin) and exit |
 | `--api-url URL` | `https://api.openai.com/v1/chat/completions` | Full POST URL for OpenAI Chat Completions |
 | `--model NAME` | `gpt-4o-mini` | Model ID sent in the request payload |
@@ -232,6 +262,13 @@ pi-zero-tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
   <img src="assets/architecture.svg" alt="pi-zero Zerolang build pipeline and ELF64 runtime architecture" width="100%" />
 </p>
 
+### One executable: how the core and the TUI are joined
+
+- **Same bytes, relocated.** `scripts/link.py` and `scripts/link_darwin_arm64.py` still write the standalone hex images, and with `--emit-asm` emit the *same* linked text + constants as one assembler blob. Branches and data references inside the blob are pre-patched; references to the core's 14 MiB zero-fill BSS become ordinary relocations. Nothing in the authored modules changes.
+- **macOS.** `main()` in [`tui/dispatch.c`](tui/dispatch.c) calls the TUI for `--tui` / `tui` and otherwise calls the core's `start` with the `argc/argv/envp` that `dyld` passed — the same ABI the standalone image used. Apple's assembler cannot relocate `ADR` across sections, so each of the 53 `ADR`-to-BSS instructions becomes a branch to a three-instruction `ADRP`+`ADD` veneer that branches back; the BSS keeps 16 KiB alignment so the cold arenas remain whole pages for `MADV_FREE_REUSABLE`.
+- **Linux.** The ELF entry point is a 10-instruction stub: unless `argv[1]` is `--tui` or `tui` it jumps to the core on the untouched kernel stack, so the core path executes no libc code. Only the TUI path continues into musl's `_start`.
+- **Verified at build time.** `--verify` reads the linked executable back and checks every core byte and every fixup (1,353 on arm64, 970 on x86-64) against the authored image before the binary is stripped and signed.
+
 ### Module Map (vs `earendil-works/pi` 1.10.0)
 
 | Module | Upstream Pi Counterpart | Responsibility |
@@ -249,13 +286,13 @@ The official checksum-verified [`vercel-labs/zerolang` v0.12.0](https://github.c
 
 - `src/*.0` contains the six hand-authored relocatable x86-64 machine-code modules ordered by [`zero.graph`](zero.graph).
 - [`scripts/link.py`](scripts/link.py) resolves `@name` (`rel32`) and `%name` (`rel8`) branch/data fixups, reserves `.buf` BSS buffers, emits ELF64 + `PT_LOAD` + `PT_GNU_STACK` headers, and writes [`bin/pi-zero.hex`](bin/pi-zero.hex) (3,197 lines, 467 labels, 854 branches, 0 gaps).
-- `zero lint-offsets --json` validates every offset ruler and branch displacement, and `zero pack --executable` emits the final 12,150-byte static PIE executable.
+- `zero lint-offsets --json` validates every offset ruler and branch displacement, and `zero pack --executable` emits the 12,150-byte standalone static PIE core (`make build-core`). The shipped unified binary embeds the same linked bytes through the system assembler and does not need the `zero` toolchain.
 
 ### Memory Layout & Scope Boundaries
 
-- **Address space:** One `PT_LOAD R-X` mapping holds ELF headers, machine code, and constants (12,150 B). One `PT_LOAD RW-` BSS mapping reserves ~14.1 MiB of zero-fill virtual space that Linux pages in strictly on demand (24 KiB at `--version`, 56 KiB during a 3-turn read/edit session). `PT_GNU_STACK` is non-executable (`RW-`). No heap allocator (`brk`/`mmap`) is used.
+- **Address space (standalone core image):** One `PT_LOAD R-X` mapping holds ELF headers, machine code, and constants (12,150 B). One `PT_LOAD RW-` BSS mapping reserves ~14.1 MiB of zero-fill virtual space that Linux pages in strictly on demand (24 KiB at `--version`, 56 KiB during a 3-turn read/edit session). `PT_GNU_STACK` is non-executable (`RW-`). No heap allocator (`brk`/`mmap`) is used.
 - **Buffer bounds:** 4 MiB serialized request/history cap, 2 MiB completion cap, 64 KiB stdin prompt cap, 1 MiB per-file edit cap.
-- **Intentionally omitted for minimal size:** Interactive TUI, persistent session files, extensions/skills loader, SSE streaming, batch multi-edits, and native Anthropic protocol.
+- **Intentionally omitted from the core for minimal size:** persistent session files, extensions/skills loader, SSE streaming, batch multi-edits, and native Anthropic protocol.
 
 ---
 
@@ -265,32 +302,42 @@ The official checksum-verified [`vercel-labs/zerolang` v0.12.0](https://github.c
 pi-zero/
 ├── README.md                  # Documentation, install guide, and benchmarks
 ├── LICENSE.pi                 # Upstream Pi MIT license attribution
-├── install.sh                 # One-line Linux x86-64 installer with SHA-256 verification
-├── Makefile                   # make build / lint / test / bench / rss / install
+├── install.sh                 # One-line installer: one binary per platform, SHA-256 + codesign verification
+├── Makefile                   # make build / build-mac / build-core / test / test-mac / test-tui / install
 ├── zero.graph                 # Ordered module graph manifest
 ├── assets/                    # README visuals (hero banner, benchmark & architecture SVGs)
 ├── zero.darwin-arm64.graph    # Apple Silicon ARM64 module graph manifest
 ├── bin/
-│   ├── pi-zero                # Prebuilt 12,150 B static Linux x86-64 PIE binary
-│   ├── pi-zero.hex            # Resolved Linux x86-64 Zerolang hex source
-│   ├── pi-zero-darwin-arm64   # Prebuilt 16,800 B signed Apple Silicon Mach-O ARM64 binary
-│   └── pi-zero-darwin-arm64.hex # Resolved ARM64 Mach-O hex source (2,921 instructions)
+│   ├── pi-zero                # Unified 79,840 B static-PIE Linux x86-64 binary (core + TUI)
+│   ├── pi-zero.hex            # Resolved Linux x86-64 Zerolang hex source (standalone core image)
+│   ├── pi-zero-darwin-arm64   # Unified 85,904 B signed Apple Silicon Mach-O binary (core + TUI)
+│   └── pi-zero-darwin-arm64.hex # Resolved ARM64 Mach-O hex source (standalone core image)
 ├── src/
 │   ├── {cli,core,json,tools,http,transport}.0            # Linux x86-64 machine-code modules
 │   └── darwin-arm64/{cli,core,json,tools,http,transport}.0 # Apple Silicon ARM64 modules
+├── tui/
+│   ├── dispatch.c             # main(): `--tui` / `tui` -> TUI, everything else -> core
+│   └── {main,editor,protocol,view}.c, ui.h               # POSIX C99 terminal UI
 ├── scripts/
-│   ├── link.py / link_darwin_arm64.py  # Relocatable ELF64 & Mach-O ARM64 linkers
-│   ├── build.sh / build_darwin_arm64.sh # Reproducible builds (+ codesign on macOS)
-│   ├── test.sh / test_darwin_arm64.sh   # Automated rebuild + 17 integration tests
+│   ├── link.py / link_darwin_arm64.py  # Linkers: hex image, --emit-asm blob, --verify
+│   ├── build.sh / build_darwin_arm64.sh # Reproducible unified builds (+ codesign on macOS)
+│   ├── build_core.sh / build_core_darwin_arm64.sh # Optional standalone cores via `zero pack`
+│   ├── test.sh / test_darwin_arm64.sh   # Rebuild + integration (+ TUI on Linux) tests
 │   └── verify_arm64_emu.py    # Capstone disassembler + Unicorn ARM64 XNU test harness
 ├── tests/
 │   ├── test_integration.py    # 17 end-to-end integration tests (Linux + macOS arm64)
-│   ├── TEST.log               # Verified Linux x86-64 test output (17/17 OK)
-│   ├── TEST_DARWIN_ARM64.log  # Verified Apple Silicon macOS test output (17/17 OK)
-│   └── EMU_DARWIN_ARM64.log   # Unicorn ARM64 emulator verification log (17/17 OK)
+│   ├── test_tui.py / socket_cases.py # 27 PTY scenarios against `pi-zero --tui`
+│   ├── test_mac_v2.py / test_https_worker.py # macOS daemon, Keep-Alive and HTTPS worker tests
+│   ├── TEST_LINUX_UNIFIED.log # Unified Linux x86-64 output (17/17 + 26 passed, 1 macOS-only skip)
+│   ├── TEST_DARWIN_ARM64.log  # Unified Apple Silicon output (17/17, 6 + 1 skip, 2 + 1 skip)
+│   ├── TUI_TEST_DARWIN_ARM64.log # Unified Apple Silicon TUI output (27/27)
+│   ├── TEST.log               # Standalone Linux core output from v0.1.0 (17/17 OK)
+│   └── EMU_DARWIN_ARM64.log   # Unicorn ARM64 emulator verification log (standalone core)
 └── benchmarks/
     ├── BENCHMARK.md           # Full benchmark methodology and comparison
+    ├── TUI_BENCHMARK.md       # TUI size, footprint and PTY verification
     ├── benchmark.py           # Timed startup & 3-turn session harness
+    ├── bench_mac_v2.py        # macOS fresh CLI / client / daemon socket latency
     ├── rss.py                 # PTY-stopped /proc/<pid>/status VmHWM profiler
     ├── measurements.json      # Raw benchmark runs
     └── version-rss.txt        # Raw --version VmHWM trace
@@ -300,11 +347,14 @@ pi-zero/
 
 ## Testing & Reproducing Benchmarks
 
-On Linux x86-64 (Python 3.10+, `/bin/bash`, `/usr/bin/timeout`, `/usr/bin/curl`, `/proc`):
+On Linux x86-64 (Python 3.10+, gcc + musl, `/bin/bash`, GNU `timeout`, `/usr/bin/curl`, `/proc`) — or anywhere with Docker, where `make test` runs in an `alpine:3.22` `linux/amd64` container:
 
 ```sh
-# Full clean rebuild, zero offset-lint, and 17 integration tests
+# Rebuild the unified binary, verify every core fixup, run 17 integration + 27 TUI tests
 make test
+
+# Apple Silicon macOS
+make build-mac && make test-mac && make test-tui
 
 # Benchmark pi-zero only (startup + 3-turn mock-LLM read/edit session + VmHWM)
 make bench

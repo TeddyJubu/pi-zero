@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 from dataclasses import dataclass
 
@@ -198,14 +199,121 @@ def render(sources):
     return "\n".join(lines) + "\n"
 
 
+def blob(sources):
+    """Text+rodata rows with blob offsets, as contiguous as in the ELF image."""
+    sections, sizes, symbols = parse(sources)
+    if symbols.get("start", ("",))[0] != "text":
+        raise LinkError("entry label 'start' must point into text")
+    rows = []
+    for section in ("text", "rodata"):
+        base = sizes["text"] if section == "rodata" else 0
+        for row in sections[section]:
+            fixups = []
+            for offset, width, name in row.fixups:
+                if name not in symbols:
+                    raise LinkError(f"{row.where}: undefined symbol {name!r}")
+                target_section, target, _ = symbols[name]
+                if target_section == "bss" and width != 4:
+                    raise LinkError(f"{row.where}: rel8 cannot reach bss symbol {name!r}")
+                if target_section == "rodata":
+                    target += sizes["text"]
+                fixups.append((offset, width, target_section == "bss", target))
+            rows.append((base + row.offset, row, fixups))
+    return rows, sizes
+
+
+def patched(at, row, fixups, blob_addr, bss_addr):
+    """Row bytes with every displacement measured from the end of its field."""
+    data = bytearray(row.data)
+    for offset, width, in_bss, target in fixups:
+        displacement = (bss_addr if in_bss else blob_addr) + target - (blob_addr + at + offset + width)
+        data[offset:offset + width] = displacement.to_bytes(width, "little", signed=True)
+    return data
+
+
+def render_asm(sources):
+    """Relocatable core for the unified binary (GNU as, x86-64 ELF).
+
+    Displacements inside the blob are pre-patched; the 4-byte fields that
+    reach BSS become R_X86_64_PC32 relocations against pz_bss.
+
+    pz_entry is the ELF entry point. Unless argv[1] is "--tui" or "tui" it
+    jumps straight to the core on the untouched kernel stack, exactly as the
+    standalone image starts, so the core path runs no libc code at all.
+    Otherwise it continues into libc's _start. Reading 6 bytes at argv[1] is
+    safe: argument strings are followed by the environment and exec path.
+    pi_zero_core_main serves C callers by rebuilding that entry stack: under
+    a static libc argv still points into it, so argc sits at argv[-1].
+    """
+    rows, sizes = blob(sources)
+    out = ["# Generated from zero.graph by link.py --emit-asm", ".text",
+           ".globl pz_entry", "pz_entry:",
+           "cmpq $2, (%rsp)", "jb .Lpz_start",
+           "mov 16(%rsp), %rsi",
+           "cmpl $0x75742d2d, (%rsi)", "jne 1f",        # "--tu"
+           "cmpw $0x0069, 4(%rsi)", "je _start",        # "i\0"
+           "1: cmpl $0x00697574, (%rsi)", "je _start",  # "tui\0"
+           "jmp .Lpz_start",
+           ".globl pi_zero_core_main", "pi_zero_core_main:",
+           "lea -8(%rsi), %rsp", "jmp .Lpz_start", "pz_blob:"]
+    for at, row, fixups in rows:
+        out += [f".Lpz_{label}:" for label in row.labels]
+        data, start = patched(at, row, [f for f in fixups if not f[2]], 0, 0), 0
+        for offset, _, in_bss, target in [*fixups, (len(data), 0, True, 0)]:
+            if not in_bss:
+                continue
+            out += [".byte " + ",".join(map(str, data[i:min(i + 16, offset)])) for i in range(start, offset, 16)]
+            if offset < len(data):
+                out.append(f".long pz_bss+{target}-.-4")
+            start = offset + 4
+    out += [".bss", f".p2align {PAGE.bit_length() - 1}", "pz_bss:", f".skip {sizes['bss']}",
+            '.section .note.GNU-stack,"",@progbits']
+    return "\n".join(out) + "\n"
+
+
+def verify(sources, binary):
+    """Check every core byte and displacement in an unstripped unified ELF."""
+    rows, _ = blob(sources)
+    image = Path(binary).read_bytes()
+    addr = {}
+    for line in subprocess.run(["nm", binary], check=True, capture_output=True, text=True).stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3:
+            addr[parts[2]] = int(parts[0], 16)
+    header = ELF_HEADER.unpack_from(image)
+    loads = [PROGRAM_HEADER.unpack_from(image, header[5] + i * header[9]) for i in range(header[10])]
+    count = 0
+    for at, row, fixups in rows:
+        vaddr = addr["pz_blob"] + at
+        want = patched(at, row, fixups, addr["pz_blob"], addr["pz_bss"])
+        for kind, _, offset, start, _, filesz, _, _ in loads:
+            if kind == 1 and start <= vaddr and vaddr + len(want) <= start + filesz:
+                if image[vaddr - start + offset:vaddr - start + offset + len(want)] != want:
+                    raise LinkError(f"{row.where}: core bytes differ from the authored image")
+                break
+        else:
+            raise LinkError(f"{row.where}: 0x{vaddr:x} is not file-backed")
+        count += len(fixups)
+    if addr["pz_bss"] % PAGE:
+        raise LinkError("BSS is not page aligned")
+    print(f"verified {rows[-1][0] + len(rows[-1][1].data)} core bytes and {count} fixups in {binary}")
+
+
 def main():
     try:
-        output = render(graph_sources(ROOT))
-        path = ROOT / "bin" / "pi-zero.hex"
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(output, encoding="utf-8")
-    except (OSError, ValueError) as exc:
-        print(f"link.py: {exc}", file=sys.stderr)
+        sources = graph_sources(ROOT)
+        if sys.argv[1:2] == ["--emit-asm"] and len(sys.argv) == 3:
+            Path(sys.argv[2]).write_text(render_asm(sources), encoding="utf-8")
+        elif sys.argv[1:2] == ["--verify"] and len(sys.argv) == 3:
+            verify(sources, sys.argv[2])
+        elif len(sys.argv) > 1:
+            raise LinkError("usage: link.py [--emit-asm OUT.s | --verify BINARY]")
+        else:
+            path = ROOT / "bin" / "pi-zero.hex"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(render(sources), encoding="utf-8")
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        print(f"link.py: {exc!r}", file=sys.stderr)
         return 1
     return 0
 

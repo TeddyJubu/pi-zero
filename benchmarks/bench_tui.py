@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Benchmark local Linux builds: PI_BIN=/path/to/pi-zero python3 tests/bench.py.
 
-Place a trusted TUI build at bin/pi-zero-tui (relative to the project root).
+Uses the unified bin/pi-zero (run as `pi-zero --tui`) unless TUI_BIN/PI_BIN are set.
 Only the loopback mock is used; the harness supplies a fresh HOME and a dummy
 API key. No prompts, replies, environment values, or absolute paths are reported.
 """
@@ -124,7 +124,7 @@ def main():
     try:
         if sys.platform != "linux" or not Path("/proc/self/status").is_file():
             raise BenchmarkError("Linux with `/proc` mounted is required.")
-        for label, path in (("TUI build (`bin/pi-zero-tui`)", TUI_BIN),
+        for label, path in (("Unified build (`bin/pi-zero --tui`)", TUI_BIN),
                             ("PI CLI build (`PI_BIN`)", PI_BIN)):
             if not path.is_file() or not os.access(path, os.X_OK):
                 raise BenchmarkError(f"Missing executable {label}.")

@@ -1,13 +1,15 @@
-# `pi-zero-tui` 0.2.0 — Native Size, Footprint & PTY Verification
+# `pi-zero --tui` 0.2.0 — Native Size, Footprint & PTY Verification
 
-Zero-dependency portable POSIX C99 terminal UI (`tui/{main,editor,protocol,view}.c`, `ui.h`) — no Node.js, no Python, no ncurses.
+The zero-dependency portable POSIX C99 terminal UI (`tui/{dispatch,main,editor,protocol,view}.c`, `ui.h`) — no Node.js, no Python, no ncurses — is part of the single `pi-zero` executable and is started with `pi-zero --tui` (or `pi-zero tui`). There is no separate `pi-zero-tui` binary.
 
-| Target | Binary | Size | Dynamic Deps | Idle CPU | Idle Physical Footprint | PTY Scenario Suite |
+| Target | Binary (core + TUI) | Size | Dynamic Deps | TUI Idle CPU | TUI Idle Physical Footprint | PTY Scenario Suite |
 |---|---|---:|---|---:|---:|---|
-| **Apple Silicon macOS (`arm64`)** | `bin/pi-zero-tui-darwin-arm64` | **69424 bytes** (67.8 KiB) | `/usr/lib/libSystem.B.dylib` only | **0.0%** | **1,376 KB** (1.34 MiB; `ps` RSS 1,664 KiB) | **27/27 PASS** in ~3.4 s (`tests/TUI_TEST_DARWIN_ARM64.log`) |
-| **Linux `x86_64`** | `bin/pi-zero-tui` | **63712 bytes** (62.2 KiB) | Static musl (0 dynamic deps) | — | — | Rebuildable via `./scripts/build_tui.sh` |
+| **Apple Silicon macOS (`arm64`)** | `bin/pi-zero-darwin-arm64` | **85,904 bytes** (83.9 KiB; was 33,216 + 69,424 as two binaries) | `/usr/lib/libSystem.B.dylib` only | **0.0%** | **1,360–1,376 KB** (1.33 MiB; `ps` RSS 1,664 KiB; previous separate TUI: 1,392 KB in the same session) | **27/27 PASS** in ~3.0 s (`tests/TUI_TEST_DARWIN_ARM64.log`) |
+| **Linux `x86_64`** | `bin/pi-zero` | **79,840 bytes** (78.0 KiB; was 12,150 + 63,712 as two binaries) | Static-PIE musl (0 dynamic deps) | not measured | not measured | **26 PASS + 1 macOS-only skip** in ~3.0 s, Docker `alpine:3.22` `linux/amd64` (`tests/TEST_LINUX_UNIFIED.log`) |
 
-## Scenarios verified natively on Apple Silicon (`tests/test_tui.py` + `tests/socket_cases.py`)
-- **Direct mode (9/9):** real `pi-zero --json` multi-turn `read`/`write`/`edit`/`bash`, >4 KiB prompts, `/clear`, `/model` + custom `--system`, `--max-turns` + tool error cards, HTTP 500 & malformed JSON recovery, connection refused, `Ctrl-C` mid-turn cancellation + follow-up turn, idle & busy `SIGWINCH` resize storms (`40x12` ↔ `160x50`), sibling binary lookup & missing binary error.
+In direct mode the TUI re-executes its own image as `pi-zero --json ...` (`_NSGetExecutablePath` / `/proc/self/exe`, falling back to `argv[0]`); `--pi-bin` overrides. The scenario formerly named "sibling binary lookup" now copies the binary to another directory under a different name with an empty `PATH` and confirms the direct backend still launches.
+
+## Scenarios verified on Apple Silicon and Linux x86-64 (`tests/test_tui.py` + `tests/socket_cases.py`)
+- **Direct mode (9/9):** real `pi-zero --json` multi-turn `read`/`write`/`edit`/`bash`, >4 KiB prompts, `/clear`, `/model` + custom `--system`, `--max-turns` + tool error cards, HTTP 500 & malformed JSON recovery, connection refused, `Ctrl-C` mid-turn cancellation + follow-up turn, idle & busy `SIGWINCH` resize storms (`40x12` ↔ `160x50`), self-launch from a relocated, renamed copy with an empty `PATH` & missing `--pi-bin` error.
 - **Daemon & Unix socket mode (13/13):** real `pi-zero-darwin-arm64 --daemon` Unix socket mode, inetd/launchd socket mode, plain & JSONL successive turns, offline/mid-tool EOF/restart recovery, empty & truncated reply handling, line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, history Up/Down, >5.4 KiB bracketed paste with CJK & emoji), >65 KiB overflow rejection, `/help`/`/status`/`/raw`/`/clear`, 120-line scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, SGR mouse wheel), and strict ANSI/OSC/CSI escape-injection sanitization.
 - **Terminal & signals (5/5):** `--help`/`--version`/bad flags, `--no-alt-screen`, non-TTY stdin/stdout fast rejection, PTY hangup exit, and guaranteed `termios` + alternate-screen + cursor restoration on `/quit`, `Ctrl-D`, double `Ctrl-C`, `SIGTERM`, and `SIGHUP`.

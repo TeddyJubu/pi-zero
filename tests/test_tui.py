@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise pi-zero-tui in real PTYs; HTTP requests never leave loopback."""
+"""Exercise `pi-zero --tui` (the unified binary) in real PTYs; HTTP requests never leave loopback."""
 
 import contextlib
 import errno
@@ -11,6 +11,7 @@ from pathlib import Path
 import pty
 import re
 import select
+import shutil
 import signal
 import socket
 import struct
@@ -25,12 +26,10 @@ import unittest
 
 _DARWIN_ARM64 = (sys.platform == "darwin" and os.uname().machine == "arm64")
 _ROOT = Path(__file__).resolve().parents[1]
-TUI_BIN = Path(os.environ.get(
-    "TUI_BIN", str(_ROOT / "bin" / ("pi-zero-tui-darwin-arm64" if _DARWIN_ARM64 else "pi-zero-tui"))
-)).expanduser().resolve()
-PI_BIN = Path(os.environ.get(
-    "PI_BIN", str(_ROOT / "bin" / ("pi-zero-darwin-arm64" if _DARWIN_ARM64 else "pi-zero"))
-)).expanduser().resolve()
+_UNIFIED = str(_ROOT / "bin" / ("pi-zero-darwin-arm64" if _DARWIN_ARM64 else "pi-zero"))
+# One executable serves both roles: TUI_BIN is launched as `TUI_BIN --tui ...`.
+TUI_BIN = Path(os.environ.get("TUI_BIN", _UNIFIED)).expanduser().resolve()
+PI_BIN = Path(os.environ.get("PI_BIN", _UNIFIED)).expanduser().resolve()
 ENDPOINT = "/mock/v1/chat/completions"
 TIMEOUT = 5
 
@@ -67,7 +66,7 @@ class TUI:
             self.before = termios.tcgetattr(self.slave)
             self.resize(120, 36)
             self.proc = subprocess.Popen(
-                [TUI_BIN, *args], cwd=cwd if cwd is not None else self.home.name,
+                [TUI_BIN, "--tui", *args], cwd=cwd if cwd is not None else self.home.name,
                 env=clean_env(self.home.name), stdin=self.slave, stdout=self.slave,
                 stderr=self.slave, start_new_session=True,
             )
@@ -281,7 +280,7 @@ class TerminalTests(unittest.TestCase):
         self.cwd = Path(tmp.name)
 
     def cli(self, *args, stdin=None, stdout=subprocess.PIPE):
-        return subprocess.run([TUI_BIN, *args], cwd=self.cwd, env=clean_env(self.cwd),
+        return subprocess.run([TUI_BIN, "--tui", *args], cwd=self.cwd, env=clean_env(self.cwd),
                               stdin=subprocess.DEVNULL if stdin is None else stdin,
                               stdout=stdout, stderr=subprocess.PIPE, timeout=TIMEOUT)
 
@@ -307,7 +306,7 @@ class TerminalTests(unittest.TestCase):
                 master, slave = pty.openpty()
                 try:
                     before = termios.tcgetattr(slave)
-                    result = subprocess.run([TUI_BIN, *args], cwd=self.cwd,
+                    result = subprocess.run([TUI_BIN, "--tui", *args], cwd=self.cwd,
                                             env=clean_env(self.cwd), stdin=slave, stdout=slave,
                                             stderr=subprocess.PIPE, timeout=TIMEOUT)
                     self.assertGreater(result.returncode, 0, result)
@@ -501,20 +500,23 @@ class DirectTests(unittest.TestCase):
                     _, retry = self.bodies(requests, 2)
                     self.assertEqual(retry["messages"][-1]["content"], "Retry request.")
 
-    def test_sibling_lookup_and_missing_binary(self):
+    def test_self_launch_and_missing_binary(self):
+        # Without --pi-bin the TUI executes its own image as the backend: a
+        # relocated copy must work with no sibling binary and nothing on PATH.
         global TUI_BIN
         original = TUI_BIN
-        alias = self.cwd / "pi-zero-tui"
-        alias.symlink_to(original)
-        (self.cwd / "pi-zero").symlink_to(PI_BIN)
+        moved = self.cwd / "elsewhere" / "renamed-agent"
+        moved.parent.mkdir()
+        shutil.copy2(original, moved)
+        saved = os.defpath
         try:
-            TUI_BIN = alias
-            with mock_http(assistant("Sibling launched")) as (url, requests), TUI("--api-url", url) as ui:
+            TUI_BIN, os.defpath = moved, os.fspath(self.cwd / "empty-path")
+            with mock_http(assistant("Self launched")) as (url, requests), TUI("--api-url", url) as ui:
                 ui.send(b"find backend\r")
-                self.idle_output(ui, b"Sibling launched")
+                self.idle_output(ui, b"Self launched")
                 self.bodies(requests, 1)
         finally:
-            TUI_BIN = original
+            TUI_BIN, os.defpath = original, saved
         with TUI("--pi-bin", self.cwd / "nonexistent") as ui:
             ui.send(b"no backend\r")
             self.idle_output(ui, b"Error")
