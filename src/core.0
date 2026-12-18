@@ -1,0 +1,328 @@
+; SysV register arguments. No runtime, relocations or heap.
+strlen:
+31c0
+sl_more:
+803c0700
+74 %sl_done
+48ffc0
+eb %sl_more
+sl_done:
+c3
+eq:
+31c0
+eq_more:
+8a17
+3a16
+75 %eq_done
+48ffc7 48ffc6
+84d2
+75 %eq_more
+ffc0
+eq_done:
+c3
+copy:
+4889d1 f3a4 4889f8 c3
+atoi:
+31c0
+at_digit:
+0fb60f 83e930 83f909
+77 %at_done
+6bc00a
+70 %at_bad
+01c8
+70 %at_bad
+48ffc7
+eb %at_digit
+at_bad:
+31c0
+at_done:
+c3
+puts:
+be01000000
+eb %line
+fail:
+be02000000
+e8 @line
+io_bad:
+bf01000000 b83c000000 0f05
+line:
+e8 @strlen
+4889c2 4887fe
+e8 @out
+488d35 @lf
+ba01000000
+out:
+4885d2
+74 %out_done
+b801000000 0f05
+4883f8fc
+74 %out
+4885c0
+7e %io_bad
+4801c6 4829c2
+eb %out
+out_done:
+c3
+; An append-only request prefix. The 3-byte temporary suffix is outside the cap.
+putc:
+488b05 @cursor
+488d15 @body_end
+4839d0
+73 %full
+408838 48ffc0 488905 @cursor
+c3
+append:
+4889fe
+ap_next:
+0fb63e 4084ff
+74 %ap_done
+e8 @putc
+48ffc6
+eb %ap_next
+ap_done:
+c3
+full:
+488d3d @err_full
+e9 @fail
+bad:
+488d3d @err_json
+e9 @fail
+; Exactly one JSON value with no trailing junk, including for nested arguments.
+validate:
+57
+e8 @endval
+4885c0
+74 %bad
+4889c7
+e8 @skipws
+803800
+75 %bad
+5f c3
+required:
+e8 @get
+4885c0
+74 %bad
+4889c7 c3
+unpack:
+e8 @decode
+4885c0
+74 %bad
+4889c7 c3
+ask:
+53 55 4154 4155 4156 4157
+4889fb
+488b05 @cursor
+4885c0
+75 %user
+488d05 @body
+488905 @cursor
+488d3d @prefix
+e8 @append
+488b3d @model
+e8 @quote
+488d3d @schema
+e8 @append
+488b3d @system
+e8 @quote
+bf7d000000
+e8 @putc
+user:
+488d3d @user_start
+e8 @append
+4889df
+e8 @quote
+bf7d000000
+e8 @putc
+448b3d @turns
+request:
+4585ff
+75 %send
+488d3d @err_turns
+e9 @fail
+send:
+41ffcf
+488b05 @cursor
+c7005d7d0000 ; close messages array and object temporarily
+488b3d @url
+488d35 @body
+e8 @sendrequest
+4885c0
+75 %received
+488d3d @err_post
+e9 @fail
+received:
+4889c7
+e8 @validate
+488d35 @choices
+e8 @required
+31f6
+e8 @item
+4889c7
+488d35 @message
+e8 @required
+4889fb
+488d35 @role
+e8 @required
+488d35 @toolname
+ba80000000
+e8 @unpack
+488d35 @assistant
+e8 @eq
+85c0
+0f84 @bad
+4889df
+e8 @endval
+4889c5 ; rbp = end, rbx = start of assistant object
+bf2c000000
+e8 @putc
+4c8b25 @cursor ; stable copy: bash may reuse HTTP response area
+msg_copy:
+4839eb
+74 %msg_copied
+0fb63b 48ffc3
+83ff20
+73 %msg_char
+bf20000000 ; normalize pretty-printed JSON for JSONL
+msg_char:
+e8 @putc
+eb %msg_copy
+msg_copied:
+488b05 @cursor
+c60000
+8b05 @jsonmode 85c0
+74 %no_event
+4c89e7
+e8 @puts
+no_event:
+4c89e7
+488d35 @calls
+e8 @get
+4989c5 ; r13 = array
+4885c0
+74 %no_calls
+80385b
+74 %no_calls
+80386e ; null is also allowed
+0f85 @bad
+no_calls:
+4531f6 ; r14d = index
+next_call:
+4c89ef 4489f6
+e8 @item
+4885c0
+0f84 @calls_done
+4183fe40
+0f83 @bad
+41ffc6 4889c3
+4889c7
+488d35 @call_type
+e8 @required
+488d35 @toolname
+ba80000000
+e8 @unpack
+488d35 @function
+e8 @eq
+85c0
+0f84 @bad
+488d3d @tool_start
+e8 @append
+4889df
+488d35 @id
+e8 @required
+488d35 @scratch
+ba00100000
+e8 @unpack
+e8 @quote
+488d3d @tool_content
+e8 @append
+4889df
+488d35 @function
+e8 @required
+4889c3
+488d35 @name
+e8 @required
+488d35 @toolname
+ba80000000
+e8 @unpack
+4889df
+488d35 @arguments
+e8 @required
+488d35 @scratch
+ba01002000
+e8 @unpack
+e8 @validate
+e8 @skipws
+803f7b
+0f85 @bad
+4889fe
+488d3d @toolname
+e8 @tools
+4889c7
+e8 @quote
+bf7d000000
+e8 @putc
+e9 @next_call
+calls_done:
+4585f6
+0f85 @request
+4c89e7
+488d35 @content
+e8 @required
+488d35 @scratch
+ba01002000
+e8 @unpack
+8b05 @jsonmode 85c0
+75 %answered
+e8 @puts
+answered:
+415f 415e 415d 415c 5d 5b c3
+body:
+.buf 4194304
+body_end:
+.buf 4
+scratch:
+.buf 2097153
+lf:
+.str "\n"
+err_full:
+.str "pi-zero: 4 MiB history limit reached"
+err_json:
+.str "pi-zero: invalid completion or tool arguments"
+err_turns:
+.str "pi-zero: maximum turns reached"
+err_post:
+.str "pi-zero: request failed (transport, HTTP status or response size)"
+prompt:
+.str "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code. Read before editing. Use read for text (offset is 1-based), edit for one unique exact replacement, write for complete files and bash for commands. Verify changes and report concise results."
+prefix:
+.str "{\"model\":"
+user_start:
+.str ",{\"role\":\"user\",\"content\":"
+tool_start:
+.str ",{\"role\":\"tool\",\"tool_call_id\":"
+tool_content:
+.str ",\"content\":"
+choices:
+.str "choices"
+message:
+.str "message"
+calls:
+.str "tool_calls"
+id:
+.str "id"
+function:
+.str "function"
+name:
+.str "name"
+arguments:
+.str "arguments"
+content:
+.str "content"
+schema:
+.str ",\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"read\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"offset\":{\"type\":\"integer\",\"minimum\":1},\"limit\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"path\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"write\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"content\":{\"type\":\"string\"}},\"required\":[\"path\",\"content\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"edit\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"edits\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":1,\"items\":{\"type\":\"object\",\"properties\":{\"oldText\":{\"type\":\"string\"},\"newText\":{\"type\":\"string\"}},\"required\":[\"oldText\",\"newText\"]}}},\"required\":[\"path\",\"edits\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"bash\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"},\"timeout\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"command\"]}}}],\"messages\":[{\"role\":\"system\",\"content\":"
+role:
+.str "role"
+assistant:
+.str "assistant"
+call_type:
+.str "type"

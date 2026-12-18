@@ -1,0 +1,340 @@
+; Linux x86-64 CLI. At entry rsp points to argc, argv, NULL, envp.
+start:
+488b0424 ; mov rax,[rsp]
+488d54c410 ; lea rdx,[rsp+rax*8+16]
+488915 @envp
+488d05 @cli_default_model
+488905 @model
+488d05 @cli_default_url
+488905 @url
+488d05 @prompt
+488905 @system
+488d05 @turns
+c7000a000000 ; turns = 10
+4c8d642408 ; r12 -> argv[0]
+31db ; rbx = positional prompt (or NULL)
+4531ed ; r13d = print mode
+4531f6 ; r14d = options ended
+48833c2400 ; skip argv parsing if argc is zero
+0f84 @cli_run
+cli_next:
+4983c408 ; advance argv
+498b3c24 ; mov rdi,[r12]
+4885ff
+0f84 @cli_run
+4585f6
+0f85 @cli_positional
+803f2d ; '-'?
+0f85 @cli_positional
+807f0100 ; a lone '-' is a prompt
+0f84 @cli_positional
+488d35 @cli_flag_end
+e8 @eq
+85c0
+0f85 @cli_end_options
+498b3c24
+488d35 @cli_flag_print_short
+e8 @eq
+85c0
+0f85 @cli_print_flag
+498b3c24
+488d35 @cli_flag_print
+e8 @eq
+85c0
+0f85 @cli_print_flag
+498b3c24
+488d35 @cli_flag_json
+e8 @eq
+85c0
+0f85 @cli_json_flag
+498b3c24
+488d35 @cli_flag_model
+e8 @eq
+85c0
+0f85 @cli_model_flag
+498b3c24
+488d35 @cli_flag_url
+e8 @eq
+85c0
+0f85 @cli_url_flag
+498b3c24
+488d35 @cli_flag_system
+e8 @eq
+85c0
+0f85 @cli_system_flag
+498b3c24
+488d35 @cli_flag_turns
+e8 @eq
+85c0
+0f85 @cli_turns_flag
+498b3c24
+488d35 @cli_flag_help
+e8 @eq
+85c0
+0f85 @cli_help
+498b3c24
+488d35 @cli_flag_help_short
+e8 @eq
+85c0
+0f85 @cli_help
+498b3c24
+488d35 @cli_flag_version
+e8 @eq
+85c0
+0f85 @cli_version
+498b3c24
+488d35 @cli_flag_version_short
+e8 @eq
+85c0
+0f85 @cli_version
+488d3d @cli_err_flag
+e9 @fail
+
+cli_end_options:
+41be01000000
+e9 @cli_next
+cli_positional:
+4885db
+0f85 @cli_extra_prompt
+4889fb
+e9 @cli_next
+cli_print_flag:
+41bd01000000
+e9 @cli_next
+cli_json_flag:
+488d05 @jsonmode
+c70001000000
+e9 @cli_next
+cli_model_flag:
+4c8d3d @model
+eb %cli_take_value
+cli_url_flag:
+4c8d3d @url
+eb %cli_take_value
+cli_system_flag:
+4c8d3d @system
+eb %cli_take_value
+cli_turns_flag:
+4531ff ; NULL destination denotes numeric option
+cli_take_value:
+4983c408
+498b3c24
+4885ff
+0f84 @cli_missing_value
+4d85ff
+74 %cli_parse_turns
+803f2d
+0f84 @cli_missing_value
+803f00
+75 %cli_store_value
+488d05 @system
+4939c7 ; only --system permits an empty value
+75 %cli_missing_value
+cli_store_value:
+49893f ; mov [r15],rdi
+e9 @cli_next
+
+; Parse exactly [0-9]+ in the range 1..INT_MAX (reject trailing junk/overflow).
+cli_parse_turns:
+31c0
+0fb60f
+84c9
+74 %cli_invalid_turns
+cli_turn_digit:
+83e930
+83f909
+77 %cli_invalid_turns
+6bc00a ; imul eax,eax,10
+70 %cli_invalid_turns
+01c8
+70 %cli_invalid_turns
+48ffc7
+0fb60f
+84c9
+75 %cli_turn_digit
+85c0
+74 %cli_invalid_turns
+8905 @turns
+e9 @cli_next
+
+cli_help:
+488d3d @cli_usage
+e8 @puts
+e9 @cli_exit
+cli_version:
+488d3d @cli_version_text
+e8 @puts
+e9 @cli_exit
+cli_extra_prompt:
+488d3d @cli_err_extra
+e9 @fail
+cli_missing_value:
+488d3d @cli_err_value
+e9 @fail
+cli_invalid_turns:
+488d3d @cli_err_turns
+e9 @fail
+
+cli_run:
+4885db
+74 %cli_stdin
+4889df
+e8 @ask
+4585ed
+0f85 @cli_exit
+cli_stdin:
+; Read in chunks; print mode accumulates the entire stream, REPL emits lines.
+; rbp = prompt base, rbx = last writable byte (reserved for NUL)
+; r12 = prompt cursor, r14..r15 = unread byte range [begin,end)
+488d2d @cli_input
+488d9dffff0000 ; lea rbx,[rbp+65535]
+4989ec
+4531f6
+4531ff
+cli_read_next:
+4d39fe ; cmp r14,r15
+75 %cli_read_byte
+cli_read_chunk:
+31c0 ; SYS_read
+31ff ; stdin
+488d35 @cli_chunk
+ba00100000 ; 4096
+0f05
+4883f8fc ; -EINTR
+74 %cli_read_chunk
+4885c0
+0f88 @cli_read_failed
+74 %cli_read_eof
+4989f6 ; mov r14,rsi
+4c8d3c06 ; lea r15,[rsi+rax]
+cli_read_byte:
+410fb606
+49ffc6
+84c0
+0f84 @cli_read_nul
+4585ed
+75 %cli_append_byte
+3c0a
+74 %cli_repl_line
+cli_append_byte:
+4939dc ; cmp r12,rbx
+73 %cli_read_full
+41880424
+49ffc4
+eb %cli_read_next
+cli_repl_line:
+e8 @cli_submit_line
+4989ec
+eb %cli_read_next
+cli_read_eof:
+4585ed
+74 %cli_repl_eof
+4939ec
+74 %cli_no_prompt
+41c6042400
+4889ef
+e8 @ask
+eb %cli_exit
+cli_repl_eof:
+e8 @cli_submit_line
+cli_exit:
+b83c000000
+31ff
+0f05
+
+; Empty lines are skipped; strip CR from CRLF input.
+cli_submit_line:
+4939ec
+74 %cli_line_empty
+41807c24ff0d
+75 %cli_line_ready
+49ffcc
+4939ec
+74 %cli_line_empty
+cli_line_ready:
+41c6042400
+4889ef
+e9 @ask
+cli_line_empty:
+c3
+cli_read_failed:
+488d3d @cli_err_read
+eb %fail
+cli_read_full:
+488d3d @cli_err_full
+eb %fail
+cli_read_nul:
+488d3d @cli_err_nul
+eb %fail
+cli_no_prompt:
+488d3d @cli_err_no_prompt
+eb %fail
+
+envp:
+.buf 8
+model:
+.buf 8
+url:
+.buf 8
+system:
+.buf 8
+jsonmode:
+.buf 4
+turns:
+.buf 4
+cursor:
+.buf 8
+toolname:
+.buf 128
+cli_input:
+.buf 65536
+cli_chunk:
+.buf 4096
+cli_default_model:
+.str "gpt-4o-mini"
+cli_default_url:
+.str "https://api.openai.com/v1/chat/completions"
+cli_flag_end:
+.str "--"
+cli_flag_print_short:
+.str "-p"
+cli_flag_print:
+.str "--print"
+cli_flag_json:
+.str "--json"
+cli_flag_model:
+.str "--model"
+cli_flag_url:
+.str "--api-url"
+cli_flag_system:
+.str "--system"
+cli_flag_turns:
+.str "--max-turns"
+cli_flag_help:
+.str "--help"
+cli_flag_help_short:
+.str "-h"
+cli_flag_version:
+.str "--version"
+cli_flag_version_short:
+.str "-v"
+cli_version_text:
+.str "pi-zero 0.1.0"
+cli_usage:
+.str "Usage: pi-zero [options] [--] [prompt]\n  -p, --print  Ask once (prompt or stdin)\n  --model MODEL (gpt-4o-mini)\n  --api-url URL (full endpoint)\n  --system TEXT\n  --max-turns N (10)\n  --json  Assistant JSONL\n  -v, --version   -h, --help\nDefault: line REPL until EOF."
+cli_err_flag:
+.str "pi-zero: unknown option (see --help)"
+cli_err_extra:
+.str "pi-zero: expected at most one prompt argument"
+cli_err_value:
+.str "pi-zero: missing option value (see --help)"
+cli_err_turns:
+.str "pi-zero: --max-turns requires a positive integer no greater than 2147483647"
+cli_err_read:
+.str "pi-zero: could not read stdin"
+cli_err_full:
+.str "pi-zero: stdin prompt exceeds 65535 bytes"
+cli_err_nul:
+.str "pi-zero: stdin prompt contains a NUL byte"
+cli_err_no_prompt:
+.str "pi-zero: no prompt provided"

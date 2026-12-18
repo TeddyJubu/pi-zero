@@ -1,0 +1,51 @@
+UNAVAILABLE: zero check --json — {"ok":false,"error":"unknown-command","command":"check"}
+UNAVAILABLE: zero build — {"ok":false,"error":"unknown-command","command":"build"}
+zero 0.12.0 (linux-x86_64)
+{
+  "ok": true,
+  "code": "packed",
+  "file": "bin/pi-zero.hex",
+  "out": "bin/pi-zero",
+  "bytes": 12150,
+  "gaps": 0,
+  "sha256": "sha256:c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b",
+  "executable": true
+}
+{
+  "ok": true,
+  "code": "offsets-match",
+  "message": "rulers and branch comments match the bytes",
+  "file": "bin/pi-zero.hex",
+  "problems": [],
+  "base": 0,
+  "base_pinned": false,
+  "lines": 3197,
+  "rulers": 2706,
+  "code_lines": 3197,
+  "data_lines": 0,
+  "labels": 467,
+  "branches": 854,
+  "targets_checked": 0
+}
+test_bad_api_responses (__main__.Integration.test_bad_api_responses) ... ok
+test_bad_cli_arguments (__main__.Integration.test_bad_cli_arguments) ... ok
+test_bounded_file_and_edit_edges (__main__.Integration.test_bounded_file_and_edit_edges) ... ok
+test_curl_adapter_and_auth_scope (__main__.Integration.test_curl_adapter_and_auth_scope) ... ok
+test_empty_write_and_bounded_read (__main__.Integration.test_empty_write_and_bounded_read) ... ok
+test_help_and_version (__main__.Integration.test_help_and_version) ... ok
+test_max_turns_bounds_requests (__main__.Integration.test_max_turns_bounds_requests) ... ok
+test_multi_call_multi_turn_all_tools (__main__.Integration.test_multi_call_multi_turn_all_tools) ... ok
+test_pretty_json_and_raw_utf8 (__main__.Integration.test_pretty_json_and_raw_utf8) ... ok
+test_print_jsonl (__main__.Integration.test_print_jsonl) ... ok
+test_print_model_system_and_escaped_json (__main__.Integration.test_print_model_system_and_escaped_json) ... ok
+test_read_edit_session (__main__.Integration.test_read_edit_session) ... ok
+test_reject_invalid_json_and_roles (__main__.Integration.test_reject_invalid_json_and_roles) ... ok
+test_repl_retains_history_and_exits_at_eof (__main__.Integration.test_repl_retains_history_and_exits_at_eof) ... ok
+test_shell_timeout_truncation_and_nonzero (__main__.Integration.test_shell_timeout_truncation_and_nonzero) ... ok
+test_stdin_print_and_invalid_options (__main__.Integration.test_stdin_print_and_invalid_options) ... ok
+test_tool_failures_are_reported_and_loop_continues (__main__.Integration.test_tool_failures_are_reported_and_loop_continues) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.656s
+
+OK

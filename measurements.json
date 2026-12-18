@@ -1,0 +1,94 @@
+{
+  "node": {
+    "binary": "/tmp/baseline/node_modules/.bin/pi",
+    "version": "1.10.0",
+    "startup_ms": [
+      256.31,
+      247.473,
+      256.337,
+      253.4,
+      254.532
+    ],
+    "startup_median_ms": 254.532,
+    "session_runs": [
+      {
+        "wall_ms": 410.41,
+        "user_ms": 435.985,
+        "sys_ms": 80.925,
+        "peak_rss_kib": 125796
+      },
+      {
+        "wall_ms": 390.723,
+        "user_ms": 413.268,
+        "sys_ms": 86.735,
+        "peak_rss_kib": 125672
+      },
+      {
+        "wall_ms": 388.183,
+        "user_ms": 445.64,
+        "sys_ms": 85.27,
+        "peak_rss_kib": 126852
+      },
+      {
+        "wall_ms": 381.261,
+        "user_ms": 399.292,
+        "sys_ms": 84.912,
+        "peak_rss_kib": 126204
+      },
+      {
+        "wall_ms": 412.249,
+        "user_ms": 419.183,
+        "sys_ms": 103.319,
+        "peak_rss_kib": 127188
+      }
+    ],
+    "session_median_ms": 390.723,
+    "session_max_peak_rss_kib": 127188
+  },
+  "pi-zero": {
+    "binary": "/workspace/pi-zero/bin/pi-zero",
+    "version": "pi-zero 0.1.0",
+    "startup_ms": [
+      0.457,
+      0.465,
+      0.683,
+      0.444,
+      0.425
+    ],
+    "startup_median_ms": 0.457,
+    "session_runs": [
+      {
+        "wall_ms": 1.996,
+        "user_ms": 0.992,
+        "sys_ms": 0.0,
+        "peak_rss_kib": 52
+      },
+      {
+        "wall_ms": 1.865,
+        "user_ms": 0.0,
+        "sys_ms": 0.982,
+        "peak_rss_kib": 52
+      },
+      {
+        "wall_ms": 1.89,
+        "user_ms": 0.498,
+        "sys_ms": 0.498,
+        "peak_rss_kib": 52
+      },
+      {
+        "wall_ms": 5.534,
+        "user_ms": 0.0,
+        "sys_ms": 1.192,
+        "peak_rss_kib": 56
+      },
+      {
+        "wall_ms": 1.77,
+        "user_ms": 0.0,
+        "sys_ms": 0.998,
+        "peak_rss_kib": 48
+      }
+    ],
+    "session_median_ms": 1.89,
+    "session_max_peak_rss_kib": 56
+  }
+}

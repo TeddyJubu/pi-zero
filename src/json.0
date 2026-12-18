@@ -1,0 +1,671 @@
+; JSON helpers for NUL-terminated input. All cursors stop at NUL.
+; skipws(rdi) -> rax. Also advances rdi for internal callers.
+skipws:
+4885ff
+74 %j_ws_end
+j_ws_loop:
+0fb607                 ; movzx eax,byte [rdi]
+3c20                   ; cmp al,' '
+74 %j_ws_next
+2c09                   ; sub al,9
+3c04                   ; cmp al,4
+76 %j_ws_range
+4889f8
+c3
+j_ws_range:
+3c02                   ; VT (11) is not JSON whitespace
+74 %j_ws_end
+3c03                   ; FF (12) is not JSON whitespace
+74 %j_ws_end
+j_ws_next:
+48ffc7
+eb %j_ws_loop
+j_ws_end:
+4889f8
+c3
+
+; j_next: inside a quoted string, read one decoded UTF-8 unit.
+; rdi advances, eax holds bytes low-first, ecx=length (0 close, -1 error).
+; rsi and r11 preserved. Also used by the validator without an output buffer.
+j_next:
+0fb607
+3c20
+0f82 @j_sbad
+48ffc7
+3c22
+74 %j_sclose
+3c5c
+74 %j_escape
+84c0
+0f88 @j_utf8
+b901000000
+c3
+j_sclose:
+31c9
+c3
+j_escape:
+0fb607
+84c0
+0f84 @j_sbad
+48ffc7
+3c22
+74 %j_sone
+3c5c
+74 %j_sone
+3c2f
+74 %j_sone
+3c75
+74 %j_unicode
+3c62
+74 %j_esc_b
+3c66
+74 %j_esc_f
+3c6e
+74 %j_esc_n
+3c72
+74 %j_esc_r
+3c74
+0f85 @j_sbad
+b009
+eb %j_sone
+j_esc_b:
+b008
+eb %j_sone
+j_esc_f:
+b00c
+eb %j_sone
+j_esc_n:
+b00a
+eb %j_sone
+j_esc_r:
+b00d
+j_sone:
+b901000000
+c3
+
+j_unicode:
+e8 @j_hex4
+85c0
+0f88 @j_sbad
+3d00d80000
+72 %j_pack
+3d00e00000
+73 %j_pack
+3d00dc0000
+0f83 @j_sbad
+448d880028ffff         ; lea r9d,[rax-0xd800]
+803f5c
+0f85 @j_sbad
+807f0175
+0f85 @j_sbad
+4883c702
+e8 @j_hex4
+2d00dc0000
+3dff030000
+0f87 @j_sbad
+41c1e10a
+428d840800000100       ; lea eax,[rax+r9+0x10000]
+
+; Encode scalar eax as packed UTF-8 bytes.
+j_pack:
+b901000000
+83f87f
+76 %j_pack_ret
+4131c0                 ; xor r8d,r8d
+41b902000000           ; mov r9d,2
+41bac0000000           ; mov r10d,0xc0
+3dff070000
+76 %j_pack_start
+41ffc1
+41bae0000000
+3dffff0000
+76 %j_pack_start
+41ffc1
+41baf0000000
+j_pack_start:
+418d49ff               ; lea ecx,[r9-1]
+j_pack_loop:
+89c2
+83e23f
+81ca80000000
+41c1e008
+4109d0
+c1e806
+ffc9
+75 %j_pack_loop
+4409d0                 ; or eax,r10d
+41c1e008
+4409c0                 ; or eax,r8d
+4489c9                 ; mov ecx,r9d
+j_pack_ret:
+c3
+
+; Parse exactly four hex digits, advancing only past valid digits.
+j_hex4:
+31c0
+b904000000
+j_hex_loop:
+0fb617
+83ea30
+83fa09
+76 %j_hex_add
+83ea11
+83fa05
+76 %j_hex_alpha
+83ea20
+83fa05
+77 %j_hex_bad
+j_hex_alpha:
+83c20a
+j_hex_add:
+c1e004
+09d0
+48ffc7
+ffc9
+75 %j_hex_loop
+c3
+j_hex_bad:
+83c8ff
+c3
+
+; Validate raw UTF-8, including overlong, surrogate, and range checks.
+; Input eax=lead byte, rdi=cursor after it. Same return as j_next.
+j_utf8:
+3cc2
+72 %j_sbad
+3cf4
+77 %j_sbad
+4189c1                 ; mov r9d,eax
+41b801000000           ; mov r8d,1 (continuations remaining)
+3ce0
+72 %j_utf_start
+41ffc0
+3cf0
+72 %j_utf_edge
+41ffc0
+j_utf_edge:
+0fb617
+3ce0
+75 %j_utf_ed
+80faa0
+72 %j_sbad
+j_utf_ed:
+3ced
+75 %j_utf_f0
+80faa0
+73 %j_sbad
+j_utf_f0:
+3cf0
+75 %j_utf_f4
+80fa90
+72 %j_sbad
+j_utf_f4:
+3cf4
+75 %j_utf_start
+80fa90
+73 %j_sbad
+j_utf_start:
+b908000000
+j_utf_loop:
+0fb617
+80fa80
+72 %j_sbad
+80fabf
+77 %j_sbad
+48ffc7
+d3e2
+4109d1
+83c108
+41ffc8
+75 %j_utf_loop
+4489c8
+c1e903
+c3
+j_sbad:
+83c9ff
+c3
+
+; decode(rdi=raw string, rsi=dest, edx=capacity including terminator).
+; On failure, return 0 and clear the destination if it has room.
+; Reject embedded NUL: paths, commands and text are C strings.
+decode:
+85d2
+74 %j_dec_zero
+4885f6
+74 %j_dec_zero
+56
+4189d3                 ; mov r11d,edx
+4885ff
+74 %j_dec_bad
+e8 @skipws
+803f22
+75 %j_dec_bad
+48ffc7
+j_dec_loop:
+e8 @j_next
+85c9
+78 %j_dec_bad
+74 %j_dec_done
+84c0
+74 %j_dec_bad
+4439d9                 ; cmp ecx,r11d
+73 %j_dec_bad
+4129cb                 ; sub r11d,ecx
+j_dec_store:
+8806
+48ffc6
+c1e808
+ffc9
+75 %j_dec_store
+eb %j_dec_loop
+j_dec_done:
+e8 @j_vdone
+4885c0
+74 %j_dec_bad
+c60600
+58
+c3
+j_dec_bad:
+58
+c60000
+j_dec_zero:
+31c0
+c3
+
+; endval(rdi=raw value) -> cursor just past value, or 0.
+; Leading whitespace allowed; trailing whitespace is not consumed.
+; j_val uses esi as the remaining container nesting budget.
+endval:
+be40000000
+j_val:
+4885ff
+0f84 @j_vbad
+e8 @skipws
+0fb607
+3c22
+74 %j_vstr
+3c7b
+0f84 @j_container
+3c5b
+0f84 @j_container
+3c74
+74 %j_true_lit
+3c66
+74 %j_false_lit
+3c6e
+74 %j_null_lit
+eb %j_number
+j_vstr:
+48ffc7
+j_vstr_loop:
+e8 @j_next
+85c9
+0f88 @j_vbad
+75 %j_vstr_loop
+e9 @j_vdone
+j_true_lit:
+488d15 @j_true_data
+eb %j_literal
+j_false_lit:
+488d15 @j_false_data
+eb %j_literal
+j_null_lit:
+488d15 @j_null_data
+j_literal:
+8a02
+84c0
+0f84 @j_vdone
+3807
+0f85 @j_vbad
+48ffc2
+48ffc7
+eb %j_literal
+j_true_data:
+.str "true"
+j_false_data:
+.str "false"
+j_null_data:
+.str "null"
+
+j_number:
+3c2d
+75 %j_nwhole
+48ffc7
+8a07
+j_nwhole:
+2c30
+3c09
+0f87 @j_vbad
+48ffc7
+84c0
+74 %j_nfrac
+j_ndigits:
+0fb607
+2c30
+3c09
+77 %j_nfrac
+48ffc7
+eb %j_ndigits
+j_nfrac:
+803f2e
+75 %j_nexp
+48ffc7
+0fb607
+2c30
+3c09
+77 %j_vbad
+j_nfrdigits:
+48ffc7
+0fb607
+2c30
+3c09
+76 %j_nfrdigits
+j_nexp:
+8a07
+0c20
+3c65
+75 %j_vdone
+48ffc7
+8a07
+3c2b
+74 %j_exp_sign
+3c2d
+75 %j_exp_start
+j_exp_sign:
+48ffc7
+j_exp_start:
+0fb607
+2c30
+3c09
+77 %j_vbad
+j_exdigits:
+48ffc7
+0fb607
+2c30
+3c09
+76 %j_exdigits
+j_vdone:
+8a07
+84c0
+74 %j_vgood
+3c20
+74 %j_vgood
+3c2c
+74 %j_vgood
+3c5d
+74 %j_vgood
+3c7d
+74 %j_vgood
+3c09
+74 %j_vgood
+3c0a
+74 %j_vgood
+3c0d
+75 %j_vbad
+j_vgood:
+4889f8
+c3
+j_vbad:
+31c0
+c3
+
+j_container:
+85f6
+74 %j_vbad
+4154
+4155
+448d66ff               ; lea r12d,[rsi-1]
+41bd5d000000           ; mov r13d,']'
+3c5b
+74 %j_cont_first
+41bd7d000000           ; mov r13d,'}'
+j_cont_first:
+48ffc7
+e8 @skipws
+44382f                 ; cmp [rdi],r13b
+74 %j_cont_close
+j_cont_entry:
+4180fd5d
+74 %j_cont_value
+803f22
+75 %j_cont_bad
+48ffc7
+j_cont_key:
+e8 @j_next
+85c9
+78 %j_cont_bad
+75 %j_cont_key
+e8 @skipws
+803f3a
+75 %j_cont_bad
+48ffc7
+j_cont_value:
+4489e6                 ; mov esi,r12d
+e8 @j_val
+4885c0
+74 %j_cont_bad
+4889c7
+e8 @skipws
+44382f
+74 %j_cont_close
+803f2c
+75 %j_cont_bad
+48ffc7
+e8 @skipws
+eb %j_cont_entry
+j_cont_close:
+48ffc7
+415d
+415c
+e9 @j_vdone
+j_cont_bad:
+415d
+415c
+31c0
+c3
+
+; get(rdi=raw object, rsi=NUL key) -> raw value pointer or 0.
+; Validate the whole object first, then return the first matching member.
+get:
+4885ff
+0f84 @j_vbad
+4885f6
+0f84 @j_vbad
+4154
+4155
+4989f4                 ; mov r12,rsi
+e8 @skipws
+803f7b
+75 %j_get_bad
+4989fd                 ; mov r13,rdi
+e8 @endval
+4885c0
+74 %j_get_bad
+4c89ef                 ; mov rdi,r13
+j_get_next:
+48ffc7
+e8 @skipws
+803f22
+75 %j_get_bad
+48ffc7
+4c89e6                 ; mov rsi,r12
+e8 @j_key
+4189c5                 ; mov r13d,eax
+e8 @skipws
+48ffc7
+e8 @skipws
+4585ed
+75 %j_get_ret
+e8 @endval
+4885c0
+74 %j_get_bad
+4889c7
+e8 @skipws
+803f2c
+74 %j_get_next
+j_get_bad:
+31c0
+j_get_ret:
+415d
+415c
+c3
+
+; Compare a quoted key (after opening quote) against rsi.
+; rdi exits after closing quote; eax is the match flag.
+j_key:
+41bb01000000           ; mov r11d,1
+j_key_next:
+e8 @j_next
+85c9
+78 %j_key_nomatch
+74 %j_key_end
+4585db
+74 %j_key_next
+j_key_bytes:
+803e00
+74 %j_key_different
+3806
+75 %j_key_different
+48ffc6
+c1e808
+ffc9
+75 %j_key_bytes
+eb %j_key_next
+j_key_different:
+4531db
+eb %j_key_next
+j_key_end:
+4585db
+74 %j_key_nomatch
+31c0
+803e00
+0f94c0
+c3
+j_key_nomatch:
+31c0
+c3
+
+; item(rdi=raw array, esi=zero-based index) -> raw value pointer or 0.
+item:
+4885ff
+0f84 @j_vbad
+85f6
+0f88 @j_vbad
+4154
+4155
+4189f4                 ; mov r12d,esi
+e8 @skipws
+803f5b
+75 %j_item_bad
+4989fd
+e8 @endval
+4885c0
+74 %j_item_bad
+4c89ef
+j_item_next:
+48ffc7
+e8 @skipws
+803f5d
+74 %j_item_bad
+4585e4
+74 %j_item_ret
+41ffcc
+e8 @endval
+4885c0
+74 %j_item_bad
+4889c7
+e8 @skipws
+803f2c
+74 %j_item_next
+j_item_bad:
+31c0
+j_item_ret:
+415d
+415c
+c3
+
+; quote(rdi=NUL string) -> emit a JSON string through putc(edi).
+; Preserve valid UTF-8 and replace malformed bytes with U+FFFD.
+quote:
+4154
+4155
+4156
+4989fc                 ; mov r12,rdi
+bf22000000
+e8 @putc
+4d85e4
+0f84 @j_quote_end
+j_quote_loop:
+410fb60424             ; movzx eax,byte [r12]
+84c0
+0f84 @j_quote_end
+49ffc4
+3c20
+72 %j_quote_control
+3c22
+74 %j_quote_slash
+3c5c
+74 %j_quote_slash
+84c0
+78 %j_quote_utf
+89c7
+e8 @putc
+eb %j_quote_loop
+j_quote_slash:
+4189c5
+bf5c000000
+e8 @putc
+4489ef
+e8 @putc
+eb %j_quote_loop
+j_quote_utf:
+4c89e7
+e8 @j_utf8
+85c9
+78 %j_quote_replacement
+4989fc
+eb %j_quote_utf_emit
+j_quote_replacement:
+b8efbfbd00
+b903000000
+j_quote_utf_emit:
+4189c5
+4189ce
+j_quote_utf_byte:
+410fb6fd               ; movzx edi,r13b
+e8 @putc
+41c1ed08
+41ffce
+75 %j_quote_utf_byte
+eb %j_quote_loop
+j_quote_control:
+4189c5
+bf5c000000
+e8 @putc
+bf75000000
+e8 @putc
+bf30000000
+e8 @putc
+bf30000000
+e8 @putc
+4489ef
+c1ef04
+e8 @j_quote_hex
+4489ef
+83e70f
+e8 @j_quote_hex
+e9 @j_quote_loop
+j_quote_hex:
+83ff09
+76 %j_quote_digit
+83c727
+j_quote_digit:
+83c730
+e9 @putc
+j_quote_end:
+bf22000000
+e8 @putc
+415e
+415d
+415c
+c3

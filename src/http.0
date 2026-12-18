@@ -1,0 +1,527 @@
+; Linux x86-64. sendrequest(URL, JSON) -> tr_output or NULL, like post.
+; Only literal loopback HTTP is eligible. Once selected, never replay a POST.
+sendrequest:
+55
+4889e5
+53
+4154
+4155
+4156
+4157
+4883ec70
+4989fc ; r12 = URL
+4989f5 ; r13 = JSON
+488d3d @tr_base_env
+e8 @tr_getenv
+4885c0
+74 %http_url
+488d3d @tr_key_env
+e8 @tr_getenv
+4885c0
+0f85 @http_fallback
+http_url:
+4c89e7
+488d35 @http_prefix
+http_prefix_byte:
+8a06
+84c0
+74 %http_port
+3a07
+0f85 @http_fallback
+48ffc6
+48ffc7
+eb %http_prefix_byte
+http_port:
+48897dc0 ; port text at -64
+31c0
+31c9
+http_port_byte:
+0fb617
+83ea30
+83fa09
+77 %http_port_end
+ffc1
+83f905
+0f87 @http_fallback
+6bc00a
+01d0
+48ffc7
+eb %http_port_byte
+http_port_end:
+85c9
+0f84 @http_fallback
+85c0
+0f84 @http_fallback
+3dffff0000
+0f87 @http_fallback
+803f2f
+0f85 @http_fallback
+48894db8 ; port length at -72
+48897dd0 ; target pointer at -48
+66c1c008 ; port to network order
+66c745a00200 ; sockaddr_in at -96
+668945a2
+c745a47f000001 ; always 127.0.0.1, never resolve the URL
+48c745a800000000
+31c9
+http_target_byte:
+8a040f
+84c0
+74 %http_target_end
+3c21
+0f82 @http_fallback
+3c7e
+0f87 @http_fallback
+3c23 ; fragment
+0f84 @http_fallback
+3c5c ; ambiguous backslash
+0f84 @http_fallback
+48ffc1
+4881f900200000
+76 %http_target_byte
+e9 @http_fallback
+http_target_end:
+48894dc8 ; target length at -56
+4c89ef
+e8 @strlen
+488945b0 ; body length at -80
+e8 @http_now
+4885c0
+0f88 @http_fail_early
+4c8db8c0d40100 ; r15 = operation deadline, monotonic ms + 120000
+bf02000000 ; AF_INET
+be01080800 ; SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC
+31d2
+b829000000 ; socket
+0f05
+85c0
+0f88 @http_fail_early
+4189c6 ; r14d = socket fd
+894590 ; pollfd at -112
+4489f7
+488d75a0
+ba10000000
+b82a000000 ; connect
+0f05
+85c0
+74 %http_connected
+83f88d ; -EINPROGRESS
+0f85 @http_fail
+b804000000 ; POLLOUT
+e8 @http_wait
+85c0
+0f88 @http_fail
+4489f7
+be01000000 ; SOL_SOCKET
+ba04000000 ; SO_ERROR
+4c8d55a0 ; reuse sockaddr for optval
+4c8d459c
+c7459c04000000 ; socklen_t
+b837000000 ; getsockopt
+0f05
+85c0
+0f88 @http_fail
+837da000
+0f85 @http_fail
+http_connected:
+488d35 @http_post_text
+ba05000000
+e8 @http_send
+85c0
+0f88 @http_fail
+488b75d0
+488b55c8
+e8 @http_send
+85c0
+0f88 @http_fail
+488d35 @http_host_text
+ba1b000000
+e8 @http_send
+85c0
+0f88 @http_fail
+488b75c0
+488b55b8
+e8 @http_send
+85c0
+0f88 @http_fail
+488d35 @http_headers_text
+ba45000000
+e8 @http_send
+85c0
+0f88 @http_fail
+; Write decimal Content-Length backwards into the now unused sockaddr
+; and adjacent port locals (a uint64 needs at most 20 bytes).
+488b45b0
+488d75b0
+4989f0
+b90a000000
+http_decimal:
+31d2
+48f7f1
+80c230
+48ffce
+8816
+4885c0
+75 %http_decimal
+4c89c2
+4829f2
+e8 @http_send
+85c0
+0f88 @http_fail
+488d35 @http_crlf2
+ba04000000
+e8 @http_send
+85c0
+0f88 @http_fail
+4c89ee
+488b55b0
+e8 @http_send
+85c0
+0f88 @http_fail
+; Read at most 16 KiB looking for the header terminator. Keep the scan
+; position across partial reads; after validation compact the body in place.
+4c8d25 @tr_output
+31db ; buffered byte count
+4531ed ; header scan offset
+http_header_read:
+498d341c ; rsi = output + buffered count
+ba00400000
+29da
+0f84 @http_fail
+e8 @http_recv
+85c0
+0f8e @http_fail
+4801c3
+http_header_scan:
+498d4504
+4839d8
+77 %http_header_read
+43813c2c0d0a0d0a
+74 %http_header_found
+49ffc5
+eb %http_header_scan
+http_header_found:
+4989c5 ; offset just after final CRLF
+4c89e7
+4b8d342c
+e8 @http_status
+4883f8fe
+74 %http_fail
+4b8d342c
+4c29eb
+4989c5 ; r13 = expected body length or -1
+4c89e7
+4889d9
+fc
+f3a4 ; rep movsb, forward (source >= destination)
+http_body_read:
+4c39eb
+77 %http_fail ; more than Content-Length, if provided
+498d341c
+ba00002000
+29da
+74 %http_body_probe
+e8 @http_recv
+85c0
+78 %http_fail
+74 %http_body_eof
+4801c3
+eb %http_body_read
+http_body_probe:
+488d759c ; distinguish exact capacity from overflow
+ba01000000
+e8 @http_recv
+85c0
+75 %http_fail
+http_body_eof:
+4983fdff
+74 %http_good
+4c39eb
+75 %http_fail
+http_good:
+41c6041c00
+4489f7
+e8 @tr_close
+4c89e0
+eb %http_return
+http_fail:
+4489f7
+e8 @tr_close
+http_fail_early:
+31c0
+http_return:
+4883c470
+415f
+415e
+415d
+415c
+5b
+5d
+c3
+http_fallback:
+4c89e7
+4c89ee
+4883c470
+415f
+415e
+415d
+415c
+5b
+5d
+e9 @post
+
+; Monotonic time in milliseconds or a negative errno. Shared stack frame.
+http_now:
+bf01000000 ; CLOCK_MONOTONIC
+488db578ffffff ; timespec at -136
+b8e4000000 ; clock_gettime
+0f05
+85c0
+78 %http_now_done
+4c6906e8030000 ; r8 = seconds * 1000
+8b4608
+31d2
+b940420f00
+f7f1
+4c01c0
+http_now_done:
+c3
+
+; Wait for eax=poll events, preserving rsi/rdx for the pending I/O.
+; One absolute deadline covers connect, writes, reads, and EINTR retries.
+http_wait:
+56
+52
+894594 ; pollfd.events (low 16 bits) and revents (high 16 bits)
+http_wait_again:
+e8 @http_now
+4885c0
+78 %http_wait_bad
+4c89fa
+4829c2
+7e %http_wait_bad
+488d7d90
+be01000000
+b807000000 ; poll
+0f05
+83f8fc
+74 %http_wait_again
+85c0
+7f %http_wait_done
+http_wait_bad:
+b8ffffffff
+http_wait_done:
+5a
+5e
+c3
+
+; Send all bytes, no SIGPIPE; receive one available span (or EOF).
+http_send:
+4885d2
+74 %http_send_done
+b804000000
+e8 @http_wait
+85c0
+78 %http_io_bad
+4489f7
+41ba00400000 ; MSG_NOSIGNAL
+4531c0
+4531c9
+b82c000000 ; sendto
+0f05
+4885c0
+7e %http_send_check
+4801c6
+4829c2
+eb %http_send
+http_send_check:
+83f8fc
+74 %http_send
+83f8f5
+74 %http_send
+eb %http_io_bad
+http_send_done:
+31c0
+c3
+http_recv:
+b801000000
+e8 @http_wait
+85c0
+78 %http_io_bad
+4489f7
+31c0 ; read
+0f05
+83f8fc
+74 %http_recv
+83f8f5
+74 %http_recv
+c3
+http_io_bad:
+b8ffffffff
+c3
+
+; http_status(start, header_end): 2xx HTTP/1.0 or 1.1 only. Return
+; Content-Length, -1 for close-delimited, -2 for invalid/unsupported framing.
+; Reject transfer coding rather than handing raw chunk framing to the caller.
+http_status:
+4889f0
+4829f8
+4883f810
+0f82 @http_status_bad
+813f48545450
+0f85 @http_status_bad
+8b4704
+25fffffffe
+3d2f312e30
+0f85 @http_status_bad
+66817f082032
+0f85 @http_status_bad
+0fb6470a
+83e830
+83f809
+0f87 @http_status_bad
+0fb6470b
+83e830
+83f809
+0f87 @http_status_bad
+4883c70c
+803f20
+74 %http_status_line
+803f0d
+0f85 @http_status_bad
+http_status_line:
+49c7c1ffffffff ; expected length absent
+http_reason_byte:
+803f0d
+74 %http_reason_end
+803f0a
+0f84 @http_status_bad
+48ffc7
+eb %http_reason_byte
+http_reason_end:
+807f010a
+0f85 @http_status_bad
+4c8d4702 ; r8 = current header line
+http_field:
+498d4002
+4839f0
+0f84 @http_status_ok
+0f87 @http_status_bad
+4c89c2 ; rdx scans for the colon
+http_field_name:
+8a02
+3c3a
+74 %http_field_colon
+3c21 ; includes rejection of folded header lines
+0f82 @http_status_bad
+3c7e
+0f87 @http_status_bad
+48ffc2
+eb %http_field_name
+http_field_colon:
+4889d1
+4c29c1
+0f84 @http_status_bad
+4c8d5201 ; r10 scans to CR, guaranteed by the terminator
+http_field_value:
+418a02
+3c0d
+74 %http_field_end
+3c0a
+0f84 @http_status_bad
+49ffc2
+eb %http_field_value
+http_field_end:
+41807a010a
+0f85 @http_status_bad
+4883f911 ; strlen("transfer-encoding")
+75 %http_length_name
+4c89c7
+488d05 @http_transfer_name
+e8 @http_ieq
+85c0
+75 %http_status_bad
+eb %http_next_field
+http_length_name:
+4883f90e ; strlen("content-length")
+75 %http_next_field
+4c89c7
+488d05 @http_content_name
+e8 @http_ieq
+85c0
+74 %http_next_field
+4983f9ff
+75 %http_status_bad ; duplicate length
+488d7a01
+e8 @http_ows
+4989fb ; remember first digit position
+4531c9
+http_length_digit:
+0fb607
+83e830
+83f809
+77 %http_length_end
+456bc90a
+4101c1
+4181f900002000
+77 %http_status_bad
+48ffc7
+eb %http_length_digit
+http_length_end:
+4c39df ; reject a missing or invalid first digit
+74 %http_status_bad
+e8 @http_ows
+4c39d7
+75 %http_status_bad
+http_next_field:
+4d8d4202
+e9 @http_field
+http_status_ok:
+4c89c8
+c3
+http_status_bad:
+48c7c0feffffff
+c3
+
+; Skip horizontal whitespace. r10 points at the terminating CR.
+http_ows:
+803f20
+74 %http_ows_skip
+803f09
+75 %http_ows_done
+http_ows_skip:
+48ffc7
+eb %http_ows
+http_ows_done:
+c3
+
+; Compare exactly rcx bytes of the input field name to lowercase text.
+http_ieq:
+448a1f
+4180cb20
+443a18
+75 %http_ieq_no
+48ffc7
+48ffc0
+48ffc9
+75 %http_ieq
+b801000000
+c3
+http_ieq_no:
+31c0
+c3
+
+http_prefix:
+.str "http://127.0.0.1:"
+http_post_text:
+.str "POST "
+http_host_text:
+.str " HTTP/1.0\r\nHost: 127.0.0.1:"
+http_headers_text:
+.str "\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+http_crlf2:
+.str "\r\n\r\n"
+http_content_name:
+.str "content-length"
+http_transfer_name:
+.str "transfer-encoding"

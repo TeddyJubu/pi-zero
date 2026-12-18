@@ -1,0 +1,3200 @@
+; Generated from zero.graph by link.py
+0000: 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 ; ELF64 static PIE (x86-64)
+0010: 03 00 3e 00 01 00 00 00 e8 00 00 00 00 00 00 00
+0020: 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0030: 00 00 00 00 40 00 38 00 03 00 40 00 00 00 00 00
+0040: 01 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 ; PT_LOAD R-X: headers, code and constants
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0060: 76 2f 00 00 00 00 00 00 76 2f 00 00 00 00 00 00
+0070: 00 10 00 00 00 00 00 00
+0078: 01 00 00 00 06 00 00 00 00 30 00 00 00 00 00 00 ; PT_LOAD RW-: BSS (no file bytes)
+0088: 00 30 00 00 00 00 00 00 00 30 00 00 00 00 00 00
+0098: 00 00 00 00 00 00 00 00 3d 31 e1 00 00 00 00 00
+00a8: 00 10 00 00 00 00 00 00
+00b0: 51 e5 74 64 06 00 00 00 00 00 00 00 00 00 00 00 ; PT_GNU_STACK RW-: non-executable stack
+00c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00e0: 10 00 00 00 00 00 00 00
+
+; .text
+; start: (vaddr 0xe8)
+00e8: 48 8b 04 24 ; src/cli.0:3
+00ec: 48 8d 54 c4 10 ; src/cli.0:4
+00f1: 48 89 15 08 2f 00 00 ; src/cli.0:5 @envp
+00f8: 48 8d 05 4b 21 00 00 ; src/cli.0:6 @cli_default_model
+00ff: 48 89 05 02 2f 00 00 ; src/cli.0:7 @model
+0106: 48 8d 05 49 21 00 00 ; src/cli.0:8 @cli_default_url
+010d: 48 89 05 fc 2e 00 00 ; src/cli.0:9 @url
+0114: 48 8d 05 de 24 00 00 ; src/cli.0:10 @prompt
+011b: 48 89 05 f6 2e 00 00 ; src/cli.0:11 @system
+0122: 48 8d 05 fb 2e 00 00 ; src/cli.0:12 @turns
+0129: c7 00 0a 00 00 00 ; src/cli.0:13
+012f: 4c 8d 64 24 08 ; src/cli.0:14
+0134: 31 db ; src/cli.0:15
+0136: 45 31 ed ; src/cli.0:16
+0139: 45 31 f6 ; src/cli.0:17
+013c: 48 83 3c 24 00 ; src/cli.0:18
+0141: 0f 84 5d 02 00 00 ; src/cli.0:19 @cli_run
+; cli_next: (vaddr 0x147)
+0147: 49 83 c4 08 ; src/cli.0:21
+014b: 49 8b 3c 24 ; src/cli.0:22
+014f: 48 85 ff ; src/cli.0:23
+0152: 0f 84 4c 02 00 00 ; src/cli.0:24 @cli_run
+0158: 45 85 f6 ; src/cli.0:25
+015b: 0f 85 46 01 00 00 ; src/cli.0:26 @cli_positional
+0161: 80 3f 2d ; src/cli.0:27
+0164: 0f 85 3d 01 00 00 ; src/cli.0:28 @cli_positional
+016a: 80 7f 01 00 ; src/cli.0:29
+016e: 0f 84 33 01 00 00 ; src/cli.0:30 @cli_positional
+0174: 48 8d 35 06 21 00 00 ; src/cli.0:31 @cli_flag_end
+017b: e8 2c 03 00 00 ; src/cli.0:32 @eq
+0180: 85 c0 ; src/cli.0:33
+0182: 0f 85 14 01 00 00 ; src/cli.0:34 @cli_end_options
+0188: 49 8b 3c 24 ; src/cli.0:35
+018c: 48 8d 35 f1 20 00 00 ; src/cli.0:36 @cli_flag_print_short
+0193: e8 14 03 00 00 ; src/cli.0:37 @eq
+0198: 85 c0 ; src/cli.0:38
+019a: 0f 85 18 01 00 00 ; src/cli.0:39 @cli_print_flag
+01a0: 49 8b 3c 24 ; src/cli.0:40
+01a4: 48 8d 35 dc 20 00 00 ; src/cli.0:41 @cli_flag_print
+01ab: e8 fc 02 00 00 ; src/cli.0:42 @eq
+01b0: 85 c0 ; src/cli.0:43
+01b2: 0f 85 00 01 00 00 ; src/cli.0:44 @cli_print_flag
+01b8: 49 8b 3c 24 ; src/cli.0:45
+01bc: 48 8d 35 cc 20 00 00 ; src/cli.0:46 @cli_flag_json
+01c3: e8 e4 02 00 00 ; src/cli.0:47 @eq
+01c8: 85 c0 ; src/cli.0:48
+01ca: 0f 85 f3 00 00 00 ; src/cli.0:49 @cli_json_flag
+01d0: 49 8b 3c 24 ; src/cli.0:50
+01d4: 48 8d 35 bb 20 00 00 ; src/cli.0:51 @cli_flag_model
+01db: e8 cc 02 00 00 ; src/cli.0:52 @eq
+01e0: 85 c0 ; src/cli.0:53
+01e2: 0f 85 ed 00 00 00 ; src/cli.0:54 @cli_model_flag
+01e8: 49 8b 3c 24 ; src/cli.0:55
+01ec: 48 8d 35 ab 20 00 00 ; src/cli.0:56 @cli_flag_url
+01f3: e8 b4 02 00 00 ; src/cli.0:57 @eq
+01f8: 85 c0 ; src/cli.0:58
+01fa: 0f 85 de 00 00 00 ; src/cli.0:59 @cli_url_flag
+0200: 49 8b 3c 24 ; src/cli.0:60
+0204: 48 8d 35 9d 20 00 00 ; src/cli.0:61 @cli_flag_system
+020b: e8 9c 02 00 00 ; src/cli.0:62 @eq
+0210: 85 c0 ; src/cli.0:63
+0212: 0f 85 cf 00 00 00 ; src/cli.0:64 @cli_system_flag
+0218: 49 8b 3c 24 ; src/cli.0:65
+021c: 48 8d 35 8e 20 00 00 ; src/cli.0:66 @cli_flag_turns
+0223: e8 84 02 00 00 ; src/cli.0:67 @eq
+0228: 85 c0 ; src/cli.0:68
+022a: 0f 85 c0 00 00 00 ; src/cli.0:69 @cli_turns_flag
+0230: 49 8b 3c 24 ; src/cli.0:70
+0234: 48 8d 35 82 20 00 00 ; src/cli.0:71 @cli_flag_help
+023b: e8 6c 02 00 00 ; src/cli.0:72 @eq
+0240: 85 c0 ; src/cli.0:73
+0242: 0f 85 16 01 00 00 ; src/cli.0:74 @cli_help
+0248: 49 8b 3c 24 ; src/cli.0:75
+024c: 48 8d 35 71 20 00 00 ; src/cli.0:76 @cli_flag_help_short
+0253: e8 54 02 00 00 ; src/cli.0:77 @eq
+0258: 85 c0 ; src/cli.0:78
+025a: 0f 85 fe 00 00 00 ; src/cli.0:79 @cli_help
+0260: 49 8b 3c 24 ; src/cli.0:80
+0264: 48 8d 35 5c 20 00 00 ; src/cli.0:81 @cli_flag_version
+026b: e8 3c 02 00 00 ; src/cli.0:82 @eq
+0270: 85 c0 ; src/cli.0:83
+0272: 0f 85 f7 00 00 00 ; src/cli.0:84 @cli_version
+0278: 49 8b 3c 24 ; src/cli.0:85
+027c: 48 8d 35 4e 20 00 00 ; src/cli.0:86 @cli_flag_version_short
+0283: e8 24 02 00 00 ; src/cli.0:87 @eq
+0288: 85 c0 ; src/cli.0:88
+028a: 0f 85 df 00 00 00 ; src/cli.0:89 @cli_version
+0290: 48 8d 3d 54 21 00 00 ; src/cli.0:90 @cli_err_flag
+0297: e9 53 02 00 00 ; src/cli.0:91 @fail
+; cli_end_options: (vaddr 0x29c)
+029c: 41 be 01 00 00 00 ; src/cli.0:94
+02a2: e9 a0 fe ff ff ; src/cli.0:95 @cli_next
+; cli_positional: (vaddr 0x2a7)
+02a7: 48 85 db ; src/cli.0:97
+02aa: 0f 85 d0 00 00 00 ; src/cli.0:98 @cli_extra_prompt
+02b0: 48 89 fb ; src/cli.0:99
+02b3: e9 8f fe ff ff ; src/cli.0:100 @cli_next
+; cli_print_flag: (vaddr 0x2b8)
+02b8: 41 bd 01 00 00 00 ; src/cli.0:102
+02be: e9 84 fe ff ff ; src/cli.0:103 @cli_next
+; cli_json_flag: (vaddr 0x2c3)
+02c3: 48 8d 05 56 2d 00 00 ; src/cli.0:105 @jsonmode
+02ca: c7 00 01 00 00 00 ; src/cli.0:106
+02d0: e9 72 fe ff ff ; src/cli.0:107 @cli_next
+; cli_model_flag: (vaddr 0x2d5)
+02d5: 4c 8d 3d 2c 2d 00 00 ; src/cli.0:109 @model
+02dc: eb 15 ; src/cli.0:110 %cli_take_value
+; cli_url_flag: (vaddr 0x2de)
+02de: 4c 8d 3d 2b 2d 00 00 ; src/cli.0:112 @url
+02e5: eb 0c ; src/cli.0:113 %cli_take_value
+; cli_system_flag: (vaddr 0x2e7)
+02e7: 4c 8d 3d 2a 2d 00 00 ; src/cli.0:115 @system
+02ee: eb 03 ; src/cli.0:116 %cli_take_value
+; cli_turns_flag: (vaddr 0x2f0)
+02f0: 45 31 ff ; src/cli.0:118
+; cli_take_value: (vaddr 0x2f3)
+02f3: 49 83 c4 08 ; src/cli.0:120
+02f7: 49 8b 3c 24 ; src/cli.0:121
+02fb: 48 85 ff ; src/cli.0:122
+02fe: 0f 84 88 00 00 00 ; src/cli.0:123 @cli_missing_value
+0304: 4d 85 ff ; src/cli.0:124
+0307: 74 22 ; src/cli.0:125 %cli_parse_turns
+0309: 80 3f 2d ; src/cli.0:126
+030c: 0f 84 7a 00 00 00 ; src/cli.0:127 @cli_missing_value
+0312: 80 3f 00 ; src/cli.0:128
+0315: 75 0c ; src/cli.0:129 %cli_store_value
+0317: 48 8d 05 fa 2c 00 00 ; src/cli.0:130 @system
+031e: 49 39 c7 ; src/cli.0:131
+0321: 75 69 ; src/cli.0:132 %cli_missing_value
+; cli_store_value: (vaddr 0x323)
+0323: 49 89 3f ; src/cli.0:134
+0326: e9 1c fe ff ff ; src/cli.0:135 @cli_next
+; cli_parse_turns: (vaddr 0x32b)
+032b: 31 c0 ; src/cli.0:139
+032d: 0f b6 0f ; src/cli.0:140
+0330: 84 c9 ; src/cli.0:141
+0332: 74 64 ; src/cli.0:142 %cli_invalid_turns
+; cli_turn_digit: (vaddr 0x334)
+0334: 83 e9 30 ; src/cli.0:144
+0337: 83 f9 09 ; src/cli.0:145
+033a: 77 5c ; src/cli.0:146 %cli_invalid_turns
+033c: 6b c0 0a ; src/cli.0:147
+033f: 70 57 ; src/cli.0:148 %cli_invalid_turns
+0341: 01 c8 ; src/cli.0:149
+0343: 70 53 ; src/cli.0:150 %cli_invalid_turns
+0345: 48 ff c7 ; src/cli.0:151
+0348: 0f b6 0f ; src/cli.0:152
+034b: 84 c9 ; src/cli.0:153
+034d: 75 e5 ; src/cli.0:154 %cli_turn_digit
+034f: 85 c0 ; src/cli.0:155
+0351: 74 45 ; src/cli.0:156 %cli_invalid_turns
+0353: 89 05 cb 2c 00 00 ; src/cli.0:157 @turns
+0359: e9 e9 fd ff ff ; src/cli.0:158 @cli_next
+; cli_help: (vaddr 0x35e)
+035e: 48 8d 3d 7d 1f 00 00 ; src/cli.0:161 @cli_usage
+0365: e8 7e 01 00 00 ; src/cli.0:162 @puts
+036a: e9 df 00 00 00 ; src/cli.0:163 @cli_exit
+; cli_version: (vaddr 0x36f)
+036f: 48 8d 3d 5e 1f 00 00 ; src/cli.0:165 @cli_version_text
+0376: e8 6d 01 00 00 ; src/cli.0:166 @puts
+037b: e9 ce 00 00 00 ; src/cli.0:167 @cli_exit
+; cli_extra_prompt: (vaddr 0x380)
+0380: 48 8d 3d 89 20 00 00 ; src/cli.0:169 @cli_err_extra
+0387: e9 63 01 00 00 ; src/cli.0:170 @fail
+; cli_missing_value: (vaddr 0x38c)
+038c: 48 8d 3d ab 20 00 00 ; src/cli.0:172 @cli_err_value
+0393: e9 57 01 00 00 ; src/cli.0:173 @fail
+; cli_invalid_turns: (vaddr 0x398)
+0398: 48 8d 3d ca 20 00 00 ; src/cli.0:175 @cli_err_turns
+039f: e9 4b 01 00 00 ; src/cli.0:176 @fail
+; cli_run: (vaddr 0x3a4)
+03a4: 48 85 db ; src/cli.0:179
+03a7: 74 11 ; src/cli.0:180 %cli_stdin
+03a9: 48 89 df ; src/cli.0:181
+03ac: e8 15 02 00 00 ; src/cli.0:182 @ask
+03b1: 45 85 ed ; src/cli.0:183
+03b4: 0f 85 94 00 00 00 ; src/cli.0:184 @cli_exit
+; cli_stdin: (vaddr 0x3ba)
+03ba: 48 8d 2d ef 2c 00 00 ; src/cli.0:189 @cli_input
+03c1: 48 8d 9d ff ff 00 00 ; src/cli.0:190
+03c8: 49 89 ec ; src/cli.0:191
+03cb: 45 31 f6 ; src/cli.0:192
+03ce: 45 31 ff ; src/cli.0:193
+; cli_read_next: (vaddr 0x3d1)
+03d1: 4d 39 fe ; src/cli.0:195
+03d4: 75 2a ; src/cli.0:196 %cli_read_byte
+; cli_read_chunk: (vaddr 0x3d6)
+03d6: 31 c0 ; src/cli.0:198
+03d8: 31 ff ; src/cli.0:199
+03da: 48 8d 35 cf 2c 01 00 ; src/cli.0:200 @cli_chunk
+03e1: ba 00 10 00 00 ; src/cli.0:201
+03e6: 0f 05 ; src/cli.0:202
+03e8: 48 83 f8 fc ; src/cli.0:203
+03ec: 74 e8 ; src/cli.0:204 %cli_read_chunk
+03ee: 48 85 c0 ; src/cli.0:205
+03f1: 0f 88 83 00 00 00 ; src/cli.0:206 @cli_read_failed
+03f7: 74 37 ; src/cli.0:207 %cli_read_eof
+03f9: 49 89 f6 ; src/cli.0:208
+03fc: 4c 8d 3c 06 ; src/cli.0:209
+; cli_read_byte: (vaddr 0x400)
+0400: 41 0f b6 06 ; src/cli.0:211
+0404: 49 ff c6 ; src/cli.0:212
+0407: 84 c0 ; src/cli.0:213
+0409: 0f 84 7d 00 00 00 ; src/cli.0:214 @cli_read_nul
+040f: 45 85 ed ; src/cli.0:215
+0412: 75 04 ; src/cli.0:216 %cli_append_byte
+0414: 3c 0a ; src/cli.0:217
+0416: 74 0e ; src/cli.0:218 %cli_repl_line
+; cli_append_byte: (vaddr 0x418)
+0418: 49 39 dc ; src/cli.0:220
+041b: 73 66 ; src/cli.0:221 %cli_read_full
+041d: 41 88 04 24 ; src/cli.0:222
+0421: 49 ff c4 ; src/cli.0:223
+0424: eb ab ; src/cli.0:224 %cli_read_next
+; cli_repl_line: (vaddr 0x426)
+0426: e8 2c 00 00 00 ; src/cli.0:226 @cli_submit_line
+042b: 49 89 ec ; src/cli.0:227
+042e: eb a1 ; src/cli.0:228 %cli_read_next
+; cli_read_eof: (vaddr 0x430)
+0430: 45 85 ed ; src/cli.0:230
+0433: 74 14 ; src/cli.0:231 %cli_repl_eof
+0435: 49 39 ec ; src/cli.0:232
+0438: 74 5b ; src/cli.0:233 %cli_no_prompt
+043a: 41 c6 04 24 00 ; src/cli.0:234
+043f: 48 89 ef ; src/cli.0:235
+0442: e8 7f 01 00 00 ; src/cli.0:236 @ask
+0447: eb 05 ; src/cli.0:237 %cli_exit
+; cli_repl_eof: (vaddr 0x449)
+0449: e8 09 00 00 00 ; src/cli.0:239 @cli_submit_line
+; cli_exit: (vaddr 0x44e)
+044e: b8 3c 00 00 00 ; src/cli.0:241
+0453: 31 ff ; src/cli.0:242
+0455: 0f 05 ; src/cli.0:243
+; cli_submit_line: (vaddr 0x457)
+0457: 49 39 ec ; src/cli.0:247
+045a: 74 1d ; src/cli.0:248 %cli_line_empty
+045c: 41 80 7c 24 ff 0d ; src/cli.0:249
+0462: 75 08 ; src/cli.0:250 %cli_line_ready
+0464: 49 ff cc ; src/cli.0:251
+0467: 49 39 ec ; src/cli.0:252
+046a: 74 0d ; src/cli.0:253 %cli_line_empty
+; cli_line_ready: (vaddr 0x46c)
+046c: 41 c6 04 24 00 ; src/cli.0:255
+0471: 48 89 ef ; src/cli.0:256
+0474: e9 4d 01 00 00 ; src/cli.0:257 @ask
+; cli_line_empty: (vaddr 0x479)
+0479: c3 ; src/cli.0:259
+; cli_read_failed: (vaddr 0x47a)
+047a: 48 8d 3d 34 20 00 00 ; src/cli.0:261 @cli_err_read
+0481: eb 6c ; src/cli.0:262 %fail
+; cli_read_full: (vaddr 0x483)
+0483: 48 8d 3d 49 20 00 00 ; src/cli.0:264 @cli_err_full
+048a: eb 63 ; src/cli.0:265 %fail
+; cli_read_nul: (vaddr 0x48c)
+048c: 48 8d 3d 6a 20 00 00 ; src/cli.0:267 @cli_err_nul
+0493: eb 5a ; src/cli.0:268 %fail
+; cli_no_prompt: (vaddr 0x495)
+0495: 48 8d 3d 8b 20 00 00 ; src/cli.0:270 @cli_err_no_prompt
+049c: eb 51 ; src/cli.0:271 %fail
+; strlen: (vaddr 0x49e)
+049e: 31 c0 ; src/core.0:3
+; sl_more: (vaddr 0x4a0)
+04a0: 80 3c 07 00 ; src/core.0:5
+04a4: 74 05 ; src/core.0:6 %sl_done
+04a6: 48 ff c0 ; src/core.0:7
+04a9: eb f5 ; src/core.0:8 %sl_more
+; sl_done: (vaddr 0x4ab)
+04ab: c3 ; src/core.0:10
+; eq: (vaddr 0x4ac)
+04ac: 31 c0 ; src/core.0:12
+; eq_more: (vaddr 0x4ae)
+04ae: 8a 17 ; src/core.0:14
+04b0: 3a 16 ; src/core.0:15
+04b2: 75 0c ; src/core.0:16 %eq_done
+04b4: 48 ff c7 48 ff c6 ; src/core.0:17
+04ba: 84 d2 ; src/core.0:18
+04bc: 75 f0 ; src/core.0:19 %eq_more
+04be: ff c0 ; src/core.0:20
+; eq_done: (vaddr 0x4c0)
+04c0: c3 ; src/core.0:22
+; copy: (vaddr 0x4c1)
+04c1: 48 89 d1 f3 a4 48 89 f8 c3 ; src/core.0:24
+; atoi: (vaddr 0x4ca)
+04ca: 31 c0 ; src/core.0:26
+; at_digit: (vaddr 0x4cc)
+04cc: 0f b6 0f 83 e9 30 83 f9 09 ; src/core.0:28
+04d5: 77 10 ; src/core.0:29 %at_done
+04d7: 6b c0 0a ; src/core.0:30
+04da: 70 09 ; src/core.0:31 %at_bad
+04dc: 01 c8 ; src/core.0:32
+04de: 70 05 ; src/core.0:33 %at_bad
+04e0: 48 ff c7 ; src/core.0:34
+04e3: eb e7 ; src/core.0:35 %at_digit
+; at_bad: (vaddr 0x4e5)
+04e5: 31 c0 ; src/core.0:37
+; at_done: (vaddr 0x4e7)
+04e7: c3 ; src/core.0:39
+; puts: (vaddr 0x4e8)
+04e8: be 01 00 00 00 ; src/core.0:41
+04ed: eb 16 ; src/core.0:42 %line
+; fail: (vaddr 0x4ef)
+04ef: be 02 00 00 00 ; src/core.0:44
+04f4: e8 0c 00 00 00 ; src/core.0:45 @line
+; io_bad: (vaddr 0x4f9)
+04f9: bf 01 00 00 00 b8 3c 00 00 00 0f 05 ; src/core.0:47
+; line: (vaddr 0x505)
+0505: e8 94 ff ff ff ; src/core.0:49 @strlen
+050a: 48 89 c2 48 87 fe ; src/core.0:50
+0510: e8 0c 00 00 00 ; src/core.0:51 @out
+0515: 48 8d 35 27 20 00 00 ; src/core.0:52 @lf
+051c: ba 01 00 00 00 ; src/core.0:53
+; out: (vaddr 0x521)
+0521: 48 85 d2 ; src/core.0:55
+0524: 74 1a ; src/core.0:56 %out_done
+0526: b8 01 00 00 00 0f 05 ; src/core.0:57
+052d: 48 83 f8 fc ; src/core.0:58
+0531: 74 ee ; src/core.0:59 %out
+0533: 48 85 c0 ; src/core.0:60
+0536: 7e c1 ; src/core.0:61 %io_bad
+0538: 48 01 c6 48 29 c2 ; src/core.0:62
+053e: eb e1 ; src/core.0:63 %out
+; out_done: (vaddr 0x540)
+0540: c3 ; src/core.0:65
+; putc: (vaddr 0x541)
+0541: 48 8b 05 e0 2a 00 00 ; src/core.0:68 @cursor
+0548: 48 8d 15 61 3b 41 00 ; src/core.0:69 @body_end
+054f: 48 39 d0 ; src/core.0:70
+0552: 73 24 ; src/core.0:71 %full
+0554: 40 88 38 48 ff c0 48 89 05 c7 2a 00 00 ; src/core.0:72 @cursor
+0561: c3 ; src/core.0:73
+; append: (vaddr 0x562)
+0562: 48 89 fe ; src/core.0:75
+; ap_next: (vaddr 0x565)
+0565: 0f b6 3e 40 84 ff ; src/core.0:77
+056b: 74 0a ; src/core.0:78 %ap_done
+056d: e8 cf ff ff ff ; src/core.0:79 @putc
+0572: 48 ff c6 ; src/core.0:80
+0575: eb ee ; src/core.0:81 %ap_next
+; ap_done: (vaddr 0x577)
+0577: c3 ; src/core.0:83
+; full: (vaddr 0x578)
+0578: 48 8d 3d c6 1f 00 00 ; src/core.0:85 @err_full
+057f: e9 6b ff ff ff ; src/core.0:86 @fail
+; bad: (vaddr 0x584)
+0584: 48 8d 3d df 1f 00 00 ; src/core.0:88 @err_json
+058b: e9 5f ff ff ff ; src/core.0:89 @fail
+; validate: (vaddr 0x590)
+0590: 57 ; src/core.0:92
+0591: e8 9d 05 00 00 ; src/core.0:93 @endval
+0596: 48 85 c0 ; src/core.0:94
+0599: 74 e9 ; src/core.0:95 %bad
+059b: 48 89 c7 ; src/core.0:96
+059e: e8 28 03 00 00 ; src/core.0:97 @skipws
+05a3: 80 38 00 ; src/core.0:98
+05a6: 75 dc ; src/core.0:99 %bad
+05a8: 5f c3 ; src/core.0:100
+; required: (vaddr 0x5aa)
+05aa: e8 2c 07 00 00 ; src/core.0:102 @get
+05af: 48 85 c0 ; src/core.0:103
+05b2: 74 d0 ; src/core.0:104 %bad
+05b4: 48 89 c7 c3 ; src/core.0:105
+; unpack: (vaddr 0x5b8)
+05b8: e8 1c 05 00 00 ; src/core.0:107 @decode
+05bd: 48 85 c0 ; src/core.0:108
+05c0: 74 c2 ; src/core.0:109 %bad
+05c2: 48 89 c7 c3 ; src/core.0:110
+; ask: (vaddr 0x5c6)
+05c6: 53 55 41 54 41 55 41 56 41 57 ; src/core.0:112
+05d0: 48 89 fb ; src/core.0:113
+05d3: 48 8b 05 4e 2a 00 00 ; src/core.0:114 @cursor
+05da: 48 85 c0 ; src/core.0:115
+05dd: 75 48 ; src/core.0:116 %user
+05df: 48 8d 05 ca 3a 01 00 ; src/core.0:117 @body
+05e6: 48 89 05 3b 2a 00 00 ; src/core.0:118 @cursor
+05ed: 48 8d 3d 42 21 00 00 ; src/core.0:119 @prefix
+05f4: e8 69 ff ff ff ; src/core.0:120 @append
+05f9: 48 8b 3d 08 2a 00 00 ; src/core.0:121 @model
+0600: e8 fa 07 00 00 ; src/core.0:122 @quote
+0605: 48 8d 3d b9 21 00 00 ; src/core.0:123 @schema
+060c: e8 51 ff ff ff ; src/core.0:124 @append
+0611: 48 8b 3d 00 2a 00 00 ; src/core.0:125 @system
+0618: e8 e2 07 00 00 ; src/core.0:126 @quote
+061d: bf 7d 00 00 00 ; src/core.0:127
+0622: e8 1a ff ff ff ; src/core.0:128 @putc
+; user: (vaddr 0x627)
+0627: 48 8d 3d 12 21 00 00 ; src/core.0:130 @user_start
+062e: e8 2f ff ff ff ; src/core.0:131 @append
+0633: 48 89 df ; src/core.0:132
+0636: e8 c4 07 00 00 ; src/core.0:133 @quote
+063b: bf 7d 00 00 00 ; src/core.0:134
+0640: e8 fc fe ff ff ; src/core.0:135 @putc
+0645: 44 8b 3d d8 29 00 00 ; src/core.0:136 @turns
+; request: (vaddr 0x64c)
+064c: 45 85 ff ; src/core.0:138
+064f: 75 0c ; src/core.0:139 %send
+0651: 48 8d 3d 40 1f 00 00 ; src/core.0:140 @err_turns
+0658: e9 92 fe ff ff ; src/core.0:141 @fail
+; send: (vaddr 0x65d)
+065d: 41 ff cf ; src/core.0:143
+0660: 48 8b 05 c1 29 00 00 ; src/core.0:144 @cursor
+0667: c7 00 5d 7d 00 00 ; src/core.0:145
+066d: 48 8b 3d 9c 29 00 00 ; src/core.0:146 @url
+0674: 48 8d 35 35 3a 01 00 ; src/core.0:147 @body
+067b: e8 cb 15 00 00 ; src/core.0:148 @sendrequest
+0680: 48 85 c0 ; src/core.0:149
+0683: 75 0c ; src/core.0:150 %received
+0685: 48 8d 3d 2b 1f 00 00 ; src/core.0:151 @err_post
+068c: e9 5e fe ff ff ; src/core.0:152 @fail
+; received: (vaddr 0x691)
+0691: 48 89 c7 ; src/core.0:154
+0694: e8 f7 fe ff ff ; src/core.0:155 @validate
+0699: 48 8d 35 e7 20 00 00 ; src/core.0:156 @choices
+06a0: e8 05 ff ff ff ; src/core.0:157 @required
+06a5: 31 f6 ; src/core.0:158
+06a7: e8 ee 06 00 00 ; src/core.0:159 @item
+06ac: 48 89 c7 ; src/core.0:160
+06af: 48 8d 35 d9 20 00 00 ; src/core.0:161 @message
+06b6: e8 ef fe ff ff ; src/core.0:162 @required
+06bb: 48 89 fb ; src/core.0:163
+06be: 48 8d 35 bd 24 00 00 ; src/core.0:164 @role
+06c5: e8 e0 fe ff ff ; src/core.0:165 @required
+06ca: 48 8d 35 5f 29 00 00 ; src/core.0:166 @toolname
+06d1: ba 80 00 00 00 ; src/core.0:167
+06d6: e8 dd fe ff ff ; src/core.0:168 @unpack
+06db: 48 8d 35 a5 24 00 00 ; src/core.0:169 @assistant
+06e2: e8 c5 fd ff ff ; src/core.0:170 @eq
+06e7: 85 c0 ; src/core.0:171
+06e9: 0f 84 95 fe ff ff ; src/core.0:172 @bad
+06ef: 48 89 df ; src/core.0:173
+06f2: e8 3c 04 00 00 ; src/core.0:174 @endval
+06f7: 48 89 c5 ; src/core.0:175
+06fa: bf 2c 00 00 00 ; src/core.0:176
+06ff: e8 3d fe ff ff ; src/core.0:177 @putc
+0704: 4c 8b 25 1d 29 00 00 ; src/core.0:178 @cursor
+; msg_copy: (vaddr 0x70b)
+070b: 48 39 eb ; src/core.0:180
+070e: 74 17 ; src/core.0:181 %msg_copied
+0710: 0f b6 3b 48 ff c3 ; src/core.0:182
+0716: 83 ff 20 ; src/core.0:183
+0719: 73 05 ; src/core.0:184 %msg_char
+071b: bf 20 00 00 00 ; src/core.0:185
+; msg_char: (vaddr 0x720)
+0720: e8 1c fe ff ff ; src/core.0:187 @putc
+0725: eb e4 ; src/core.0:188 %msg_copy
+; msg_copied: (vaddr 0x727)
+0727: 48 8b 05 fa 28 00 00 ; src/core.0:190 @cursor
+072e: c6 00 00 ; src/core.0:191
+0731: 8b 05 e9 28 00 00 85 c0 ; src/core.0:192 @jsonmode
+0739: 74 08 ; src/core.0:193 %no_event
+073b: 4c 89 e7 ; src/core.0:194
+073e: e8 a5 fd ff ff ; src/core.0:195 @puts
+; no_event: (vaddr 0x743)
+0743: 4c 89 e7 ; src/core.0:197
+0746: 48 8d 35 4a 20 00 00 ; src/core.0:198 @calls
+074d: e8 89 05 00 00 ; src/core.0:199 @get
+0752: 49 89 c5 ; src/core.0:200
+0755: 48 85 c0 ; src/core.0:201
+0758: 74 0e ; src/core.0:202 %no_calls
+075a: 80 38 5b ; src/core.0:203
+075d: 74 09 ; src/core.0:204 %no_calls
+075f: 80 38 6e ; src/core.0:205
+0762: 0f 85 1c fe ff ff ; src/core.0:206 @bad
+; no_calls: (vaddr 0x768)
+0768: 45 31 f6 ; src/core.0:208
+; next_call: (vaddr 0x76b)
+076b: 4c 89 ef 44 89 f6 ; src/core.0:210
+0771: e8 24 06 00 00 ; src/core.0:211 @item
+0776: 48 85 c0 ; src/core.0:212
+0779: 0f 84 09 01 00 00 ; src/core.0:213 @calls_done
+077f: 41 83 fe 40 ; src/core.0:214
+0783: 0f 83 fb fd ff ff ; src/core.0:215 @bad
+0789: 41 ff c6 48 89 c3 ; src/core.0:216
+078f: 48 89 c7 ; src/core.0:217
+0792: 48 8d 35 f8 23 00 00 ; src/core.0:218 @call_type
+0799: e8 0c fe ff ff ; src/core.0:219 @required
+079e: 48 8d 35 8b 28 00 00 ; src/core.0:220 @toolname
+07a5: ba 80 00 00 00 ; src/core.0:221
+07aa: e8 09 fe ff ff ; src/core.0:222 @unpack
+07af: 48 8d 35 ef 1f 00 00 ; src/core.0:223 @function
+07b6: e8 f1 fc ff ff ; src/core.0:224 @eq
+07bb: 85 c0 ; src/core.0:225
+07bd: 0f 84 c1 fd ff ff ; src/core.0:226 @bad
+07c3: 48 8d 3d 91 1f 00 00 ; src/core.0:227 @tool_start
+07ca: e8 93 fd ff ff ; src/core.0:228 @append
+07cf: 48 89 df ; src/core.0:229
+07d2: 48 8d 35 c9 1f 00 00 ; src/core.0:230 @id
+07d9: e8 cc fd ff ff ; src/core.0:231 @required
+07de: 48 8d 35 cf 38 41 00 ; src/core.0:232 @scratch
+07e5: ba 00 10 00 00 ; src/core.0:233
+07ea: e8 c9 fd ff ff ; src/core.0:234 @unpack
+07ef: e8 0b 06 00 00 ; src/core.0:235 @quote
+07f4: 48 8d 3d 80 1f 00 00 ; src/core.0:236 @tool_content
+07fb: e8 62 fd ff ff ; src/core.0:237 @append
+0800: 48 89 df ; src/core.0:238
+0803: 48 8d 35 9b 1f 00 00 ; src/core.0:239 @function
+080a: e8 9b fd ff ff ; src/core.0:240 @required
+080f: 48 89 c3 ; src/core.0:241
+0812: 48 8d 35 95 1f 00 00 ; src/core.0:242 @name
+0819: e8 8c fd ff ff ; src/core.0:243 @required
+081e: 48 8d 35 0b 28 00 00 ; src/core.0:244 @toolname
+0825: ba 80 00 00 00 ; src/core.0:245
+082a: e8 89 fd ff ff ; src/core.0:246 @unpack
+082f: 48 89 df ; src/core.0:247
+0832: 48 8d 35 7a 1f 00 00 ; src/core.0:248 @arguments
+0839: e8 6c fd ff ff ; src/core.0:249 @required
+083e: 48 8d 35 6f 38 41 00 ; src/core.0:250 @scratch
+0845: ba 01 00 20 00 ; src/core.0:251
+084a: e8 69 fd ff ff ; src/core.0:252 @unpack
+084f: e8 3c fd ff ff ; src/core.0:253 @validate
+0854: e8 72 00 00 00 ; src/core.0:254 @skipws
+0859: 80 3f 7b ; src/core.0:255
+085c: 0f 85 22 fd ff ff ; src/core.0:256 @bad
+0862: 48 89 fe ; src/core.0:257
+0865: 48 8d 3d c4 27 00 00 ; src/core.0:258 @toolname
+086c: e8 86 06 00 00 ; src/core.0:259 @tools
+0871: 48 89 c7 ; src/core.0:260
+0874: e8 86 05 00 00 ; src/core.0:261 @quote
+0879: bf 7d 00 00 00 ; src/core.0:262
+087e: e8 be fc ff ff ; src/core.0:263 @putc
+0883: e9 e3 fe ff ff ; src/core.0:264 @next_call
+; calls_done: (vaddr 0x888)
+0888: 45 85 f6 ; src/core.0:266
+088b: 0f 85 bb fd ff ff ; src/core.0:267 @request
+0891: 4c 89 e7 ; src/core.0:268
+0894: 48 8d 35 22 1f 00 00 ; src/core.0:269 @content
+089b: e8 0a fd ff ff ; src/core.0:270 @required
+08a0: 48 8d 35 0d 38 41 00 ; src/core.0:271 @scratch
+08a7: ba 01 00 20 00 ; src/core.0:272
+08ac: e8 07 fd ff ff ; src/core.0:273 @unpack
+08b1: 8b 05 69 27 00 00 85 c0 ; src/core.0:274 @jsonmode
+08b9: 75 05 ; src/core.0:275 %answered
+08bb: e8 28 fc ff ff ; src/core.0:276 @puts
+; answered: (vaddr 0x8c0)
+08c0: 41 5f 41 5e 41 5d 41 5c 5d 5b c3 ; src/core.0:278
+; skipws: (vaddr 0x8cb)
+08cb: 48 85 ff ; src/json.0:4
+08ce: 74 1e ; src/json.0:5 %j_ws_end
+; j_ws_loop: (vaddr 0x8d0)
+08d0: 0f b6 07 ; src/json.0:7
+08d3: 3c 20 ; src/json.0:8
+08d5: 74 12 ; src/json.0:9 %j_ws_next
+08d7: 2c 09 ; src/json.0:10
+08d9: 3c 04 ; src/json.0:11
+08db: 76 04 ; src/json.0:12 %j_ws_range
+08dd: 48 89 f8 ; src/json.0:13
+08e0: c3 ; src/json.0:14
+; j_ws_range: (vaddr 0x8e1)
+08e1: 3c 02 ; src/json.0:16
+08e3: 74 09 ; src/json.0:17 %j_ws_end
+08e5: 3c 03 ; src/json.0:18
+08e7: 74 05 ; src/json.0:19 %j_ws_end
+; j_ws_next: (vaddr 0x8e9)
+08e9: 48 ff c7 ; src/json.0:21
+08ec: eb e2 ; src/json.0:22 %j_ws_loop
+; j_ws_end: (vaddr 0x8ee)
+08ee: 48 89 f8 ; src/json.0:24
+08f1: c3 ; src/json.0:25
+; j_next: (vaddr 0x8f2)
+08f2: 0f b6 07 ; src/json.0:31
+08f5: 3c 20 ; src/json.0:32
+08f7: 0f 82 d8 01 00 00 ; src/json.0:33 @j_sbad
+08fd: 48 ff c7 ; src/json.0:34
+0900: 3c 22 ; src/json.0:35
+0902: 74 12 ; src/json.0:36 %j_sclose
+0904: 3c 5c ; src/json.0:37
+0906: 74 11 ; src/json.0:38 %j_escape
+0908: 84 c0 ; src/json.0:39
+090a: 0f 88 56 01 00 00 ; src/json.0:40 @j_utf8
+0910: b9 01 00 00 00 ; src/json.0:41
+0915: c3 ; src/json.0:42
+; j_sclose: (vaddr 0x916)
+0916: 31 c9 ; src/json.0:44
+0918: c3 ; src/json.0:45
+; j_escape: (vaddr 0x919)
+0919: 0f b6 07 ; src/json.0:47
+091c: 84 c0 ; src/json.0:48
+091e: 0f 84 b1 01 00 00 ; src/json.0:49 @j_sbad
+0924: 48 ff c7 ; src/json.0:50
+0927: 3c 22 ; src/json.0:51
+0929: 74 36 ; src/json.0:52 %j_sone
+092b: 3c 5c ; src/json.0:53
+092d: 74 32 ; src/json.0:54 %j_sone
+092f: 3c 2f ; src/json.0:55
+0931: 74 2e ; src/json.0:56 %j_sone
+0933: 3c 75 ; src/json.0:57
+0935: 74 30 ; src/json.0:58 %j_unicode
+0937: 3c 62 ; src/json.0:59
+0939: 74 18 ; src/json.0:60 %j_esc_b
+093b: 3c 66 ; src/json.0:61
+093d: 74 18 ; src/json.0:62 %j_esc_f
+093f: 3c 6e ; src/json.0:63
+0941: 74 18 ; src/json.0:64 %j_esc_n
+0943: 3c 72 ; src/json.0:65
+0945: 74 18 ; src/json.0:66 %j_esc_r
+0947: 3c 74 ; src/json.0:67
+0949: 0f 85 86 01 00 00 ; src/json.0:68 @j_sbad
+094f: b0 09 ; src/json.0:69
+0951: eb 0e ; src/json.0:70 %j_sone
+; j_esc_b: (vaddr 0x953)
+0953: b0 08 ; src/json.0:72
+0955: eb 0a ; src/json.0:73 %j_sone
+; j_esc_f: (vaddr 0x957)
+0957: b0 0c ; src/json.0:75
+0959: eb 06 ; src/json.0:76 %j_sone
+; j_esc_n: (vaddr 0x95b)
+095b: b0 0a ; src/json.0:78
+095d: eb 02 ; src/json.0:79 %j_sone
+; j_esc_r: (vaddr 0x95f)
+095f: b0 0d ; src/json.0:81
+; j_sone: (vaddr 0x961)
+0961: b9 01 00 00 00 ; src/json.0:83
+0966: c3 ; src/json.0:84
+; j_unicode: (vaddr 0x967)
+0967: e8 c4 00 00 00 ; src/json.0:87 @j_hex4
+096c: 85 c0 ; src/json.0:88
+096e: 0f 88 61 01 00 00 ; src/json.0:89 @j_sbad
+0974: 3d 00 d8 00 00 ; src/json.0:90
+0979: 72 51 ; src/json.0:91 %j_pack
+097b: 3d 00 e0 00 00 ; src/json.0:92
+0980: 73 4a ; src/json.0:93 %j_pack
+0982: 3d 00 dc 00 00 ; src/json.0:94
+0987: 0f 83 48 01 00 00 ; src/json.0:95 @j_sbad
+098d: 44 8d 88 00 28 ff ff ; src/json.0:96
+0994: 80 3f 5c ; src/json.0:97
+0997: 0f 85 38 01 00 00 ; src/json.0:98 @j_sbad
+099d: 80 7f 01 75 ; src/json.0:99
+09a1: 0f 85 2e 01 00 00 ; src/json.0:100 @j_sbad
+09a7: 48 83 c7 02 ; src/json.0:101
+09ab: e8 80 00 00 00 ; src/json.0:102 @j_hex4
+09b0: 2d 00 dc 00 00 ; src/json.0:103
+09b5: 3d ff 03 00 00 ; src/json.0:104
+09ba: 0f 87 15 01 00 00 ; src/json.0:105 @j_sbad
+09c0: 41 c1 e1 0a ; src/json.0:106
+09c4: 42 8d 84 08 00 00 01 00 ; src/json.0:107
+; j_pack: (vaddr 0x9cc)
+09cc: b9 01 00 00 00 ; src/json.0:111
+09d1: 83 f8 7f ; src/json.0:112
+09d4: 76 59 ; src/json.0:113 %j_pack_ret
+09d6: 41 31 c0 ; src/json.0:114
+09d9: 41 b9 02 00 00 00 ; src/json.0:115
+09df: 41 ba c0 00 00 00 ; src/json.0:116
+09e5: 3d ff 07 00 00 ; src/json.0:117
+09ea: 76 19 ; src/json.0:118 %j_pack_start
+09ec: 41 ff c1 ; src/json.0:119
+09ef: 41 ba e0 00 00 00 ; src/json.0:120
+09f5: 3d ff ff 00 00 ; src/json.0:121
+09fa: 76 09 ; src/json.0:122 %j_pack_start
+09fc: 41 ff c1 ; src/json.0:123
+09ff: 41 ba f0 00 00 00 ; src/json.0:124
+; j_pack_start: (vaddr 0xa05)
+0a05: 41 8d 49 ff ; src/json.0:126
+; j_pack_loop: (vaddr 0xa09)
+0a09: 89 c2 ; src/json.0:128
+0a0b: 83 e2 3f ; src/json.0:129
+0a0e: 81 ca 80 00 00 00 ; src/json.0:130
+0a14: 41 c1 e0 08 ; src/json.0:131
+0a18: 41 09 d0 ; src/json.0:132
+0a1b: c1 e8 06 ; src/json.0:133
+0a1e: ff c9 ; src/json.0:134
+0a20: 75 e7 ; src/json.0:135 %j_pack_loop
+0a22: 44 09 d0 ; src/json.0:136
+0a25: 41 c1 e0 08 ; src/json.0:137
+0a29: 44 09 c0 ; src/json.0:138
+0a2c: 44 89 c9 ; src/json.0:139
+; j_pack_ret: (vaddr 0xa2f)
+0a2f: c3 ; src/json.0:141
+; j_hex4: (vaddr 0xa30)
+0a30: 31 c0 ; src/json.0:145
+0a32: b9 04 00 00 00 ; src/json.0:146
+; j_hex_loop: (vaddr 0xa37)
+0a37: 0f b6 17 ; src/json.0:148
+0a3a: 83 ea 30 ; src/json.0:149
+0a3d: 83 fa 09 ; src/json.0:150
+0a40: 76 13 ; src/json.0:151 %j_hex_add
+0a42: 83 ea 11 ; src/json.0:152
+0a45: 83 fa 05 ; src/json.0:153
+0a48: 76 08 ; src/json.0:154 %j_hex_alpha
+0a4a: 83 ea 20 ; src/json.0:155
+0a4d: 83 fa 05 ; src/json.0:156
+0a50: 77 10 ; src/json.0:157 %j_hex_bad
+; j_hex_alpha: (vaddr 0xa52)
+0a52: 83 c2 0a ; src/json.0:159
+; j_hex_add: (vaddr 0xa55)
+0a55: c1 e0 04 ; src/json.0:161
+0a58: 09 d0 ; src/json.0:162
+0a5a: 48 ff c7 ; src/json.0:163
+0a5d: ff c9 ; src/json.0:164
+0a5f: 75 d6 ; src/json.0:165 %j_hex_loop
+0a61: c3 ; src/json.0:166
+; j_hex_bad: (vaddr 0xa62)
+0a62: 83 c8 ff ; src/json.0:168
+0a65: c3 ; src/json.0:169
+; j_utf8: (vaddr 0xa66)
+0a66: 3c c2 ; src/json.0:174
+0a68: 72 6b ; src/json.0:175 %j_sbad
+0a6a: 3c f4 ; src/json.0:176
+0a6c: 77 67 ; src/json.0:177 %j_sbad
+0a6e: 41 89 c1 ; src/json.0:178
+0a71: 41 b8 01 00 00 00 ; src/json.0:179
+0a77: 3c e0 ; src/json.0:180
+0a79: 72 31 ; src/json.0:181 %j_utf_start
+0a7b: 41 ff c0 ; src/json.0:182
+0a7e: 3c f0 ; src/json.0:183
+0a80: 72 03 ; src/json.0:184 %j_utf_edge
+0a82: 41 ff c0 ; src/json.0:185
+; j_utf_edge: (vaddr 0xa85)
+0a85: 0f b6 17 ; src/json.0:187
+0a88: 3c e0 ; src/json.0:188
+0a8a: 75 05 ; src/json.0:189 %j_utf_ed
+0a8c: 80 fa a0 ; src/json.0:190
+0a8f: 72 44 ; src/json.0:191 %j_sbad
+; j_utf_ed: (vaddr 0xa91)
+0a91: 3c ed ; src/json.0:193
+0a93: 75 05 ; src/json.0:194 %j_utf_f0
+0a95: 80 fa a0 ; src/json.0:195
+0a98: 73 3b ; src/json.0:196 %j_sbad
+; j_utf_f0: (vaddr 0xa9a)
+0a9a: 3c f0 ; src/json.0:198
+0a9c: 75 05 ; src/json.0:199 %j_utf_f4
+0a9e: 80 fa 90 ; src/json.0:200
+0aa1: 72 32 ; src/json.0:201 %j_sbad
+; j_utf_f4: (vaddr 0xaa3)
+0aa3: 3c f4 ; src/json.0:203
+0aa5: 75 05 ; src/json.0:204 %j_utf_start
+0aa7: 80 fa 90 ; src/json.0:205
+0aaa: 73 29 ; src/json.0:206 %j_sbad
+; j_utf_start: (vaddr 0xaac)
+0aac: b9 08 00 00 00 ; src/json.0:208
+; j_utf_loop: (vaddr 0xab1)
+0ab1: 0f b6 17 ; src/json.0:210
+0ab4: 80 fa 80 ; src/json.0:211
+0ab7: 72 1c ; src/json.0:212 %j_sbad
+0ab9: 80 fa bf ; src/json.0:213
+0abc: 77 17 ; src/json.0:214 %j_sbad
+0abe: 48 ff c7 ; src/json.0:215
+0ac1: d3 e2 ; src/json.0:216
+0ac3: 41 09 d1 ; src/json.0:217
+0ac6: 83 c1 08 ; src/json.0:218
+0ac9: 41 ff c8 ; src/json.0:219
+0acc: 75 e3 ; src/json.0:220 %j_utf_loop
+0ace: 44 89 c8 ; src/json.0:221
+0ad1: c1 e9 03 ; src/json.0:222
+0ad4: c3 ; src/json.0:223
+; j_sbad: (vaddr 0xad5)
+0ad5: 83 c9 ff ; src/json.0:225
+0ad8: c3 ; src/json.0:226
+; decode: (vaddr 0xad9)
+0ad9: 85 d2 ; src/json.0:232
+0adb: 74 53 ; src/json.0:233 %j_dec_zero
+0add: 48 85 f6 ; src/json.0:234
+0ae0: 74 4e ; src/json.0:235 %j_dec_zero
+0ae2: 56 ; src/json.0:236
+0ae3: 41 89 d3 ; src/json.0:237
+0ae6: 48 85 ff ; src/json.0:238
+0ae9: 74 41 ; src/json.0:239 %j_dec_bad
+0aeb: e8 db fd ff ff ; src/json.0:240 @skipws
+0af0: 80 3f 22 ; src/json.0:241
+0af3: 75 37 ; src/json.0:242 %j_dec_bad
+0af5: 48 ff c7 ; src/json.0:243
+; j_dec_loop: (vaddr 0xaf8)
+0af8: e8 f5 fd ff ff ; src/json.0:245 @j_next
+0afd: 85 c9 ; src/json.0:246
+0aff: 78 2b ; src/json.0:247 %j_dec_bad
+0b01: 74 1a ; src/json.0:248 %j_dec_done
+0b03: 84 c0 ; src/json.0:249
+0b05: 74 25 ; src/json.0:250 %j_dec_bad
+0b07: 44 39 d9 ; src/json.0:251
+0b0a: 73 20 ; src/json.0:252 %j_dec_bad
+0b0c: 41 29 cb ; src/json.0:253
+; j_dec_store: (vaddr 0xb0f)
+0b0f: 88 06 ; src/json.0:255
+0b11: 48 ff c6 ; src/json.0:256
+0b14: c1 e8 08 ; src/json.0:257
+0b17: ff c9 ; src/json.0:258
+0b19: 75 f4 ; src/json.0:259 %j_dec_store
+0b1b: eb db ; src/json.0:260 %j_dec_loop
+; j_dec_done: (vaddr 0xb1d)
+0b1d: e8 05 01 00 00 ; src/json.0:262 @j_vdone
+0b22: 48 85 c0 ; src/json.0:263
+0b25: 74 05 ; src/json.0:264 %j_dec_bad
+0b27: c6 06 00 ; src/json.0:265
+0b2a: 58 ; src/json.0:266
+0b2b: c3 ; src/json.0:267
+; j_dec_bad: (vaddr 0xb2c)
+0b2c: 58 ; src/json.0:269
+0b2d: c6 00 00 ; src/json.0:270
+; j_dec_zero: (vaddr 0xb30)
+0b30: 31 c0 ; src/json.0:272
+0b32: c3 ; src/json.0:273
+; endval: (vaddr 0xb33)
+0b33: be 40 00 00 00 ; src/json.0:279
+; j_val: (vaddr 0xb38)
+0b38: 48 85 ff ; src/json.0:281
+0b3b: 0f 84 0c 01 00 00 ; src/json.0:282 @j_vbad
+0b41: e8 85 fd ff ff ; src/json.0:283 @skipws
+0b46: 0f b6 07 ; src/json.0:284
+0b49: 3c 22 ; src/json.0:285
+0b4b: 74 1e ; src/json.0:286 %j_vstr
+0b4d: 3c 7b ; src/json.0:287
+0b4f: 0f 84 fb 00 00 00 ; src/json.0:288 @j_container
+0b55: 3c 5b ; src/json.0:289
+0b57: 0f 84 f3 00 00 00 ; src/json.0:290 @j_container
+0b5d: 3c 74 ; src/json.0:291
+0b5f: 74 21 ; src/json.0:292 %j_true_lit
+0b61: 3c 66 ; src/json.0:293
+0b63: 74 26 ; src/json.0:294 %j_false_lit
+0b65: 3c 6e ; src/json.0:295
+0b67: 74 2b ; src/json.0:296 %j_null_lit
+0b69: eb 4a ; src/json.0:297 %j_number
+; j_vstr: (vaddr 0xb6b)
+0b6b: 48 ff c7 ; src/json.0:299
+; j_vstr_loop: (vaddr 0xb6e)
+0b6e: e8 7f fd ff ff ; src/json.0:301 @j_next
+0b73: 85 c9 ; src/json.0:302
+0b75: 0f 88 d2 00 00 00 ; src/json.0:303 @j_vbad
+0b7b: 75 f1 ; src/json.0:304 %j_vstr_loop
+0b7d: e9 a5 00 00 00 ; src/json.0:305 @j_vdone
+; j_true_lit: (vaddr 0xb82)
+0b82: 48 8d 15 0d 20 00 00 ; src/json.0:307 @j_true_data
+0b89: eb 10 ; src/json.0:308 %j_literal
+; j_false_lit: (vaddr 0xb8b)
+0b8b: 48 8d 15 09 20 00 00 ; src/json.0:310 @j_false_data
+0b92: eb 07 ; src/json.0:311 %j_literal
+; j_null_lit: (vaddr 0xb94)
+0b94: 48 8d 15 06 20 00 00 ; src/json.0:313 @j_null_data
+; j_literal: (vaddr 0xb9b)
+0b9b: 8a 02 ; src/json.0:315
+0b9d: 84 c0 ; src/json.0:316
+0b9f: 0f 84 82 00 00 00 ; src/json.0:317 @j_vdone
+0ba5: 38 07 ; src/json.0:318
+0ba7: 0f 85 a0 00 00 00 ; src/json.0:319 @j_vbad
+0bad: 48 ff c2 ; src/json.0:320
+0bb0: 48 ff c7 ; src/json.0:321
+0bb3: eb e6 ; src/json.0:322 %j_literal
+; j_number: (vaddr 0xbb5)
+0bb5: 3c 2d ; src/json.0:331
+0bb7: 75 05 ; src/json.0:332 %j_nwhole
+0bb9: 48 ff c7 ; src/json.0:333
+0bbc: 8a 07 ; src/json.0:334
+; j_nwhole: (vaddr 0xbbe)
+0bbe: 2c 30 ; src/json.0:336
+0bc0: 3c 09 ; src/json.0:337
+0bc2: 0f 87 85 00 00 00 ; src/json.0:338 @j_vbad
+0bc8: 48 ff c7 ; src/json.0:339
+0bcb: 84 c0 ; src/json.0:340
+0bcd: 74 0e ; src/json.0:341 %j_nfrac
+; j_ndigits: (vaddr 0xbcf)
+0bcf: 0f b6 07 ; src/json.0:343
+0bd2: 2c 30 ; src/json.0:344
+0bd4: 3c 09 ; src/json.0:345
+0bd6: 77 05 ; src/json.0:346 %j_nfrac
+0bd8: 48 ff c7 ; src/json.0:347
+0bdb: eb f2 ; src/json.0:348 %j_ndigits
+; j_nfrac: (vaddr 0xbdd)
+0bdd: 80 3f 2e ; src/json.0:350
+0be0: 75 18 ; src/json.0:351 %j_nexp
+0be2: 48 ff c7 ; src/json.0:352
+0be5: 0f b6 07 ; src/json.0:353
+0be8: 2c 30 ; src/json.0:354
+0bea: 3c 09 ; src/json.0:355
+0bec: 77 5f ; src/json.0:356 %j_vbad
+; j_nfrdigits: (vaddr 0xbee)
+0bee: 48 ff c7 ; src/json.0:358
+0bf1: 0f b6 07 ; src/json.0:359
+0bf4: 2c 30 ; src/json.0:360
+0bf6: 3c 09 ; src/json.0:361
+0bf8: 76 f4 ; src/json.0:362 %j_nfrdigits
+; j_nexp: (vaddr 0xbfa)
+0bfa: 8a 07 ; src/json.0:364
+0bfc: 0c 20 ; src/json.0:365
+0bfe: 3c 65 ; src/json.0:366
+0c00: 75 25 ; src/json.0:367 %j_vdone
+0c02: 48 ff c7 ; src/json.0:368
+0c05: 8a 07 ; src/json.0:369
+0c07: 3c 2b ; src/json.0:370
+0c09: 74 04 ; src/json.0:371 %j_exp_sign
+0c0b: 3c 2d ; src/json.0:372
+0c0d: 75 03 ; src/json.0:373 %j_exp_start
+; j_exp_sign: (vaddr 0xc0f)
+0c0f: 48 ff c7 ; src/json.0:375
+; j_exp_start: (vaddr 0xc12)
+0c12: 0f b6 07 ; src/json.0:377
+0c15: 2c 30 ; src/json.0:378
+0c17: 3c 09 ; src/json.0:379
+0c19: 77 32 ; src/json.0:380 %j_vbad
+; j_exdigits: (vaddr 0xc1b)
+0c1b: 48 ff c7 ; src/json.0:382
+0c1e: 0f b6 07 ; src/json.0:383
+0c21: 2c 30 ; src/json.0:384
+0c23: 3c 09 ; src/json.0:385
+0c25: 76 f4 ; src/json.0:386 %j_exdigits
+; j_vdone: (vaddr 0xc27)
+0c27: 8a 07 ; src/json.0:388
+0c29: 84 c0 ; src/json.0:389
+0c2b: 74 1c ; src/json.0:390 %j_vgood
+0c2d: 3c 20 ; src/json.0:391
+0c2f: 74 18 ; src/json.0:392 %j_vgood
+0c31: 3c 2c ; src/json.0:393
+0c33: 74 14 ; src/json.0:394 %j_vgood
+0c35: 3c 5d ; src/json.0:395
+0c37: 74 10 ; src/json.0:396 %j_vgood
+0c39: 3c 7d ; src/json.0:397
+0c3b: 74 0c ; src/json.0:398 %j_vgood
+0c3d: 3c 09 ; src/json.0:399
+0c3f: 74 08 ; src/json.0:400 %j_vgood
+0c41: 3c 0a ; src/json.0:401
+0c43: 74 04 ; src/json.0:402 %j_vgood
+0c45: 3c 0d ; src/json.0:403
+0c47: 75 04 ; src/json.0:404 %j_vbad
+; j_vgood: (vaddr 0xc49)
+0c49: 48 89 f8 ; src/json.0:406
+0c4c: c3 ; src/json.0:407
+; j_vbad: (vaddr 0xc4d)
+0c4d: 31 c0 ; src/json.0:409
+0c4f: c3 ; src/json.0:410
+; j_container: (vaddr 0xc50)
+0c50: 85 f6 ; src/json.0:413
+0c52: 74 f9 ; src/json.0:414 %j_vbad
+0c54: 41 54 ; src/json.0:415
+0c56: 41 55 ; src/json.0:416
+0c58: 44 8d 66 ff ; src/json.0:417
+0c5c: 41 bd 5d 00 00 00 ; src/json.0:418
+0c62: 3c 5b ; src/json.0:419
+0c64: 74 06 ; src/json.0:420 %j_cont_first
+0c66: 41 bd 7d 00 00 00 ; src/json.0:421
+; j_cont_first: (vaddr 0xc6c)
+0c6c: 48 ff c7 ; src/json.0:423
+0c6f: e8 57 fc ff ff ; src/json.0:424 @skipws
+0c74: 44 38 2f ; src/json.0:425
+0c77: 74 4f ; src/json.0:426 %j_cont_close
+; j_cont_entry: (vaddr 0xc79)
+0c79: 41 80 fd 5d ; src/json.0:428
+0c7d: 74 20 ; src/json.0:429 %j_cont_value
+0c7f: 80 3f 22 ; src/json.0:430
+0c82: 75 50 ; src/json.0:431 %j_cont_bad
+0c84: 48 ff c7 ; src/json.0:432
+; j_cont_key: (vaddr 0xc87)
+0c87: e8 66 fc ff ff ; src/json.0:434 @j_next
+0c8c: 85 c9 ; src/json.0:435
+0c8e: 78 44 ; src/json.0:436 %j_cont_bad
+0c90: 75 f5 ; src/json.0:437 %j_cont_key
+0c92: e8 34 fc ff ff ; src/json.0:438 @skipws
+0c97: 80 3f 3a ; src/json.0:439
+0c9a: 75 38 ; src/json.0:440 %j_cont_bad
+0c9c: 48 ff c7 ; src/json.0:441
+; j_cont_value: (vaddr 0xc9f)
+0c9f: 44 89 e6 ; src/json.0:443
+0ca2: e8 91 fe ff ff ; src/json.0:444 @j_val
+0ca7: 48 85 c0 ; src/json.0:445
+0caa: 74 28 ; src/json.0:446 %j_cont_bad
+0cac: 48 89 c7 ; src/json.0:447
+0caf: e8 17 fc ff ff ; src/json.0:448 @skipws
+0cb4: 44 38 2f ; src/json.0:449
+0cb7: 74 0f ; src/json.0:450 %j_cont_close
+0cb9: 80 3f 2c ; src/json.0:451
+0cbc: 75 16 ; src/json.0:452 %j_cont_bad
+0cbe: 48 ff c7 ; src/json.0:453
+0cc1: e8 05 fc ff ff ; src/json.0:454 @skipws
+0cc6: eb b1 ; src/json.0:455 %j_cont_entry
+; j_cont_close: (vaddr 0xcc8)
+0cc8: 48 ff c7 ; src/json.0:457
+0ccb: 41 5d ; src/json.0:458
+0ccd: 41 5c ; src/json.0:459
+0ccf: e9 53 ff ff ff ; src/json.0:460 @j_vdone
+; j_cont_bad: (vaddr 0xcd4)
+0cd4: 41 5d ; src/json.0:462
+0cd6: 41 5c ; src/json.0:463
+0cd8: 31 c0 ; src/json.0:464
+0cda: c3 ; src/json.0:465
+; get: (vaddr 0xcdb)
+0cdb: 48 85 ff ; src/json.0:470
+0cde: 0f 84 69 ff ff ff ; src/json.0:471 @j_vbad
+0ce4: 48 85 f6 ; src/json.0:472
+0ce7: 0f 84 60 ff ff ff ; src/json.0:473 @j_vbad
+0ced: 41 54 ; src/json.0:474
+0cef: 41 55 ; src/json.0:475
+0cf1: 49 89 f4 ; src/json.0:476
+0cf4: e8 d2 fb ff ff ; src/json.0:477 @skipws
+0cf9: 80 3f 7b ; src/json.0:478
+0cfc: 75 54 ; src/json.0:479 %j_get_bad
+0cfe: 49 89 fd ; src/json.0:480
+0d01: e8 2d fe ff ff ; src/json.0:481 @endval
+0d06: 48 85 c0 ; src/json.0:482
+0d09: 74 47 ; src/json.0:483 %j_get_bad
+0d0b: 4c 89 ef ; src/json.0:484
+; j_get_next: (vaddr 0xd0e)
+0d0e: 48 ff c7 ; src/json.0:486
+0d11: e8 b5 fb ff ff ; src/json.0:487 @skipws
+0d16: 80 3f 22 ; src/json.0:488
+0d19: 75 37 ; src/json.0:489 %j_get_bad
+0d1b: 48 ff c7 ; src/json.0:490
+0d1e: 4c 89 e6 ; src/json.0:491
+0d21: e8 33 00 00 00 ; src/json.0:492 @j_key
+0d26: 41 89 c5 ; src/json.0:493
+0d29: e8 9d fb ff ff ; src/json.0:494 @skipws
+0d2e: 48 ff c7 ; src/json.0:495
+0d31: e8 95 fb ff ff ; src/json.0:496 @skipws
+0d36: 45 85 ed ; src/json.0:497
+0d39: 75 19 ; src/json.0:498 %j_get_ret
+0d3b: e8 f3 fd ff ff ; src/json.0:499 @endval
+0d40: 48 85 c0 ; src/json.0:500
+0d43: 74 0d ; src/json.0:501 %j_get_bad
+0d45: 48 89 c7 ; src/json.0:502
+0d48: e8 7e fb ff ff ; src/json.0:503 @skipws
+0d4d: 80 3f 2c ; src/json.0:504
+0d50: 74 bc ; src/json.0:505 %j_get_next
+; j_get_bad: (vaddr 0xd52)
+0d52: 31 c0 ; src/json.0:507
+; j_get_ret: (vaddr 0xd54)
+0d54: 41 5d ; src/json.0:509
+0d56: 41 5c ; src/json.0:510
+0d58: c3 ; src/json.0:511
+; j_key: (vaddr 0xd59)
+0d59: 41 bb 01 00 00 00 ; src/json.0:516
+; j_key_next: (vaddr 0xd5f)
+0d5f: e8 8e fb ff ff ; src/json.0:518 @j_next
+0d64: 85 c9 ; src/json.0:519
+0d66: 78 2f ; src/json.0:520 %j_key_nomatch
+0d68: 74 1f ; src/json.0:521 %j_key_end
+0d6a: 45 85 db ; src/json.0:522
+0d6d: 74 f0 ; src/json.0:523 %j_key_next
+; j_key_bytes: (vaddr 0xd6f)
+0d6f: 80 3e 00 ; src/json.0:525
+0d72: 74 10 ; src/json.0:526 %j_key_different
+0d74: 38 06 ; src/json.0:527
+0d76: 75 0c ; src/json.0:528 %j_key_different
+0d78: 48 ff c6 ; src/json.0:529
+0d7b: c1 e8 08 ; src/json.0:530
+0d7e: ff c9 ; src/json.0:531
+0d80: 75 ed ; src/json.0:532 %j_key_bytes
+0d82: eb db ; src/json.0:533 %j_key_next
+; j_key_different: (vaddr 0xd84)
+0d84: 45 31 db ; src/json.0:535
+0d87: eb d6 ; src/json.0:536 %j_key_next
+; j_key_end: (vaddr 0xd89)
+0d89: 45 85 db ; src/json.0:538
+0d8c: 74 09 ; src/json.0:539 %j_key_nomatch
+0d8e: 31 c0 ; src/json.0:540
+0d90: 80 3e 00 ; src/json.0:541
+0d93: 0f 94 c0 ; src/json.0:542
+0d96: c3 ; src/json.0:543
+; j_key_nomatch: (vaddr 0xd97)
+0d97: 31 c0 ; src/json.0:545
+0d99: c3 ; src/json.0:546
+; item: (vaddr 0xd9a)
+0d9a: 48 85 ff ; src/json.0:550
+0d9d: 0f 84 aa fe ff ff ; src/json.0:551 @j_vbad
+0da3: 85 f6 ; src/json.0:552
+0da5: 0f 88 a2 fe ff ff ; src/json.0:553 @j_vbad
+0dab: 41 54 ; src/json.0:554
+0dad: 41 55 ; src/json.0:555
+0daf: 41 89 f4 ; src/json.0:556
+0db2: e8 14 fb ff ff ; src/json.0:557 @skipws
+0db7: 80 3f 5b ; src/json.0:558
+0dba: 75 3c ; src/json.0:559 %j_item_bad
+0dbc: 49 89 fd ; src/json.0:560
+0dbf: e8 6f fd ff ff ; src/json.0:561 @endval
+0dc4: 48 85 c0 ; src/json.0:562
+0dc7: 74 2f ; src/json.0:563 %j_item_bad
+0dc9: 4c 89 ef ; src/json.0:564
+; j_item_next: (vaddr 0xdcc)
+0dcc: 48 ff c7 ; src/json.0:566
+0dcf: e8 f7 fa ff ff ; src/json.0:567 @skipws
+0dd4: 80 3f 5d ; src/json.0:568
+0dd7: 74 1f ; src/json.0:569 %j_item_bad
+0dd9: 45 85 e4 ; src/json.0:570
+0ddc: 74 1c ; src/json.0:571 %j_item_ret
+0dde: 41 ff cc ; src/json.0:572
+0de1: e8 4d fd ff ff ; src/json.0:573 @endval
+0de6: 48 85 c0 ; src/json.0:574
+0de9: 74 0d ; src/json.0:575 %j_item_bad
+0deb: 48 89 c7 ; src/json.0:576
+0dee: e8 d8 fa ff ff ; src/json.0:577 @skipws
+0df3: 80 3f 2c ; src/json.0:578
+0df6: 74 d4 ; src/json.0:579 %j_item_next
+; j_item_bad: (vaddr 0xdf8)
+0df8: 31 c0 ; src/json.0:581
+; j_item_ret: (vaddr 0xdfa)
+0dfa: 41 5d ; src/json.0:583
+0dfc: 41 5c ; src/json.0:584
+0dfe: c3 ; src/json.0:585
+; quote: (vaddr 0xdff)
+0dff: 41 54 ; src/json.0:590
+0e01: 41 55 ; src/json.0:591
+0e03: 41 56 ; src/json.0:592
+0e05: 49 89 fc ; src/json.0:593
+0e08: bf 22 00 00 00 ; src/json.0:594
+0e0d: e8 2f f7 ff ff ; src/json.0:595 @putc
+0e12: 4d 85 e4 ; src/json.0:596
+0e15: 0f 84 cb 00 00 00 ; src/json.0:597 @j_quote_end
+; j_quote_loop: (vaddr 0xe1b)
+0e1b: 41 0f b6 04 24 ; src/json.0:599
+0e20: 84 c0 ; src/json.0:600
+0e22: 0f 84 be 00 00 00 ; src/json.0:601 @j_quote_end
+0e28: 49 ff c4 ; src/json.0:602
+0e2b: 3c 20 ; src/json.0:603
+0e2d: 72 61 ; src/json.0:604 %j_quote_control
+0e2f: 3c 22 ; src/json.0:605
+0e31: 74 11 ; src/json.0:606 %j_quote_slash
+0e33: 3c 5c ; src/json.0:607
+0e35: 74 0d ; src/json.0:608 %j_quote_slash
+0e37: 84 c0 ; src/json.0:609
+0e39: 78 20 ; src/json.0:610 %j_quote_utf
+0e3b: 89 c7 ; src/json.0:611
+0e3d: e8 ff f6 ff ff ; src/json.0:612 @putc
+0e42: eb d7 ; src/json.0:613 %j_quote_loop
+; j_quote_slash: (vaddr 0xe44)
+0e44: 41 89 c5 ; src/json.0:615
+0e47: bf 5c 00 00 00 ; src/json.0:616
+0e4c: e8 f0 f6 ff ff ; src/json.0:617 @putc
+0e51: 44 89 ef ; src/json.0:618
+0e54: e8 e8 f6 ff ff ; src/json.0:619 @putc
+0e59: eb c0 ; src/json.0:620 %j_quote_loop
+; j_quote_utf: (vaddr 0xe5b)
+0e5b: 4c 89 e7 ; src/json.0:622
+0e5e: e8 03 fc ff ff ; src/json.0:623 @j_utf8
+0e63: 85 c9 ; src/json.0:624
+0e65: 78 05 ; src/json.0:625 %j_quote_replacement
+0e67: 49 89 fc ; src/json.0:626
+0e6a: eb 0a ; src/json.0:627 %j_quote_utf_emit
+; j_quote_replacement: (vaddr 0xe6c)
+0e6c: b8 ef bf bd 00 ; src/json.0:629
+0e71: b9 03 00 00 00 ; src/json.0:630
+; j_quote_utf_emit: (vaddr 0xe76)
+0e76: 41 89 c5 ; src/json.0:632
+0e79: 41 89 ce ; src/json.0:633
+; j_quote_utf_byte: (vaddr 0xe7c)
+0e7c: 41 0f b6 fd ; src/json.0:635
+0e80: e8 bc f6 ff ff ; src/json.0:636 @putc
+0e85: 41 c1 ed 08 ; src/json.0:637
+0e89: 41 ff ce ; src/json.0:638
+0e8c: 75 ee ; src/json.0:639 %j_quote_utf_byte
+0e8e: eb 8b ; src/json.0:640 %j_quote_loop
+; j_quote_control: (vaddr 0xe90)
+0e90: 41 89 c5 ; src/json.0:642
+0e93: bf 5c 00 00 00 ; src/json.0:643
+0e98: e8 a4 f6 ff ff ; src/json.0:644 @putc
+0e9d: bf 75 00 00 00 ; src/json.0:645
+0ea2: e8 9a f6 ff ff ; src/json.0:646 @putc
+0ea7: bf 30 00 00 00 ; src/json.0:647
+0eac: e8 90 f6 ff ff ; src/json.0:648 @putc
+0eb1: bf 30 00 00 00 ; src/json.0:649
+0eb6: e8 86 f6 ff ff ; src/json.0:650 @putc
+0ebb: 44 89 ef ; src/json.0:651
+0ebe: c1 ef 04 ; src/json.0:652
+0ec1: e8 10 00 00 00 ; src/json.0:653 @j_quote_hex
+0ec6: 44 89 ef ; src/json.0:654
+0ec9: 83 e7 0f ; src/json.0:655
+0ecc: e8 05 00 00 00 ; src/json.0:656 @j_quote_hex
+0ed1: e9 45 ff ff ff ; src/json.0:657 @j_quote_loop
+; j_quote_hex: (vaddr 0xed6)
+0ed6: 83 ff 09 ; src/json.0:659
+0ed9: 76 03 ; src/json.0:660 %j_quote_digit
+0edb: 83 c7 27 ; src/json.0:661
+; j_quote_digit: (vaddr 0xede)
+0ede: 83 c7 30 ; src/json.0:663
+0ee1: e9 5b f6 ff ff ; src/json.0:664 @putc
+; j_quote_end: (vaddr 0xee6)
+0ee6: bf 22 00 00 00 ; src/json.0:666
+0eeb: e8 51 f6 ff ff ; src/json.0:667 @putc
+0ef0: 41 5e ; src/json.0:668
+0ef2: 41 5d ; src/json.0:669
+0ef4: 41 5c ; src/json.0:670
+0ef6: c3 ; src/json.0:671
+; tools: (vaddr 0xef7)
+0ef7: 53 ; src/tools.0:3
+0ef8: 55 ; src/tools.0:4
+0ef9: 41 54 ; src/tools.0:5
+0efb: 41 55 ; src/tools.0:6
+0efd: 41 56 ; src/tools.0:7
+0eff: 41 57 ; src/tools.0:8
+0f01: 48 89 fb ; src/tools.0:9
+0f04: 48 89 f5 ; src/tools.0:10
+0f07: 48 8d 35 98 1c 00 00 ; src/tools.0:11 @tl_name_read
+0f0e: e8 99 f5 ff ff ; src/tools.0:12 @eq
+0f13: 85 c0 ; src/tools.0:13
+0f15: 0f 85 c3 00 00 00 ; src/tools.0:14 @tl_read
+0f1b: 48 89 df ; src/tools.0:15
+0f1e: 48 8d 35 86 1c 00 00 ; src/tools.0:16 @tl_name_write
+0f25: e8 82 f5 ff ff ; src/tools.0:17 @eq
+0f2a: 85 c0 ; src/tools.0:18
+0f2c: 0f 85 cd 01 00 00 ; src/tools.0:19 @tl_write
+0f32: 48 89 df ; src/tools.0:20
+0f35: 48 8d 35 75 1c 00 00 ; src/tools.0:21 @tl_name_edit
+0f3c: e8 6b f5 ff ff ; src/tools.0:22 @eq
+0f41: 85 c0 ; src/tools.0:23
+0f43: 0f 85 32 02 00 00 ; src/tools.0:24 @tl_edit
+0f49: 48 89 df ; src/tools.0:25
+0f4c: 48 8d 35 63 1c 00 00 ; src/tools.0:26 @tl_name_bash
+0f53: e8 54 f5 ff ff ; src/tools.0:27 @eq
+0f58: 85 c0 ; src/tools.0:28
+0f5a: 75 0c ; src/tools.0:29 %tl_bash
+0f5c: 48 8d 05 b0 1c 00 00 ; src/tools.0:30 @tl_err_tool
+0f63: e9 93 04 00 00 ; src/tools.0:31 @tl_return
+; tl_bash: (vaddr 0xf68)
+0f68: 48 89 ef ; src/tools.0:34
+0f6b: 48 8d 35 79 1c 00 00 ; src/tools.0:35 @tl_key_command
+0f72: e8 64 fd ff ff ; src/tools.0:36 @get
+0f77: 48 85 c0 ; src/tools.0:37
+0f7a: 0f 84 49 04 00 00 ; src/tools.0:38 @tl_bad_args
+0f80: 48 89 c7 ; src/tools.0:39
+0f83: 48 8d 35 2b 41 61 00 ; src/tools.0:40 @tl_content
+0f8a: ba 00 00 10 00 ; src/tools.0:41
+0f8f: e8 45 fb ff ff ; src/tools.0:42 @decode
+0f94: 48 85 c0 ; src/tools.0:43
+0f97: 0f 84 2c 04 00 00 ; src/tools.0:44 @tl_bad_args
+0f9d: 48 89 ef ; src/tools.0:45
+0fa0: 48 8d 35 4c 1c 00 00 ; src/tools.0:46 @tl_key_timeout
+0fa7: e8 2f fd ff ff ; src/tools.0:47 @get
+0fac: 31 f6 ; src/tools.0:48
+0fae: 48 85 c0 ; src/tools.0:49
+0fb1: 74 0a ; src/tools.0:50 %tl_bash_run
+0fb3: 48 89 c7 ; src/tools.0:51
+0fb6: e8 0f f5 ff ff ; src/tools.0:52 @atoi
+0fbb: 89 c6 ; src/tools.0:53
+; tl_bash_run: (vaddr 0xfbd)
+0fbd: 48 8d 3d f1 40 61 00 ; src/tools.0:55 @tl_content
+0fc4: e8 d2 06 00 00 ; src/tools.0:56 @shell
+0fc9: 48 85 c0 ; src/tools.0:57
+0fcc: 0f 85 29 04 00 00 ; src/tools.0:58 @tl_return
+0fd2: 48 8d 05 83 1d 00 00 ; src/tools.0:59 @tl_err_shell
+0fd9: e9 1d 04 00 00 ; src/tools.0:60 @tl_return
+; tl_read: (vaddr 0xfde)
+0fde: e8 23 04 00 00 ; src/tools.0:63 @tl_parse_path
+0fe3: 85 c0 ; src/tools.0:64
+0fe5: 0f 84 de 03 00 00 ; src/tools.0:65 @tl_bad_args
+0feb: 45 31 ed ; src/tools.0:66
+0fee: 48 89 ef ; src/tools.0:67
+0ff1: 48 8d 35 c8 1b 00 00 ; src/tools.0:68 @tl_key_offset
+0ff8: e8 de fc ff ff ; src/tools.0:69 @get
+0ffd: 48 85 c0 ; src/tools.0:70
+1000: 74 10 ; src/tools.0:71 %tl_read_limit
+1002: 48 89 c7 ; src/tools.0:72
+1005: e8 c0 f4 ff ff ; src/tools.0:73 @atoi
+100a: 85 c0 ; src/tools.0:74
+100c: 74 04 ; src/tools.0:75 %tl_read_limit
+100e: 44 8d 68 ff ; src/tools.0:76
+; tl_read_limit: (vaddr 0x1012)
+1012: 41 be ff ff ff ff ; src/tools.0:78
+1018: 48 89 ef ; src/tools.0:79
+101b: 48 8d 35 a5 1b 00 00 ; src/tools.0:80 @tl_key_limit
+1022: e8 b4 fc ff ff ; src/tools.0:81 @get
+1027: 48 85 c0 ; src/tools.0:82
+102a: 74 0f ; src/tools.0:83 %tl_read_open
+102c: 48 89 c7 ; src/tools.0:84
+102f: e8 96 f4 ff ff ; src/tools.0:85 @atoi
+1034: 85 c0 ; src/tools.0:86
+1036: 74 03 ; src/tools.0:87 %tl_read_open
+1038: 41 89 c6 ; src/tools.0:88
+; tl_read_open: (vaddr 0x103b)
+103b: 31 f6 ; src/tools.0:90
+103d: 31 d2 ; src/tools.0:91
+103f: e8 f9 03 00 00 ; src/tools.0:92 @tl_open
+1044: 48 85 c0 ; src/tools.0:93
+1047: 0f 88 85 03 00 00 ; src/tools.0:94 @tl_open_error
+104d: 41 89 c4 ; src/tools.0:95
+1050: 45 31 ff ; src/tools.0:96
+1053: 48 8d 2d 5b 40 71 00 ; src/tools.0:97 @tl_result
+; tl_read_block: (vaddr 0x105a)
+105a: 31 c0 ; src/tools.0:99
+105c: 44 89 e7 ; src/tools.0:100
+105f: 48 8d 35 4f 40 61 00 ; src/tools.0:101 @tl_block
+1066: ba 00 20 00 00 ; src/tools.0:102
+106b: 0f 05 ; src/tools.0:103
+106d: 83 f8 fc ; src/tools.0:104
+1070: 74 e8 ; src/tools.0:105 %tl_read_block
+1072: 48 85 c0 ; src/tools.0:106
+1075: 0f 88 60 03 00 00 ; src/tools.0:107 @tl_read_error_close
+107b: 74 6a ; src/tools.0:108 %tl_read_finish
+107d: 4c 8d 04 06 ; src/tools.0:109
+1081: 4c 8d 0d 2d 40 71 00 ; src/tools.0:110 @tl_result
+1088: 49 81 c1 00 c8 00 00 ; src/tools.0:111
+; tl_read_byte: (vaddr 0x108f)
+108f: 4c 39 c6 ; src/tools.0:113
+1092: 73 c6 ; src/tools.0:114 %tl_read_block
+1094: 8a 06 ; src/tools.0:115
+1096: 48 ff c6 ; src/tools.0:116
+1099: 45 85 ed ; src/tools.0:117
+109c: 74 09 ; src/tools.0:118 %tl_read_keep
+109e: 3c 0a ; src/tools.0:119
+10a0: 75 ed ; src/tools.0:120 %tl_read_byte
+10a2: 41 ff cd ; src/tools.0:121
+10a5: eb e8 ; src/tools.0:122 %tl_read_byte
+; tl_read_keep: (vaddr 0x10a7)
+10a7: 4c 39 cd ; src/tools.0:124
+10aa: 73 23 ; src/tools.0:125 %tl_read_trunc
+10ac: 41 81 ff d0 07 00 00 ; src/tools.0:126
+10b3: 73 1a ; src/tools.0:127 %tl_read_trunc
+10b5: 84 c0 ; src/tools.0:128
+10b7: 75 02 ; src/tools.0:129
+10b9: b0 3f ; src/tools.0:130
+10bb: 88 45 00 ; src/tools.0:131
+10be: 48 ff c5 ; src/tools.0:132
+10c1: 3c 0a ; src/tools.0:133
+10c3: 75 ca ; src/tools.0:134 %tl_read_byte
+10c5: 41 ff c7 ; src/tools.0:135
+10c8: 41 ff ce ; src/tools.0:136
+10cb: 75 c2 ; src/tools.0:137 %tl_read_byte
+10cd: eb 18 ; src/tools.0:138 %tl_read_finish
+; tl_read_trunc: (vaddr 0x10cf)
+10cf: 48 89 ef ; src/tools.0:140
+10d2: 48 8d 35 22 1b 00 00 ; src/tools.0:141 @tl_trunc
+10d9: ba 15 00 00 00 ; src/tools.0:142
+10de: e8 de f3 ff ff ; src/tools.0:143 @copy
+10e3: 48 8d 68 ff ; src/tools.0:144
+; tl_read_finish: (vaddr 0x10e7)
+10e7: c6 45 00 00 ; src/tools.0:146
+10eb: 44 89 e7 ; src/tools.0:147
+10ee: e8 5e 03 00 00 ; src/tools.0:148 @tl_close
+10f3: 48 8d 05 bb 3f 71 00 ; src/tools.0:149 @tl_result
+10fa: e9 fc 02 00 00 ; src/tools.0:150 @tl_return
+; tl_write: (vaddr 0x10ff)
+10ff: e8 02 03 00 00 ; src/tools.0:153 @tl_parse_path
+1104: 85 c0 ; src/tools.0:154
+1106: 0f 84 bd 02 00 00 ; src/tools.0:155 @tl_bad_args
+110c: 48 89 ef ; src/tools.0:156
+110f: 48 8d 35 b7 1a 00 00 ; src/tools.0:157 @tl_key_content
+1116: e8 c0 fb ff ff ; src/tools.0:158 @get
+111b: 48 85 c0 ; src/tools.0:159
+111e: 0f 84 a5 02 00 00 ; src/tools.0:160 @tl_bad_args
+1124: 48 89 c7 ; src/tools.0:161
+1127: 48 8d 35 87 3f 61 00 ; src/tools.0:162 @tl_content
+112e: ba 00 00 10 00 ; src/tools.0:163
+1133: e8 a1 f9 ff ff ; src/tools.0:164 @decode
+1138: 48 85 c0 ; src/tools.0:165
+113b: 0f 84 88 02 00 00 ; src/tools.0:166 @tl_bad_args
+1141: 48 89 c7 ; src/tools.0:167
+1144: e8 55 f3 ff ff ; src/tools.0:168 @strlen
+1149: 49 89 c5 ; src/tools.0:169
+114c: e8 11 03 00 00 ; src/tools.0:170 @tl_open_write
+1151: 48 85 c0 ; src/tools.0:171
+1154: 0f 88 78 02 00 00 ; src/tools.0:172 @tl_open_error
+115a: 41 89 c4 ; src/tools.0:173
+115d: 89 c7 ; src/tools.0:174
+115f: 48 8d 35 4f 3f 61 00 ; src/tools.0:175 @tl_content
+1166: 4c 89 ea ; src/tools.0:176
+1169: e8 48 03 00 00 ; src/tools.0:177 @tl_write_all
+116e: 85 c0 ; src/tools.0:178
+1170: 0f 88 76 02 00 00 ; src/tools.0:179 @tl_write_error_close
+1176: e9 1d 02 00 00 ; src/tools.0:180 @tl_write_finish
+; tl_edit: (vaddr 0x117b)
+117b: e8 86 02 00 00 ; src/tools.0:183 @tl_parse_path
+1180: 85 c0 ; src/tools.0:184
+1182: 0f 84 41 02 00 00 ; src/tools.0:185 @tl_bad_args
+1188: 48 89 eb ; src/tools.0:186
+118b: 48 89 ef ; src/tools.0:187
+118e: 48 8d 35 40 1a 00 00 ; src/tools.0:188 @tl_key_edits
+1195: e8 41 fb ff ff ; src/tools.0:189 @get
+119a: 48 85 c0 ; src/tools.0:190
+119d: 74 71 ; src/tools.0:191 %tl_edit_fields
+119f: 80 38 5b ; src/tools.0:192
+11a2: 0f 85 06 02 00 00 ; src/tools.0:193 @tl_bad_edit
+11a8: 49 89 c5 ; src/tools.0:194
+11ab: 48 89 ef ; src/tools.0:195
+11ae: 48 8d 35 26 1a 00 00 ; src/tools.0:196 @tl_key_old
+11b5: e8 21 fb ff ff ; src/tools.0:197 @get
+11ba: 48 85 c0 ; src/tools.0:198
+11bd: 0f 85 eb 01 00 00 ; src/tools.0:199 @tl_bad_edit
+11c3: 48 89 ef ; src/tools.0:200
+11c6: 48 8d 35 16 1a 00 00 ; src/tools.0:201 @tl_key_new
+11cd: e8 09 fb ff ff ; src/tools.0:202 @get
+11d2: 48 85 c0 ; src/tools.0:203
+11d5: 0f 85 d3 01 00 00 ; src/tools.0:204 @tl_bad_edit
+11db: 4c 89 ef ; src/tools.0:205
+11de: 31 f6 ; src/tools.0:206
+11e0: e8 b5 fb ff ff ; src/tools.0:207 @item
+11e5: 48 85 c0 ; src/tools.0:208
+11e8: 0f 84 c0 01 00 00 ; src/tools.0:209 @tl_bad_edit
+11ee: 80 38 7b ; src/tools.0:210
+11f1: 0f 85 b7 01 00 00 ; src/tools.0:211 @tl_bad_edit
+11f7: 48 89 c3 ; src/tools.0:212
+11fa: 4c 89 ef ; src/tools.0:213
+11fd: be 01 00 00 00 ; src/tools.0:214
+1202: e8 93 fb ff ff ; src/tools.0:215 @item
+1207: 48 85 c0 ; src/tools.0:216
+120a: 0f 85 9e 01 00 00 ; src/tools.0:217 @tl_bad_edit
+; tl_edit_fields: (vaddr 0x1210)
+1210: 48 89 df ; src/tools.0:219
+1213: 48 8d 35 c1 19 00 00 ; src/tools.0:220 @tl_key_old
+121a: e8 bc fa ff ff ; src/tools.0:221 @get
+121f: 48 85 c0 ; src/tools.0:222
+1222: 0f 84 86 01 00 00 ; src/tools.0:223 @tl_bad_edit
+1228: 48 89 c7 ; src/tools.0:224
+122b: 48 8d 35 83 3e 71 00 ; src/tools.0:225 @tl_old
+1232: ba 00 00 10 00 ; src/tools.0:226
+1237: e8 9d f8 ff ff ; src/tools.0:227 @decode
+123c: 48 85 c0 ; src/tools.0:228
+123f: 0f 84 69 01 00 00 ; src/tools.0:229 @tl_bad_edit
+1245: 80 38 00 ; src/tools.0:230
+1248: 0f 84 60 01 00 00 ; src/tools.0:231 @tl_bad_edit
+124e: 48 89 c7 ; src/tools.0:232
+1251: e8 48 f2 ff ff ; src/tools.0:233 @strlen
+1256: 48 89 c5 ; src/tools.0:234
+1259: 48 89 df ; src/tools.0:235
+125c: 48 8d 35 80 19 00 00 ; src/tools.0:236 @tl_key_new
+1263: e8 73 fa ff ff ; src/tools.0:237 @get
+1268: 48 85 c0 ; src/tools.0:238
+126b: 0f 84 3d 01 00 00 ; src/tools.0:239 @tl_bad_edit
+1271: 48 89 c7 ; src/tools.0:240
+1274: 48 8d 35 3a 3e 61 00 ; src/tools.0:241 @tl_content
+127b: ba 00 00 10 00 ; src/tools.0:242
+1280: e8 54 f8 ff ff ; src/tools.0:243 @decode
+1285: 48 85 c0 ; src/tools.0:244
+1288: 0f 84 20 01 00 00 ; src/tools.0:245 @tl_bad_edit
+128e: 48 89 c7 ; src/tools.0:246
+1291: e8 08 f2 ff ff ; src/tools.0:247 @strlen
+1296: 49 89 c6 ; src/tools.0:248
+1299: 31 f6 ; src/tools.0:249
+129b: 31 d2 ; src/tools.0:250
+129d: e8 9b 01 00 00 ; src/tools.0:251 @tl_open
+12a2: 48 85 c0 ; src/tools.0:252
+12a5: 0f 88 27 01 00 00 ; src/tools.0:253 @tl_open_error
+12ab: 41 89 c4 ; src/tools.0:254
+12ae: 45 31 ed ; src/tools.0:255
+; tl_edit_load: (vaddr 0x12b1)
+12b1: 31 c0 ; src/tools.0:257
+12b3: 44 89 e7 ; src/tools.0:258
+12b6: 48 8d 35 00 4e c1 00 ; src/tools.0:259 @tl_file
+12bd: 4c 01 ee ; src/tools.0:260
+12c0: ba 01 00 10 00 ; src/tools.0:261
+12c5: 4c 29 ea ; src/tools.0:262
+12c8: 0f 05 ; src/tools.0:263
+12ca: 83 f8 fc ; src/tools.0:264
+12cd: 74 e2 ; src/tools.0:265 %tl_edit_load
+12cf: 48 85 c0 ; src/tools.0:266
+12d2: 0f 88 03 01 00 00 ; src/tools.0:267 @tl_read_error_close
+12d8: 74 20 ; src/tools.0:268 %tl_edit_loaded
+12da: 49 01 c5 ; src/tools.0:269
+12dd: 49 81 fd 00 00 10 00 ; src/tools.0:270
+12e4: 76 cb ; src/tools.0:271 %tl_edit_load
+12e6: 44 89 e7 ; src/tools.0:272
+12e9: e8 63 01 00 00 ; src/tools.0:273 @tl_close
+12ee: 48 8d 05 3e 1a 00 00 ; src/tools.0:274 @tl_err_size
+12f5: e9 01 01 00 00 ; src/tools.0:275 @tl_return
+; tl_edit_loaded: (vaddr 0x12fa)
+12fa: 44 89 e7 ; src/tools.0:277
+12fd: e8 4f 01 00 00 ; src/tools.0:278 @tl_close
+1302: 48 8d 3d b4 4d c1 00 ; src/tools.0:279 @tl_file
+1309: 4c 89 ee ; src/tools.0:280
+130c: 48 8d 15 a2 3d 71 00 ; src/tools.0:281 @tl_old
+1313: 89 e9 ; src/tools.0:282
+1315: e8 c1 01 00 00 ; src/tools.0:283 @tl_find
+131a: 48 85 c0 ; src/tools.0:284
+131d: 0f 84 94 00 00 00 ; src/tools.0:285 @tl_edit_missing
+1323: 48 83 f8 ff ; src/tools.0:286
+1327: 0f 84 93 00 00 00 ; src/tools.0:287 @tl_edit_multiple
+132d: 49 89 c7 ; src/tools.0:288
+1330: 48 8d 0d 86 4d c1 00 ; src/tools.0:289 @tl_file
+1337: 49 29 cf ; src/tools.0:290
+133a: 4c 89 eb ; src/tools.0:291
+133d: 4c 29 fb ; src/tools.0:292
+1340: 48 29 eb ; src/tools.0:293
+1343: 48 01 c5 ; src/tools.0:294
+1346: e8 0e 01 00 00 ; src/tools.0:295 @tl_open_existing
+134b: 48 85 c0 ; src/tools.0:296
+134e: 0f 88 7e 00 00 00 ; src/tools.0:297 @tl_open_error
+1354: 41 89 c4 ; src/tools.0:298
+1357: 89 c7 ; src/tools.0:299
+1359: 48 8d 35 5d 4d c1 00 ; src/tools.0:300 @tl_file
+1360: 4c 89 fa ; src/tools.0:301
+1363: e8 4e 01 00 00 ; src/tools.0:302 @tl_write_all
+1368: 85 c0 ; src/tools.0:303
+136a: 0f 88 7c 00 00 00 ; src/tools.0:304 @tl_write_error_close
+1370: 44 89 e7 ; src/tools.0:305
+1373: 48 8d 35 3b 3d 61 00 ; src/tools.0:306 @tl_content
+137a: 4c 89 f2 ; src/tools.0:307
+137d: e8 34 01 00 00 ; src/tools.0:308 @tl_write_all
+1382: 85 c0 ; src/tools.0:309
+1384: 78 66 ; src/tools.0:310 %tl_write_error_close
+1386: 44 89 e7 ; src/tools.0:311
+1389: 48 89 ee ; src/tools.0:312
+138c: 48 89 da ; src/tools.0:313
+138f: e8 22 01 00 00 ; src/tools.0:314 @tl_write_all
+1394: 85 c0 ; src/tools.0:315
+1396: 78 54 ; src/tools.0:316 %tl_write_error_close
+; tl_write_finish: (vaddr 0x1398)
+1398: 44 89 e7 ; src/tools.0:318
+139b: e8 b1 00 00 00 ; src/tools.0:319 @tl_close
+13a0: 48 85 c0 ; src/tools.0:320
+13a3: 78 4f ; src/tools.0:321 %tl_write_error
+13a5: 48 8d 05 64 18 00 00 ; src/tools.0:322 @tl_ok
+13ac: eb 4d ; src/tools.0:323 %tl_return
+; tl_bad_edit: (vaddr 0x13ae)
+13ae: 48 8d 05 a6 18 00 00 ; src/tools.0:326 @tl_err_edit
+13b5: eb 44 ; src/tools.0:327 %tl_return
+; tl_edit_missing: (vaddr 0x13b7)
+13b7: 48 8d 05 e5 18 00 00 ; src/tools.0:329 @tl_err_missing
+13be: eb 3b ; src/tools.0:330 %tl_return
+; tl_edit_multiple: (vaddr 0x13c0)
+13c0: 48 8d 05 f5 18 00 00 ; src/tools.0:332 @tl_err_multiple
+13c7: eb 32 ; src/tools.0:333 %tl_return
+; tl_bad_args: (vaddr 0x13c9)
+13c9: 48 8d 05 57 18 00 00 ; src/tools.0:335 @tl_err_args
+13d0: eb 29 ; src/tools.0:336 %tl_return
+; tl_open_error: (vaddr 0x13d2)
+13d2: 48 8d 05 08 19 00 00 ; src/tools.0:338 @tl_err_open
+13d9: eb 20 ; src/tools.0:339 %tl_return
+; tl_read_error_close: (vaddr 0x13db)
+13db: 44 89 e7 ; src/tools.0:341
+13de: e8 6e 00 00 00 ; src/tools.0:342 @tl_close
+13e3: 48 8d 05 12 19 00 00 ; src/tools.0:343 @tl_err_read
+13ea: eb 0f ; src/tools.0:344 %tl_return
+; tl_write_error_close: (vaddr 0x13ec)
+13ec: 44 89 e7 ; src/tools.0:346
+13ef: e8 5d 00 00 00 ; src/tools.0:347 @tl_close
+; tl_write_error: (vaddr 0x13f4)
+13f4: 48 8d 05 1c 19 00 00 ; src/tools.0:349 @tl_err_write
+; tl_return: (vaddr 0x13fb)
+13fb: 41 5f ; src/tools.0:351
+13fd: 41 5e ; src/tools.0:352
+13ff: 41 5d ; src/tools.0:353
+1401: 41 5c ; src/tools.0:354
+1403: 5d ; src/tools.0:355
+1404: 5b ; src/tools.0:356
+1405: c3 ; src/tools.0:357
+; tl_parse_path: (vaddr 0x1406)
+1406: 48 89 ef ; src/tools.0:361
+1409: 48 8d 35 ab 17 00 00 ; src/tools.0:362 @tl_key_path
+1410: e8 c6 f8 ff ff ; src/tools.0:363 @get
+1415: 48 85 c0 ; src/tools.0:364
+1418: 74 22 ; src/tools.0:365 %tl_parse_path_ret
+141a: 48 89 c7 ; src/tools.0:366
+141d: 48 8d 35 91 2c 61 00 ; src/tools.0:367 @tl_path
+1424: ba 00 10 00 00 ; src/tools.0:368
+1429: e8 ab f6 ff ff ; src/tools.0:369 @decode
+142e: 48 85 c0 ; src/tools.0:370
+1431: 74 09 ; src/tools.0:371 %tl_parse_path_ret
+1433: 80 38 00 ; src/tools.0:372
+1436: 0f 95 c0 ; src/tools.0:373
+1439: 0f b6 c0 ; src/tools.0:374
+; tl_parse_path_ret: (vaddr 0x143c)
+143c: c3 ; src/tools.0:376
+; tl_open: (vaddr 0x143d)
+143d: 48 8d 3d 71 2c 61 00 ; src/tools.0:380 @tl_path
+; tl_open_retry: (vaddr 0x1444)
+1444: b8 02 00 00 00 ; src/tools.0:382
+1449: 0f 05 ; src/tools.0:383
+144b: 83 f8 fc ; src/tools.0:384
+144e: 74 f4 ; src/tools.0:385 %tl_open_retry
+1450: c3 ; src/tools.0:386
+; tl_close: (vaddr 0x1451)
+1451: b8 03 00 00 00 ; src/tools.0:389
+1456: 0f 05 ; src/tools.0:390
+1458: c3 ; src/tools.0:391
+; tl_open_existing: (vaddr 0x1459)
+1459: be 01 02 00 00 ; src/tools.0:394
+145e: 31 d2 ; src/tools.0:395
+1460: eb db ; src/tools.0:396 %tl_open
+; tl_open_write: (vaddr 0x1462)
+1462: e8 0d 00 00 00 ; src/tools.0:399 @tl_open_create
+1467: 83 f8 fe ; src/tools.0:400
+146a: 75 07 ; src/tools.0:401 %tl_open_write_ret
+146c: e8 0f 00 00 00 ; src/tools.0:402 @tl_mkdir_parents
+1471: eb 01 ; src/tools.0:403 %tl_open_create
+; tl_open_write_ret: (vaddr 0x1473)
+1473: c3 ; src/tools.0:405
+; tl_open_create: (vaddr 0x1474)
+1474: be 41 02 00 00 ; src/tools.0:408
+1479: ba a4 01 00 00 ; src/tools.0:409
+147e: eb bd ; src/tools.0:410 %tl_open
+; tl_mkdir_parents: (vaddr 0x1480)
+1480: 48 8d 3d 2e 2c 61 00 ; src/tools.0:413 @tl_path
+1487: 4c 8d 47 01 ; src/tools.0:414
+148b: be ff 01 00 00 ; src/tools.0:415
+; tl_mkdir_scan: (vaddr 0x1490)
+1490: 41 80 38 00 ; src/tools.0:417
+1494: 74 1f ; src/tools.0:418 %tl_mkdir_done
+1496: 41 80 38 2f ; src/tools.0:419
+149a: 75 14 ; src/tools.0:420 %tl_mkdir_next
+149c: 41 c6 00 00 ; src/tools.0:421
+; tl_mkdir_retry: (vaddr 0x14a0)
+14a0: b8 53 00 00 00 ; src/tools.0:423
+14a5: 0f 05 ; src/tools.0:424
+14a7: 83 f8 fc ; src/tools.0:425
+14aa: 74 f4 ; src/tools.0:426 %tl_mkdir_retry
+14ac: 41 c6 00 2f ; src/tools.0:427
+; tl_mkdir_next: (vaddr 0x14b0)
+14b0: 49 ff c0 ; src/tools.0:429
+14b3: eb db ; src/tools.0:430 %tl_mkdir_scan
+; tl_mkdir_done: (vaddr 0x14b5)
+14b5: c3 ; src/tools.0:432
+; tl_write_all: (vaddr 0x14b6)
+14b6: 48 85 d2 ; src/tools.0:436
+14b9: 74 19 ; src/tools.0:437 %tl_write_all_ok
+14bb: b8 01 00 00 00 ; src/tools.0:438
+14c0: 0f 05 ; src/tools.0:439
+14c2: 83 f8 fc ; src/tools.0:440
+14c5: 74 ef ; src/tools.0:441 %tl_write_all
+14c7: 48 85 c0 ; src/tools.0:442
+14ca: 7e 0b ; src/tools.0:443 %tl_write_all_fail
+14cc: 48 01 c6 ; src/tools.0:444
+14cf: 48 29 c2 ; src/tools.0:445
+14d2: eb e2 ; src/tools.0:446 %tl_write_all
+; tl_write_all_ok: (vaddr 0x14d4)
+14d4: 31 c0 ; src/tools.0:448
+14d6: c3 ; src/tools.0:449
+; tl_write_all_fail: (vaddr 0x14d7)
+14d7: 83 c8 ff ; src/tools.0:451
+14da: c3 ; src/tools.0:452
+; tl_find: (vaddr 0x14db)
+14db: 53 ; src/tools.0:457
+14dc: 48 8d 1d d2 3b 81 00 ; src/tools.0:458 @tl_prefix
+14e3: c7 03 00 00 00 00 ; src/tools.0:459
+14e9: 31 c0 ; src/tools.0:460
+14eb: 41 b8 01 00 00 00 ; src/tools.0:461
+; tl_prefix_loop: (vaddr 0x14f1)
+14f1: 41 39 c8 ; src/tools.0:463
+14f4: 73 1f ; src/tools.0:464 %tl_find_start
+14f6: 46 8a 0c 02 ; src/tools.0:465
+; tl_prefix_compare: (vaddr 0x14fa)
+14fa: 44 3a 0c 02 ; src/tools.0:467
+14fe: 74 0a ; src/tools.0:468 %tl_prefix_extend
+1500: 85 c0 ; src/tools.0:469
+1502: 74 08 ; src/tools.0:470 %tl_prefix_store
+1504: 8b 44 83 fc ; src/tools.0:471
+1508: eb f0 ; src/tools.0:472 %tl_prefix_compare
+; tl_prefix_extend: (vaddr 0x150a)
+150a: ff c0 ; src/tools.0:474
+; tl_prefix_store: (vaddr 0x150c)
+150c: 42 89 04 83 ; src/tools.0:476
+1510: 41 ff c0 ; src/tools.0:477
+1513: eb dc ; src/tools.0:478 %tl_prefix_loop
+; tl_find_start: (vaddr 0x1515)
+1515: 45 31 c0 ; src/tools.0:480
+1518: 45 31 d2 ; src/tools.0:481
+151b: 31 c0 ; src/tools.0:482
+; tl_find_loop: (vaddr 0x151d)
+151d: 49 39 f0 ; src/tools.0:484
+1520: 73 37 ; src/tools.0:485 %tl_find_done
+1522: 46 8a 0c 07 ; src/tools.0:486
+; tl_find_compare: (vaddr 0x1526)
+1526: 44 3a 0c 02 ; src/tools.0:488
+152a: 74 0a ; src/tools.0:489 %tl_find_extend
+152c: 85 c0 ; src/tools.0:490
+152e: 74 20 ; src/tools.0:491 %tl_find_next
+1530: 8b 44 83 fc ; src/tools.0:492
+1534: eb f0 ; src/tools.0:493 %tl_find_compare
+; tl_find_extend: (vaddr 0x1536)
+1536: ff c0 ; src/tools.0:495
+1538: 39 c8 ; src/tools.0:496
+153a: 75 14 ; src/tools.0:497 %tl_find_next
+153c: 4d 85 d2 ; src/tools.0:498
+153f: 75 14 ; src/tools.0:499 %tl_find_many
+1541: 45 8d 58 01 ; src/tools.0:500
+1545: 41 29 cb ; src/tools.0:501
+1548: 4e 8d 14 1f ; src/tools.0:502
+154c: 8b 44 83 fc ; src/tools.0:503
+; tl_find_next: (vaddr 0x1550)
+1550: 41 ff c0 ; src/tools.0:505
+1553: eb c8 ; src/tools.0:506 %tl_find_loop
+; tl_find_many: (vaddr 0x1555)
+1555: 49 83 ca ff ; src/tools.0:508
+; tl_find_done: (vaddr 0x1559)
+1559: 4c 89 d0 ; src/tools.0:510
+155c: 5b ; src/tools.0:511
+155d: c3 ; src/tools.0:512
+; post: (vaddr 0x155e)
+155e: 55 ; src/transport.0:3
+155f: 48 89 e5 ; src/transport.0:4
+1562: 41 54 ; src/transport.0:5
+1564: 41 55 ; src/transport.0:6
+1566: 41 56 ; src/transport.0:7
+1568: 49 89 fc ; src/transport.0:8
+156b: 49 89 f6 ; src/transport.0:9
+156e: e8 f3 03 00 00 ; src/transport.0:10 @tr_memfd
+1573: 85 c0 ; src/transport.0:11
+1575: 0f 88 12 01 00 00 ; src/transport.0:12 @tr_post_early
+157b: 41 89 c5 ; src/transport.0:13
+157e: 4c 89 f7 ; src/transport.0:14
+1581: e8 18 ef ff ff ; src/transport.0:15 @strlen
+1586: 4c 89 f6 ; src/transport.0:16
+1589: 48 89 c2 ; src/transport.0:17
+158c: 44 89 ef ; src/transport.0:18
+158f: e8 1a 04 00 00 ; src/transport.0:19 @tr_write
+1594: 85 c0 ; src/transport.0:20
+1596: 0f 85 e9 00 00 00 ; src/transport.0:21 @tr_post_bad_body
+159c: 44 89 ef ; src/transport.0:22
+159f: e8 fe 03 00 00 ; src/transport.0:23 @tr_rewind
+15a4: 85 c0 ; src/transport.0:24
+15a6: 0f 85 d9 00 00 00 ; src/transport.0:25 @tr_post_bad_body
+15ac: e8 c7 01 00 00 ; src/transport.0:26 @tr_auth
+15b1: 41 89 c6 ; src/transport.0:27
+15b4: 6a 00 ; src/transport.0:29
+15b6: 41 54 ; src/transport.0:30
+15b8: 48 8d 05 8d 18 00 00 ; src/transport.0:31 @tr_arg_end
+15bf: 50 ; src/transport.0:32
+15c0: 48 8d 05 49 18 00 00 ; src/transport.0:33 @tr_data_value
+15c7: 50 ; src/transport.0:34
+15c8: 48 8d 05 33 18 00 00 ; src/transport.0:35 @tr_data_arg
+15cf: 50 ; src/transport.0:36
+15d0: 48 8d 05 45 18 00 00 ; src/transport.0:37 @tr_json_header
+15d7: 50 ; src/transport.0:38
+15d8: 48 8d 05 34 18 00 00 ; src/transport.0:39 @tr_header_arg
+15df: 50 ; src/transport.0:40
+15e0: 45 85 f6 ; src/transport.0:41
+15e3: 78 10 ; src/transport.0:42 %tr_post_common
+15e5: 48 8d 05 4f 18 00 00 ; src/transport.0:43 @tr_auth_header
+15ec: 50 ; src/transport.0:44
+15ed: 48 8d 05 1f 18 00 00 ; src/transport.0:45 @tr_header_arg
+15f4: 50 ; src/transport.0:46
+; tr_post_common: (vaddr 0x15f5)
+15f5: 48 8d 05 02 18 00 00 ; src/transport.0:48 @tr_curl_secs
+15fc: 50 ; src/transport.0:49
+15fd: 48 8d 05 ef 17 00 00 ; src/transport.0:50 @tr_max_time
+1604: 50 ; src/transport.0:51
+1605: 48 8d 05 e5 17 00 00 ; src/transport.0:52 @tr_all_hosts
+160c: 50 ; src/transport.0:53
+160d: 48 8d 05 d3 17 00 00 ; src/transport.0:54 @tr_no_proxy
+1614: 50 ; src/transport.0:55
+1615: 48 8d 05 bf 17 00 00 ; src/transport.0:56 @tr_protocols
+161c: 50 ; src/transport.0:57
+161d: 48 8d 05 af 17 00 00 ; src/transport.0:58 @tr_proto
+1624: 50 ; src/transport.0:59
+1625: 48 8d 05 9d 17 00 00 ; src/transport.0:60 @tr_globoff
+162c: 50 ; src/transport.0:61
+162d: 48 8d 05 9b 18 00 00 ; src/transport.0:62 @tr_fail_http
+1634: 50 ; src/transport.0:63
+1635: 48 8d 05 84 17 00 00 ; src/transport.0:64 @tr_silent
+163c: 50 ; src/transport.0:65
+163d: 48 8d 05 72 17 00 00 ; src/transport.0:66 @tr_disable
+1644: 50 ; src/transport.0:67
+1645: 48 8d 3d 5c 17 00 00 ; src/transport.0:68 @tr_curl
+164c: 57 ; src/transport.0:69
+164d: 48 89 e6 ; src/transport.0:70
+1650: 44 89 ea ; src/transport.0:71
+1653: 44 89 f1 ; src/transport.0:72
+1656: e8 7a 03 00 00 ; src/transport.0:73 @tr_run
+165b: 09 d0 ; src/transport.0:75
+165d: 41 89 c4 ; src/transport.0:76
+1660: 45 85 f6 ; src/transport.0:77
+1663: 78 08 ; src/transport.0:78 %tr_post_close_body
+1665: 44 89 f7 ; src/transport.0:79
+1668: e8 2d 03 00 00 ; src/transport.0:80 @tr_close
+; tr_post_close_body: (vaddr 0x166d)
+166d: 44 89 ef ; src/transport.0:82
+1670: e8 25 03 00 00 ; src/transport.0:83 @tr_close
+1675: 31 c0 ; src/transport.0:84
+1677: 45 85 e4 ; src/transport.0:85
+167a: 75 13 ; src/transport.0:86 %tr_post_done
+167c: 48 8d 05 3a 4a c1 00 ; src/transport.0:87 @tr_output
+1683: eb 0a ; src/transport.0:88 %tr_post_done
+; tr_post_bad_body: (vaddr 0x1685)
+1685: 44 89 ef ; src/transport.0:90
+1688: e8 0d 03 00 00 ; src/transport.0:91 @tr_close
+; tr_post_early: (vaddr 0x168d)
+168d: 31 c0 ; src/transport.0:93
+; tr_post_done: (vaddr 0x168f)
+168f: 48 8d 65 e8 ; src/transport.0:95
+1693: 41 5e ; src/transport.0:96
+1695: 41 5d ; src/transport.0:97
+1697: 41 5c ; src/transport.0:98
+1699: 5d ; src/transport.0:99
+169a: c3 ; src/transport.0:100
+; shell: (vaddr 0x169b)
+169b: 55 ; src/transport.0:103
+169c: 48 89 e5 ; src/transport.0:104
+169f: 41 54 ; src/transport.0:105
+16a1: 49 89 fc ; src/transport.0:106
+16a4: 48 83 ec 20 ; src/transport.0:107
+16a8: 89 f0 ; src/transport.0:108
+16aa: 85 c0 ; src/transport.0:109
+16ac: 75 05 ; src/transport.0:110 %tr_duration
+16ae: b8 1e 00 00 00 ; src/transport.0:111
+; tr_duration: (vaddr 0x16b3)
+16b3: 48 8d 4d f7 ; src/transport.0:113
+16b7: c6 01 00 ; src/transport.0:114
+16ba: 41 b8 0a 00 00 00 ; src/transport.0:115
+; tr_duration_digit: (vaddr 0x16c0)
+16c0: 31 d2 ; src/transport.0:117
+16c2: 41 f7 f0 ; src/transport.0:118
+16c5: 80 c2 30 ; src/transport.0:119
+16c8: 48 ff c9 ; src/transport.0:120
+16cb: 88 11 ; src/transport.0:121
+16cd: 85 c0 ; src/transport.0:122
+16cf: 75 ef ; src/transport.0:123 %tr_duration_digit
+16d1: 6a 00 ; src/transport.0:124
+16d3: 41 54 ; src/transport.0:125
+16d5: 48 8d 05 c9 16 00 00 ; src/transport.0:126 @tr_bash_c
+16dc: 50 ; src/transport.0:127
+16dd: 48 8d 05 8c 16 00 00 ; src/transport.0:128 @tr_bash
+16e4: 50 ; src/transport.0:129
+16e5: 51 ; src/transport.0:130
+16e6: 48 8d 05 5f 17 00 00 ; src/transport.0:131 @tr_arg_end
+16ed: 50 ; src/transport.0:132
+16ee: 48 8d 05 a0 16 00 00 ; src/transport.0:133 @tr_kill_after
+16f5: 50 ; src/transport.0:134
+16f6: 48 8d 3d 7d 16 00 00 ; src/transport.0:135 @tr_timeout
+16fd: 57 ; src/transport.0:136
+16fe: 48 89 e6 ; src/transport.0:137
+1701: ba ff ff ff ff ; src/transport.0:138
+1706: b9 ff ff ff ff ; src/transport.0:139
+170b: e8 c5 02 00 00 ; src/transport.0:140 @tr_run
+1710: 41 89 d4 ; src/transport.0:141
+1713: 85 c0 ; src/transport.0:142
+1715: 74 1a ; src/transport.0:143 %tr_shell_trunc
+1717: 48 8d 35 73 17 00 00 ; src/transport.0:144 @tr_shell_failed
+171e: 3d 00 7c 00 00 ; src/transport.0:145
+1723: 75 07 ; src/transport.0:146 %tr_shell_err_append
+1725: 48 8d 35 78 17 00 00 ; src/transport.0:147 @tr_shell_timeout
+; tr_shell_err_append: (vaddr 0x172c)
+172c: e8 20 00 00 00 ; src/transport.0:149 @tr_append
+; tr_shell_trunc: (vaddr 0x1731)
+1731: 45 85 e4 ; src/transport.0:151
+1734: 74 0c ; src/transport.0:152 %tr_shell_done
+1736: 48 8d 35 7d 17 00 00 ; src/transport.0:153 @tr_shell_truncated
+173d: e8 0f 00 00 00 ; src/transport.0:154 @tr_append
+; tr_shell_done: (vaddr 0x1742)
+1742: 48 8d 05 74 49 c1 00 ; src/transport.0:156 @tr_output
+1749: 48 8d 65 f8 ; src/transport.0:157
+174d: 41 5c ; src/transport.0:158
+174f: 5d ; src/transport.0:159
+1750: c3 ; src/transport.0:160
+; tr_append: (vaddr 0x1751)
+1751: 56 ; src/transport.0:164
+1752: 48 8d 3d 64 49 c1 00 ; src/transport.0:165 @tr_output
+1759: e8 40 ed ff ff ; src/transport.0:166 @strlen
+175e: 5e ; src/transport.0:167
+175f: 48 8d 3d 57 49 c1 00 ; src/transport.0:168 @tr_output
+1766: 48 01 c7 ; src/transport.0:169
+; tr_append_byte: (vaddr 0x1769)
+1769: 8a 06 ; src/transport.0:171
+176b: 88 07 ; src/transport.0:172
+176d: 48 ff c6 ; src/transport.0:173
+1770: 48 ff c7 ; src/transport.0:174
+1773: 84 c0 ; src/transport.0:175
+1775: 75 f2 ; src/transport.0:176 %tr_append_byte
+1777: c3 ; src/transport.0:177
+; tr_auth: (vaddr 0x1778)
+1778: 41 55 ; src/transport.0:182
+177a: 41 56 ; src/transport.0:183
+177c: 48 8d 3d cc 16 00 00 ; src/transport.0:184 @tr_base_env
+1783: e8 c3 00 00 00 ; src/transport.0:185 @tr_getenv
+1788: 48 85 c0 ; src/transport.0:186
+178b: 0f 84 b0 00 00 00 ; src/transport.0:187 @tr_auth_none
+1791: 48 89 c6 ; src/transport.0:188
+1794: 4c 89 e7 ; src/transport.0:189
+1797: e8 e3 00 00 00 ; src/transport.0:190 @tr_baseok
+179c: 85 c0 ; src/transport.0:191
+179e: 0f 84 9d 00 00 00 ; src/transport.0:192 @tr_auth_none
+17a4: 48 8d 3d b5 16 00 00 ; src/transport.0:193 @tr_key_env
+17ab: e8 9b 00 00 00 ; src/transport.0:194 @tr_getenv
+17b0: 48 85 c0 ; src/transport.0:195
+17b3: 0f 84 88 00 00 00 ; src/transport.0:196 @tr_auth_none
+17b9: 49 89 c6 ; src/transport.0:197
+17bc: 48 89 c1 ; src/transport.0:198
+; tr_key_scan: (vaddr 0x17bf)
+17bf: 0f b6 11 ; src/transport.0:200
+17c2: 84 d2 ; src/transport.0:201
+17c4: 74 0f ; src/transport.0:202 %tr_key_end
+17c6: 80 fa 21 ; src/transport.0:203
+17c9: 72 76 ; src/transport.0:204 %tr_auth_none
+17cb: 80 fa 7e ; src/transport.0:205
+17ce: 77 71 ; src/transport.0:206 %tr_auth_none
+17d0: 48 ff c1 ; src/transport.0:207
+17d3: eb ea ; src/transport.0:208 %tr_key_scan
+; tr_key_end: (vaddr 0x17d5)
+17d5: 4c 29 f1 ; src/transport.0:210
+17d8: 74 67 ; src/transport.0:211 %tr_auth_none
+17da: 51 ; src/transport.0:212
+17db: e8 86 01 00 00 ; src/transport.0:213 @tr_memfd
+17e0: 59 ; src/transport.0:214
+17e1: 85 c0 ; src/transport.0:215
+17e3: 78 5c ; src/transport.0:216 %tr_auth_none
+17e5: 41 89 c5 ; src/transport.0:217
+17e8: 51 ; src/transport.0:218
+17e9: 89 c7 ; src/transport.0:219
+17eb: 48 8d 35 86 16 00 00 ; src/transport.0:220 @tr_bearer
+17f2: ba 16 00 00 00 ; src/transport.0:221
+17f7: e8 b2 01 00 00 ; src/transport.0:222 @tr_write
+17fc: 5a ; src/transport.0:223
+17fd: 85 c0 ; src/transport.0:224
+17ff: 75 38 ; src/transport.0:225 %tr_auth_bad
+1801: 44 89 ef ; src/transport.0:226
+1804: 4c 89 f6 ; src/transport.0:227
+1807: e8 a2 01 00 00 ; src/transport.0:228 @tr_write
+180c: 85 c0 ; src/transport.0:229
+180e: 75 29 ; src/transport.0:230 %tr_auth_bad
+1810: 44 89 ef ; src/transport.0:231
+1813: 48 8d 35 75 16 00 00 ; src/transport.0:232 @tr_linefeed
+181a: ba 01 00 00 00 ; src/transport.0:233
+181f: e8 8a 01 00 00 ; src/transport.0:234 @tr_write
+1824: 85 c0 ; src/transport.0:235
+1826: 75 11 ; src/transport.0:236 %tr_auth_bad
+1828: 44 89 ef ; src/transport.0:237
+182b: e8 72 01 00 00 ; src/transport.0:238 @tr_rewind
+1830: 85 c0 ; src/transport.0:239
+1832: 75 05 ; src/transport.0:240 %tr_auth_bad
+1834: 44 89 e8 ; src/transport.0:241
+1837: eb 0d ; src/transport.0:242 %tr_auth_done
+; tr_auth_bad: (vaddr 0x1839)
+1839: 44 89 ef ; src/transport.0:244
+183c: e8 59 01 00 00 ; src/transport.0:245 @tr_close
+; tr_auth_none: (vaddr 0x1841)
+1841: b8 ff ff ff ff ; src/transport.0:247
+; tr_auth_done: (vaddr 0x1846)
+1846: 41 5e ; src/transport.0:249
+1848: 41 5d ; src/transport.0:250
+184a: c3 ; src/transport.0:251
+; tr_getenv: (vaddr 0x184b)
+184b: 4c 8b 05 ae 17 00 00 ; src/transport.0:255 @envp
+1852: 4d 85 c0 ; src/transport.0:256
+1855: 74 25 ; src/transport.0:257 %tr_env_none
+; tr_env_next: (vaddr 0x1857)
+1857: 49 8b 30 ; src/transport.0:259
+185a: 48 85 f6 ; src/transport.0:260
+185d: 74 1d ; src/transport.0:261 %tr_env_none
+185f: 49 83 c0 08 ; src/transport.0:262
+1863: 48 89 f9 ; src/transport.0:263
+; tr_env_compare: (vaddr 0x1866)
+1866: 8a 01 ; src/transport.0:265
+1868: 84 c0 ; src/transport.0:266
+186a: 74 0c ; src/transport.0:267 %tr_env_found
+186c: 3a 06 ; src/transport.0:268
+186e: 75 e7 ; src/transport.0:269 %tr_env_next
+1870: 48 ff c1 ; src/transport.0:270
+1873: 48 ff c6 ; src/transport.0:271
+1876: eb ee ; src/transport.0:272 %tr_env_compare
+; tr_env_found: (vaddr 0x1878)
+1878: 48 89 f0 ; src/transport.0:274
+187b: c3 ; src/transport.0:275
+; tr_env_none: (vaddr 0x187c)
+187c: 31 c0 ; src/transport.0:277
+187e: c3 ; src/transport.0:278
+; tr_baseok: (vaddr 0x187f)
+187f: 31 c0 ; src/transport.0:284
+1881: 80 3e 68 ; src/transport.0:285
+1884: 0f 85 db 00 00 00 ; src/transport.0:286 @tr_base_return
+188a: 80 7e 01 74 ; src/transport.0:287
+188e: 0f 85 d1 00 00 00 ; src/transport.0:288 @tr_base_return
+1894: 80 7e 02 74 ; src/transport.0:289
+1898: 0f 85 c7 00 00 00 ; src/transport.0:290 @tr_base_return
+189e: 80 7e 03 70 ; src/transport.0:291
+18a2: 0f 85 bd 00 00 00 ; src/transport.0:292 @tr_base_return
+18a8: 48 8d 4e 04 ; src/transport.0:293
+18ac: 80 39 73 ; src/transport.0:294
+18af: 75 03 ; src/transport.0:295 %tr_base_colon
+18b1: 48 ff c1 ; src/transport.0:296
+; tr_base_colon: (vaddr 0x18b4)
+18b4: 80 39 3a ; src/transport.0:298
+18b7: 0f 85 a8 00 00 00 ; src/transport.0:299 @tr_base_return
+18bd: 80 79 01 2f ; src/transport.0:300
+18c1: 0f 85 9e 00 00 00 ; src/transport.0:301 @tr_base_return
+18c7: 80 79 02 2f ; src/transport.0:302
+18cb: 0f 85 94 00 00 00 ; src/transport.0:303 @tr_base_return
+18d1: 48 83 c1 03 ; src/transport.0:304
+18d5: 80 39 00 ; src/transport.0:305
+18d8: 0f 84 87 00 00 00 ; src/transport.0:306 @tr_base_return
+18de: 80 39 2f ; src/transport.0:307
+18e1: 0f 84 7e 00 00 00 ; src/transport.0:308 @tr_base_return
+18e7: 45 31 c9 ; src/transport.0:310
+; tr_base_compare: (vaddr 0x18ea)
+18ea: 8a 16 ; src/transport.0:312
+18ec: 84 d2 ; src/transport.0:313
+18ee: 74 45 ; src/transport.0:314 %tr_base_boundary
+18f0: 3a 17 ; src/transport.0:315
+18f2: 75 71 ; src/transport.0:316 %tr_base_return
+18f4: 80 fa 21 ; src/transport.0:317
+18f7: 72 6c ; src/transport.0:318 %tr_base_return
+18f9: 80 fa 7e ; src/transport.0:319
+18fc: 77 67 ; src/transport.0:320 %tr_base_return
+18fe: 80 fa 3f ; src/transport.0:321
+1901: 74 62 ; src/transport.0:322 %tr_base_return
+1903: 80 fa 23 ; src/transport.0:323
+1906: 74 5d ; src/transport.0:324 %tr_base_return
+1908: 80 fa 5c ; src/transport.0:325
+190b: 74 58 ; src/transport.0:326 %tr_base_return
+190d: 48 39 ce ; src/transport.0:327
+1910: 72 18 ; src/transport.0:328 %tr_base_advance
+1912: 80 fa 2f ; src/transport.0:329
+1915: 75 09 ; src/transport.0:330 %tr_base_auth_char
+1917: 48 c7 c1 ff ff ff ff ; src/transport.0:331
+191e: eb 0a ; src/transport.0:332 %tr_base_advance
+; tr_base_auth_char: (vaddr 0x1920)
+1920: 80 fa 40 ; src/transport.0:334
+1923: 74 40 ; src/transport.0:335 %tr_base_return
+1925: 80 fa 25 ; src/transport.0:336
+1928: 74 3b ; src/transport.0:337 %tr_base_return
+; tr_base_advance: (vaddr 0x192a)
+192a: 41 88 d1 ; src/transport.0:339
+192d: 48 ff c6 ; src/transport.0:340
+1930: 48 ff c7 ; src/transport.0:341
+1933: eb b5 ; src/transport.0:342 %tr_base_compare
+; tr_base_boundary: (vaddr 0x1935)
+1935: 8a 17 ; src/transport.0:344
+1937: 84 d2 ; src/transport.0:345
+1939: 74 25 ; src/transport.0:346 %tr_base_ok
+193b: 41 80 f9 2f ; src/transport.0:347
+193f: 74 05 ; src/transport.0:348 %tr_base_url_scan
+1941: 80 fa 2f ; src/transport.0:349
+1944: 75 1f ; src/transport.0:350 %tr_base_return
+; tr_base_url_scan: (vaddr 0x1946)
+1946: 8a 17 ; src/transport.0:352
+1948: 84 d2 ; src/transport.0:353
+194a: 74 14 ; src/transport.0:354 %tr_base_ok
+194c: 80 fa 21 ; src/transport.0:355
+194f: 72 14 ; src/transport.0:356 %tr_base_return
+1951: 80 fa 7e ; src/transport.0:357
+1954: 77 0f ; src/transport.0:358 %tr_base_return
+1956: 80 fa 5c ; src/transport.0:359
+1959: 74 0a ; src/transport.0:360 %tr_base_return
+195b: 48 ff c7 ; src/transport.0:361
+195e: eb e6 ; src/transport.0:362 %tr_base_url_scan
+; tr_base_ok: (vaddr 0x1960)
+1960: b8 01 00 00 00 ; src/transport.0:364
+; tr_base_return: (vaddr 0x1965)
+1965: c3 ; src/transport.0:366
+; tr_memfd: (vaddr 0x1966)
+1966: 48 8d 3d 03 15 00 00 ; src/transport.0:370 @tr_mem_name
+196d: be 01 00 00 00 ; src/transport.0:371
+1972: b8 3f 01 00 00 ; src/transport.0:372
+1977: 0f 05 ; src/transport.0:373
+1979: 85 c0 ; src/transport.0:374
+197b: 78 1c ; src/transport.0:375 %tr_memfd_done
+197d: 50 ; src/transport.0:376
+197e: 89 c7 ; src/transport.0:377
+1980: be 06 04 00 00 ; src/transport.0:378
+1985: ba 0a 00 00 00 ; src/transport.0:379
+198a: b8 48 00 00 00 ; src/transport.0:380
+198f: 0f 05 ; src/transport.0:381
+1991: 5f ; src/transport.0:382
+1992: 50 ; src/transport.0:383
+1993: e8 02 00 00 00 ; src/transport.0:384 @tr_close
+1998: 58 ; src/transport.0:385
+; tr_memfd_done: (vaddr 0x1999)
+1999: c3 ; src/transport.0:387
+; tr_close: (vaddr 0x199a)
+199a: b8 03 00 00 00 ; src/transport.0:389
+199f: 0f 05 ; src/transport.0:390
+19a1: c3 ; src/transport.0:391
+; tr_rewind: (vaddr 0x19a2)
+19a2: 31 f6 ; src/transport.0:393
+19a4: 31 d2 ; src/transport.0:394
+19a6: b8 08 00 00 00 ; src/transport.0:395
+19ab: 0f 05 ; src/transport.0:396
+19ad: c3 ; src/transport.0:397
+; tr_write: (vaddr 0x19ae)
+19ae: 48 85 d2 ; src/transport.0:399
+19b1: 74 1f ; src/transport.0:400 %tr_write_done
+19b3: b8 01 00 00 00 ; src/transport.0:401
+19b8: 0f 05 ; src/transport.0:402
+19ba: 48 85 c0 ; src/transport.0:403
+19bd: 7e 08 ; src/transport.0:404 %tr_write_check
+19bf: 48 01 c6 ; src/transport.0:405
+19c2: 48 29 c2 ; src/transport.0:406
+19c5: eb e7 ; src/transport.0:407 %tr_write
+; tr_write_check: (vaddr 0x19c7)
+19c7: 83 f8 fc ; src/transport.0:409
+19ca: 74 e2 ; src/transport.0:410 %tr_write
+19cc: b8 ff ff ff ff ; src/transport.0:411
+19d1: c3 ; src/transport.0:412
+; tr_write_done: (vaddr 0x19d2)
+19d2: 31 c0 ; src/transport.0:414
+19d4: c3 ; src/transport.0:415
+; tr_run: (vaddr 0x19d5)
+19d5: 55 ; src/transport.0:421
+19d6: 48 89 e5 ; src/transport.0:422
+19d9: 53 ; src/transport.0:423
+19da: 41 54 ; src/transport.0:424
+19dc: 41 55 ; src/transport.0:425
+19de: 41 56 ; src/transport.0:426
+19e0: 41 57 ; src/transport.0:427
+19e2: 48 83 ec 38 ; src/transport.0:428
+19e6: 48 89 7d d0 ; src/transport.0:429
+19ea: 48 89 75 c8 ; src/transport.0:430
+19ee: 89 55 c4 ; src/transport.0:431
+19f1: 89 4d c0 ; src/transport.0:432
+19f4: 48 8d 7d b8 ; src/transport.0:433
+19f8: be 00 00 08 00 ; src/transport.0:434
+19fd: b8 25 01 00 00 ; src/transport.0:435
+1a02: 0f 05 ; src/transport.0:436
+1a04: 48 85 c0 ; src/transport.0:437
+1a07: 0f 88 51 01 00 00 ; src/transport.0:438 @tr_run_early
+1a0d: 8b 7d b8 ; src/transport.0:439
+1a10: be 04 00 00 00 ; src/transport.0:440
+1a15: ba 00 08 00 00 ; src/transport.0:441
+1a1a: b8 48 00 00 00 ; src/transport.0:442
+1a1f: 0f 05 ; src/transport.0:443
+1a21: 85 c0 ; src/transport.0:444
+1a23: 0f 88 25 01 00 00 ; src/transport.0:445 @tr_run_close_both
+1a29: b8 39 00 00 00 ; src/transport.0:446
+1a2e: 0f 05 ; src/transport.0:447
+1a30: 85 c0 ; src/transport.0:448
+1a32: 0f 88 16 01 00 00 ; src/transport.0:449 @tr_run_close_both
+1a38: 0f 84 40 01 00 00 ; src/transport.0:450 @tr_child
+1a3e: 41 89 c4 ; src/transport.0:451
+1a41: 8b 7d bc ; src/transport.0:452
+1a44: e8 51 ff ff ff ; src/transport.0:453 @tr_close
+1a49: 48 8d 1d 6d 46 c1 00 ; src/transport.0:454 @tr_output
+1a50: 45 31 ed ; src/transport.0:455
+1a53: 45 31 f6 ; src/transport.0:456
+1a56: 45 31 ff ; src/transport.0:457
+1a59: 8b 45 b8 ; src/transport.0:458
+1a5c: 89 45 a8 ; src/transport.0:459
+1a5f: c7 45 ac 01 00 00 00 ; src/transport.0:460
+; tr_read_loop: (vaddr 0x1a66)
+1a66: 45 85 ed ; src/transport.0:462
+1a69: 75 22 ; src/transport.0:463 %tr_pipe_read
+1a6b: 44 89 e7 ; src/transport.0:464
+1a6e: 48 8d 75 b4 ; src/transport.0:465
+1a72: ba 01 00 00 00 ; src/transport.0:466
+1a77: 45 31 d2 ; src/transport.0:467
+1a7a: b8 3d 00 00 00 ; src/transport.0:468
+1a7f: 0f 05 ; src/transport.0:469
+1a81: 85 c0 ; src/transport.0:470
+1a83: 78 58 ; src/transport.0:471 %tr_wait_nonblock_error
+1a85: 74 06 ; src/transport.0:472 %tr_pipe_read
+1a87: 41 bd 01 00 00 00 ; src/transport.0:473
+; tr_pipe_read: (vaddr 0x1a8d)
+1a8d: 8b 7d b8 ; src/transport.0:475
+1a90: 4a 8d 34 33 ; src/transport.0:476
+1a94: ba 00 00 20 00 ; src/transport.0:477
+1a99: 83 7d c4 00 ; src/transport.0:478
+1a9d: 79 05 ; src/transport.0:479 %tr_cap_ready
+1a9f: ba 00 c8 00 00 ; src/transport.0:480
+; tr_cap_ready: (vaddr 0x1aa4)
+1aa4: 44 29 f2 ; src/transport.0:482
+1aa7: 75 0c ; src/transport.0:483 %tr_read_call
+1aa9: 48 8d 35 0d 36 c1 00 ; src/transport.0:484 @tr_discard
+1ab0: ba 00 10 00 00 ; src/transport.0:485
+; tr_read_call: (vaddr 0x1ab5)
+1ab5: 31 c0 ; src/transport.0:487
+1ab7: 0f 05 ; src/transport.0:488
+1ab9: 85 c0 ; src/transport.0:489
+1abb: 74 54 ; src/transport.0:490 %tr_block_wait
+1abd: 78 25 ; src/transport.0:491 %tr_read_error
+1abf: 48 8d 15 f7 35 c1 00 ; src/transport.0:492 @tr_discard
+1ac6: 48 39 d6 ; src/transport.0:493
+1ac9: 74 05 ; src/transport.0:494 %tr_read_overflow
+1acb: 41 01 c6 ; src/transport.0:495
+1ace: eb 96 ; src/transport.0:496 %tr_read_loop
+; tr_read_overflow: (vaddr 0x1ad0)
+1ad0: 41 bf 01 00 00 00 ; src/transport.0:498
+1ad6: 45 85 ed ; src/transport.0:499
+1ad9: 75 5e ; src/transport.0:500 %tr_run_done
+1adb: eb 89 ; src/transport.0:501 %tr_read_loop
+; tr_wait_nonblock_error: (vaddr 0x1add)
+1add: 83 f8 fc ; src/transport.0:503
+1ae0: 74 84 ; src/transport.0:504 %tr_read_loop
+1ae2: eb 4e ; src/transport.0:505 %tr_run_failed
+; tr_read_error: (vaddr 0x1ae4)
+1ae4: 83 f8 fc ; src/transport.0:507
+1ae7: 0f 84 79 ff ff ff ; src/transport.0:508 @tr_read_loop
+1aed: 83 f8 f5 ; src/transport.0:509
+1af0: 75 40 ; src/transport.0:510 %tr_run_failed
+1af2: 45 85 ed ; src/transport.0:511
+1af5: 75 42 ; src/transport.0:512 %tr_run_done
+1af7: 48 8d 7d a8 ; src/transport.0:513
+1afb: be 01 00 00 00 ; src/transport.0:514
+1b00: ba 64 00 00 00 ; src/transport.0:515
+1b05: b8 07 00 00 00 ; src/transport.0:516
+1b0a: 0f 05 ; src/transport.0:517
+1b0c: e9 55 ff ff ff ; src/transport.0:518 @tr_read_loop
+; tr_block_wait: (vaddr 0x1b11)
+1b11: 45 85 ed ; src/transport.0:520
+1b14: 75 23 ; src/transport.0:521 %tr_run_done
+1b16: 44 89 e7 ; src/transport.0:522
+1b19: 48 8d 75 b4 ; src/transport.0:523
+1b1d: 31 d2 ; src/transport.0:524
+1b1f: 45 31 d2 ; src/transport.0:525
+1b22: b8 3d 00 00 00 ; src/transport.0:526
+1b27: 0f 05 ; src/transport.0:527
+1b29: 85 c0 ; src/transport.0:528
+1b2b: 79 0c ; src/transport.0:529 %tr_run_done
+1b2d: 83 f8 fc ; src/transport.0:530
+1b30: 74 df ; src/transport.0:531 %tr_block_wait
+; tr_run_failed: (vaddr 0x1b32)
+1b32: c7 45 b4 ff ff ff ff ; src/transport.0:533
+; tr_run_done: (vaddr 0x1b39)
+1b39: 8b 7d b8 ; src/transport.0:535
+1b3c: e8 59 fe ff ff ; src/transport.0:536 @tr_close
+1b41: 42 c6 04 33 00 ; src/transport.0:537
+1b46: 8b 45 b4 ; src/transport.0:538
+1b49: 44 89 fa ; src/transport.0:539
+1b4c: eb 21 ; src/transport.0:540 %tr_run_return
+; tr_run_close_both: (vaddr 0x1b4e)
+1b4e: 8b 7d bc ; src/transport.0:542
+1b51: e8 44 fe ff ff ; src/transport.0:543 @tr_close
+1b56: 8b 7d b8 ; src/transport.0:544
+1b59: e8 3c fe ff ff ; src/transport.0:545 @tr_close
+; tr_run_early: (vaddr 0x1b5e)
+1b5e: 48 8d 05 58 45 c1 00 ; src/transport.0:547 @tr_output
+1b65: c6 00 00 ; src/transport.0:548
+1b68: b8 ff ff ff ff ; src/transport.0:549
+1b6d: 31 d2 ; src/transport.0:550
+; tr_run_return: (vaddr 0x1b6f)
+1b6f: 48 83 c4 38 ; src/transport.0:552
+1b73: 41 5f ; src/transport.0:553
+1b75: 41 5e ; src/transport.0:554
+1b77: 41 5d ; src/transport.0:555
+1b79: 41 5c ; src/transport.0:556
+1b7b: 5b ; src/transport.0:557
+1b7c: 5d ; src/transport.0:558
+1b7d: c3 ; src/transport.0:559
+; tr_child: (vaddr 0x1b7e)
+1b7e: 8b 7d b8 ; src/transport.0:562
+1b81: e8 14 fe ff ff ; src/transport.0:563 @tr_close
+1b86: 8b 7d c0 ; src/transport.0:564
+1b89: 85 ff ; src/transport.0:565
+1b8b: 78 14 ; src/transport.0:566 %tr_child_input
+1b8d: be 09 00 00 00 ; src/transport.0:567
+1b92: b8 21 00 00 00 ; src/transport.0:568
+1b97: 0f 05 ; src/transport.0:569
+1b99: 85 c0 ; src/transport.0:570
+1b9b: 0f 88 7e 00 00 00 ; src/transport.0:571 @tr_child_failed
+; tr_child_input: (vaddr 0x1ba1)
+1ba1: 8b 7d c4 ; src/transport.0:573
+1ba4: 85 ff ; src/transport.0:574
+1ba6: 79 34 ; src/transport.0:575 %tr_child_dup_input
+1ba8: 48 8d 3d dc 11 00 00 ; src/transport.0:576 @tr_devnull
+1baf: 31 f6 ; src/transport.0:577
+1bb1: 31 d2 ; src/transport.0:578
+1bb3: b8 02 00 00 00 ; src/transport.0:579
+1bb8: 0f 05 ; src/transport.0:580
+1bba: 85 c0 ; src/transport.0:581
+1bbc: 78 61 ; src/transport.0:582 %tr_child_failed
+1bbe: 74 29 ; src/transport.0:583 %tr_child_output
+1bc0: 41 89 c4 ; src/transport.0:584
+1bc3: 89 c7 ; src/transport.0:585
+1bc5: 31 f6 ; src/transport.0:586
+1bc7: b8 21 00 00 00 ; src/transport.0:587
+1bcc: 0f 05 ; src/transport.0:588
+1bce: 85 c0 ; src/transport.0:589
+1bd0: 78 4d ; src/transport.0:590 %tr_child_failed
+1bd2: 44 89 e7 ; src/transport.0:591
+1bd5: e8 c0 fd ff ff ; src/transport.0:592 @tr_close
+1bda: eb 0d ; src/transport.0:593 %tr_child_output
+; tr_child_dup_input: (vaddr 0x1bdc)
+1bdc: 31 f6 ; src/transport.0:595
+1bde: b8 21 00 00 00 ; src/transport.0:596
+1be3: 0f 05 ; src/transport.0:597
+1be5: 85 c0 ; src/transport.0:598
+1be7: 78 36 ; src/transport.0:599 %tr_child_failed
+; tr_child_output: (vaddr 0x1be9)
+1be9: 8b 7d bc ; src/transport.0:601
+1bec: be 01 00 00 00 ; src/transport.0:602
+1bf1: e8 35 00 00 00 ; src/transport.0:603 @tr_dup_output
+1bf6: 83 7d c4 00 ; src/transport.0:604
+1bfa: 79 0d ; src/transport.0:605 %tr_child_exec
+1bfc: 8b 7d bc ; src/transport.0:606
+1bff: be 02 00 00 00 ; src/transport.0:607
+1c04: e8 22 00 00 00 ; src/transport.0:608 @tr_dup_output
+; tr_child_exec: (vaddr 0x1c09)
+1c09: 48 8b 7d d0 ; src/transport.0:610
+1c0d: 48 8b 75 c8 ; src/transport.0:611
+1c11: 48 8d 15 9d 34 c1 00 ; src/transport.0:612 @tr_emptyenv
+1c18: b8 3b 00 00 00 ; src/transport.0:613
+1c1d: 0f 05 ; src/transport.0:614
+; tr_child_failed: (vaddr 0x1c1f)
+1c1f: bf 7f 00 00 00 ; src/transport.0:616
+1c24: b8 3c 00 00 00 ; src/transport.0:617
+1c29: 0f 05 ; src/transport.0:618
+; tr_dup_output: (vaddr 0x1c2b)
+1c2b: b8 21 00 00 00 ; src/transport.0:620
+1c30: 0f 05 ; src/transport.0:621
+1c32: 85 c0 ; src/transport.0:622
+1c34: 78 e9 ; src/transport.0:623 %tr_child_failed
+1c36: 89 f7 ; src/transport.0:624
+1c38: be 02 00 00 00 ; src/transport.0:625
+1c3d: 31 d2 ; src/transport.0:626
+1c3f: b8 48 00 00 00 ; src/transport.0:627
+1c44: 0f 05 ; src/transport.0:628
+1c46: 85 c0 ; src/transport.0:629
+1c48: 78 d5 ; src/transport.0:630 %tr_child_failed
+1c4a: c3 ; src/transport.0:631
+; sendrequest: (vaddr 0x1c4b)
+1c4b: 55 ; src/http.0:4
+1c4c: 48 89 e5 ; src/http.0:5
+1c4f: 53 ; src/http.0:6
+1c50: 41 54 ; src/http.0:7
+1c52: 41 55 ; src/http.0:8
+1c54: 41 56 ; src/http.0:9
+1c56: 41 57 ; src/http.0:10
+1c58: 48 83 ec 70 ; src/http.0:11
+1c5c: 49 89 fc ; src/http.0:12
+1c5f: 49 89 f5 ; src/http.0:13
+1c62: 48 8d 3d e6 11 00 00 ; src/http.0:14 @tr_base_env
+1c69: e8 dd fb ff ff ; src/http.0:15 @tr_getenv
+1c6e: 48 85 c0 ; src/http.0:16
+1c71: 74 15 ; src/http.0:17 %http_url
+1c73: 48 8d 3d e6 11 00 00 ; src/http.0:18 @tr_key_env
+1c7a: e8 cc fb ff ff ; src/http.0:19 @tr_getenv
+1c7f: 48 85 c0 ; src/http.0:20
+1c82: 0f 85 26 03 00 00 ; src/http.0:21 @http_fallback
+; http_url: (vaddr 0x1c88)
+1c88: 4c 89 e7 ; src/http.0:23
+1c8b: 48 8d 35 44 12 00 00 ; src/http.0:24 @http_prefix
+; http_prefix_byte: (vaddr 0x1c92)
+1c92: 8a 06 ; src/http.0:26
+1c94: 84 c0 ; src/http.0:27
+1c96: 74 10 ; src/http.0:28 %http_port
+1c98: 3a 07 ; src/http.0:29
+1c9a: 0f 85 0e 03 00 00 ; src/http.0:30 @http_fallback
+1ca0: 48 ff c6 ; src/http.0:31
+1ca3: 48 ff c7 ; src/http.0:32
+1ca6: eb ea ; src/http.0:33 %http_prefix_byte
+; http_port: (vaddr 0x1ca8)
+1ca8: 48 89 7d c0 ; src/http.0:35
+1cac: 31 c0 ; src/http.0:36
+1cae: 31 c9 ; src/http.0:37
+; http_port_byte: (vaddr 0x1cb0)
+1cb0: 0f b6 17 ; src/http.0:39
+1cb3: 83 ea 30 ; src/http.0:40
+1cb6: 83 fa 09 ; src/http.0:41
+1cb9: 77 15 ; src/http.0:42 %http_port_end
+1cbb: ff c1 ; src/http.0:43
+1cbd: 83 f9 05 ; src/http.0:44
+1cc0: 0f 87 e8 02 00 00 ; src/http.0:45 @http_fallback
+1cc6: 6b c0 0a ; src/http.0:46
+1cc9: 01 d0 ; src/http.0:47
+1ccb: 48 ff c7 ; src/http.0:48
+1cce: eb e0 ; src/http.0:49 %http_port_byte
+; http_port_end: (vaddr 0x1cd0)
+1cd0: 85 c9 ; src/http.0:51
+1cd2: 0f 84 d6 02 00 00 ; src/http.0:52 @http_fallback
+1cd8: 85 c0 ; src/http.0:53
+1cda: 0f 84 ce 02 00 00 ; src/http.0:54 @http_fallback
+1ce0: 3d ff ff 00 00 ; src/http.0:55
+1ce5: 0f 87 c3 02 00 00 ; src/http.0:56 @http_fallback
+1ceb: 80 3f 2f ; src/http.0:57
+1cee: 0f 85 ba 02 00 00 ; src/http.0:58 @http_fallback
+1cf4: 48 89 4d b8 ; src/http.0:59
+1cf8: 48 89 7d d0 ; src/http.0:60
+1cfc: 66 c1 c0 08 ; src/http.0:61
+1d00: 66 c7 45 a0 02 00 ; src/http.0:62
+1d06: 66 89 45 a2 ; src/http.0:63
+1d0a: c7 45 a4 7f 00 00 01 ; src/http.0:64
+1d11: 48 c7 45 a8 00 00 00 00 ; src/http.0:65
+1d19: 31 c9 ; src/http.0:66
+; http_target_byte: (vaddr 0x1d1b)
+1d1b: 8a 04 0f ; src/http.0:68
+1d1e: 84 c0 ; src/http.0:69
+1d20: 74 31 ; src/http.0:70 %http_target_end
+1d22: 3c 21 ; src/http.0:71
+1d24: 0f 82 84 02 00 00 ; src/http.0:72 @http_fallback
+1d2a: 3c 7e ; src/http.0:73
+1d2c: 0f 87 7c 02 00 00 ; src/http.0:74 @http_fallback
+1d32: 3c 23 ; src/http.0:75
+1d34: 0f 84 74 02 00 00 ; src/http.0:76 @http_fallback
+1d3a: 3c 5c ; src/http.0:77
+1d3c: 0f 84 6c 02 00 00 ; src/http.0:78 @http_fallback
+1d42: 48 ff c1 ; src/http.0:79
+1d45: 48 81 f9 00 20 00 00 ; src/http.0:80
+1d4c: 76 cd ; src/http.0:81 %http_target_byte
+1d4e: e9 5b 02 00 00 ; src/http.0:82 @http_fallback
+; http_target_end: (vaddr 0x1d53)
+1d53: 48 89 4d c8 ; src/http.0:84
+1d57: 4c 89 ef ; src/http.0:85
+1d5a: e8 3f e7 ff ff ; src/http.0:86 @strlen
+1d5f: 48 89 45 b0 ; src/http.0:87
+1d63: e8 5f 02 00 00 ; src/http.0:88 @http_now
+1d68: 48 85 c0 ; src/http.0:89
+1d6b: 0f 88 2c 02 00 00 ; src/http.0:90 @http_fail_early
+1d71: 4c 8d b8 c0 d4 01 00 ; src/http.0:91
+1d78: bf 02 00 00 00 ; src/http.0:92
+1d7d: be 01 08 08 00 ; src/http.0:93
+1d82: 31 d2 ; src/http.0:94
+1d84: b8 29 00 00 00 ; src/http.0:95
+1d89: 0f 05 ; src/http.0:96
+1d8b: 85 c0 ; src/http.0:97
+1d8d: 0f 88 0a 02 00 00 ; src/http.0:98 @http_fail_early
+1d93: 41 89 c6 ; src/http.0:99
+1d96: 89 45 90 ; src/http.0:100
+1d99: 44 89 f7 ; src/http.0:101
+1d9c: 48 8d 75 a0 ; src/http.0:102
+1da0: ba 10 00 00 00 ; src/http.0:103
+1da5: b8 2a 00 00 00 ; src/http.0:104
+1daa: 0f 05 ; src/http.0:105
+1dac: 85 c0 ; src/http.0:106
+1dae: 74 50 ; src/http.0:107 %http_connected
+1db0: 83 f8 8d ; src/http.0:108
+1db3: 0f 85 dc 01 00 00 ; src/http.0:109 @http_fail
+1db9: b8 04 00 00 00 ; src/http.0:110
+1dbe: e8 32 02 00 00 ; src/http.0:111 @http_wait
+1dc3: 85 c0 ; src/http.0:112
+1dc5: 0f 88 ca 01 00 00 ; src/http.0:113 @http_fail
+1dcb: 44 89 f7 ; src/http.0:114
+1dce: be 01 00 00 00 ; src/http.0:115
+1dd3: ba 04 00 00 00 ; src/http.0:116
+1dd8: 4c 8d 55 a0 ; src/http.0:117
+1ddc: 4c 8d 45 9c ; src/http.0:118
+1de0: c7 45 9c 04 00 00 00 ; src/http.0:119
+1de7: b8 37 00 00 00 ; src/http.0:120
+1dec: 0f 05 ; src/http.0:121
+1dee: 85 c0 ; src/http.0:122
+1df0: 0f 88 9f 01 00 00 ; src/http.0:123 @http_fail
+1df6: 83 7d a0 00 ; src/http.0:124
+1dfa: 0f 85 95 01 00 00 ; src/http.0:125 @http_fail
+; http_connected: (vaddr 0x1e00)
+1e00: 48 8d 35 e1 10 00 00 ; src/http.0:127 @http_post_text
+1e07: ba 05 00 00 00 ; src/http.0:128
+1e0c: e8 1c 02 00 00 ; src/http.0:129 @http_send
+1e11: 85 c0 ; src/http.0:130
+1e13: 0f 88 7c 01 00 00 ; src/http.0:131 @http_fail
+1e19: 48 8b 75 d0 ; src/http.0:132
+1e1d: 48 8b 55 c8 ; src/http.0:133
+1e21: e8 07 02 00 00 ; src/http.0:134 @http_send
+1e26: 85 c0 ; src/http.0:135
+1e28: 0f 88 67 01 00 00 ; src/http.0:136 @http_fail
+1e2e: 48 8d 35 b9 10 00 00 ; src/http.0:137 @http_host_text
+1e35: ba 1b 00 00 00 ; src/http.0:138
+1e3a: e8 ee 01 00 00 ; src/http.0:139 @http_send
+1e3f: 85 c0 ; src/http.0:140
+1e41: 0f 88 4e 01 00 00 ; src/http.0:141 @http_fail
+1e47: 48 8b 75 c0 ; src/http.0:142
+1e4b: 48 8b 55 b8 ; src/http.0:143
+1e4f: e8 d9 01 00 00 ; src/http.0:144 @http_send
+1e54: 85 c0 ; src/http.0:145
+1e56: 0f 88 39 01 00 00 ; src/http.0:146 @http_fail
+1e5c: 48 8d 35 a7 10 00 00 ; src/http.0:147 @http_headers_text
+1e63: ba 45 00 00 00 ; src/http.0:148
+1e68: e8 c0 01 00 00 ; src/http.0:149 @http_send
+1e6d: 85 c0 ; src/http.0:150
+1e6f: 0f 88 20 01 00 00 ; src/http.0:151 @http_fail
+1e75: 48 8b 45 b0 ; src/http.0:154
+1e79: 48 8d 75 b0 ; src/http.0:155
+1e7d: 49 89 f0 ; src/http.0:156
+1e80: b9 0a 00 00 00 ; src/http.0:157
+; http_decimal: (vaddr 0x1e85)
+1e85: 31 d2 ; src/http.0:159
+1e87: 48 f7 f1 ; src/http.0:160
+1e8a: 80 c2 30 ; src/http.0:161
+1e8d: 48 ff ce ; src/http.0:162
+1e90: 88 16 ; src/http.0:163
+1e92: 48 85 c0 ; src/http.0:164
+1e95: 75 ee ; src/http.0:165 %http_decimal
+1e97: 4c 89 c2 ; src/http.0:166
+1e9a: 48 29 f2 ; src/http.0:167
+1e9d: e8 8b 01 00 00 ; src/http.0:168 @http_send
+1ea2: 85 c0 ; src/http.0:169
+1ea4: 0f 88 eb 00 00 00 ; src/http.0:170 @http_fail
+1eaa: 48 8d 35 9f 10 00 00 ; src/http.0:171 @http_crlf2
+1eb1: ba 04 00 00 00 ; src/http.0:172
+1eb6: e8 72 01 00 00 ; src/http.0:173 @http_send
+1ebb: 85 c0 ; src/http.0:174
+1ebd: 0f 88 d2 00 00 00 ; src/http.0:175 @http_fail
+1ec3: 4c 89 ee ; src/http.0:176
+1ec6: 48 8b 55 b0 ; src/http.0:177
+1eca: e8 5e 01 00 00 ; src/http.0:178 @http_send
+1ecf: 85 c0 ; src/http.0:179
+1ed1: 0f 88 be 00 00 00 ; src/http.0:180 @http_fail
+1ed7: 4c 8d 25 df 41 c1 00 ; src/http.0:183 @tr_output
+1ede: 31 db ; src/http.0:184
+1ee0: 45 31 ed ; src/http.0:185
+; http_header_read: (vaddr 0x1ee3)
+1ee3: 49 8d 34 1c ; src/http.0:187
+1ee7: ba 00 40 00 00 ; src/http.0:188
+1eec: 29 da ; src/http.0:189
+1eee: 0f 84 a1 00 00 00 ; src/http.0:190 @http_fail
+1ef4: e8 79 01 00 00 ; src/http.0:191 @http_recv
+1ef9: 85 c0 ; src/http.0:192
+1efb: 0f 8e 94 00 00 00 ; src/http.0:193 @http_fail
+1f01: 48 01 c3 ; src/http.0:194
+; http_header_scan: (vaddr 0x1f04)
+1f04: 49 8d 45 04 ; src/http.0:196
+1f08: 48 39 d8 ; src/http.0:197
+1f0b: 77 d6 ; src/http.0:198 %http_header_read
+1f0d: 43 81 3c 2c 0d 0a 0d 0a ; src/http.0:199
+1f15: 74 05 ; src/http.0:200 %http_header_found
+1f17: 49 ff c5 ; src/http.0:201
+1f1a: eb e8 ; src/http.0:202 %http_header_scan
+; http_header_found: (vaddr 0x1f1c)
+1f1c: 49 89 c5 ; src/http.0:204
+1f1f: 4c 89 e7 ; src/http.0:205
+1f22: 4b 8d 34 2c ; src/http.0:206
+1f26: e8 6d 01 00 00 ; src/http.0:207 @http_status
+1f2b: 48 83 f8 fe ; src/http.0:208
+1f2f: 74 64 ; src/http.0:209 %http_fail
+1f31: 4b 8d 34 2c ; src/http.0:210
+1f35: 4c 29 eb ; src/http.0:211
+1f38: 49 89 c5 ; src/http.0:212
+1f3b: 4c 89 e7 ; src/http.0:213
+1f3e: 48 89 d9 ; src/http.0:214
+1f41: fc ; src/http.0:215
+1f42: f3 a4 ; src/http.0:216
+; http_body_read: (vaddr 0x1f44)
+1f44: 4c 39 eb ; src/http.0:218
+1f47: 77 4c ; src/http.0:219 %http_fail
+1f49: 49 8d 34 1c ; src/http.0:220
+1f4d: ba 00 00 20 00 ; src/http.0:221
+1f52: 29 da ; src/http.0:222
+1f54: 74 10 ; src/http.0:223 %http_body_probe
+1f56: e8 17 01 00 00 ; src/http.0:224 @http_recv
+1f5b: 85 c0 ; src/http.0:225
+1f5d: 78 36 ; src/http.0:226 %http_fail
+1f5f: 74 17 ; src/http.0:227 %http_body_eof
+1f61: 48 01 c3 ; src/http.0:228
+1f64: eb de ; src/http.0:229 %http_body_read
+; http_body_probe: (vaddr 0x1f66)
+1f66: 48 8d 75 9c ; src/http.0:231
+1f6a: ba 01 00 00 00 ; src/http.0:232
+1f6f: e8 fe 00 00 00 ; src/http.0:233 @http_recv
+1f74: 85 c0 ; src/http.0:234
+1f76: 75 1d ; src/http.0:235 %http_fail
+; http_body_eof: (vaddr 0x1f78)
+1f78: 49 83 fd ff ; src/http.0:237
+1f7c: 74 05 ; src/http.0:238 %http_good
+1f7e: 4c 39 eb ; src/http.0:239
+1f81: 75 12 ; src/http.0:240 %http_fail
+; http_good: (vaddr 0x1f83)
+1f83: 41 c6 04 1c 00 ; src/http.0:242
+1f88: 44 89 f7 ; src/http.0:243
+1f8b: e8 0a fa ff ff ; src/http.0:244 @tr_close
+1f90: 4c 89 e0 ; src/http.0:245
+1f93: eb 0a ; src/http.0:246 %http_return
+; http_fail: (vaddr 0x1f95)
+1f95: 44 89 f7 ; src/http.0:248
+1f98: e8 fd f9 ff ff ; src/http.0:249 @tr_close
+; http_fail_early: (vaddr 0x1f9d)
+1f9d: 31 c0 ; src/http.0:251
+; http_return: (vaddr 0x1f9f)
+1f9f: 48 83 c4 70 ; src/http.0:253
+1fa3: 41 5f ; src/http.0:254
+1fa5: 41 5e ; src/http.0:255
+1fa7: 41 5d ; src/http.0:256
+1fa9: 41 5c ; src/http.0:257
+1fab: 5b ; src/http.0:258
+1fac: 5d ; src/http.0:259
+1fad: c3 ; src/http.0:260
+; http_fallback: (vaddr 0x1fae)
+1fae: 4c 89 e7 ; src/http.0:262
+1fb1: 4c 89 ee ; src/http.0:263
+1fb4: 48 83 c4 70 ; src/http.0:264
+1fb8: 41 5f ; src/http.0:265
+1fba: 41 5e ; src/http.0:266
+1fbc: 41 5d ; src/http.0:267
+1fbe: 41 5c ; src/http.0:268
+1fc0: 5b ; src/http.0:269
+1fc1: 5d ; src/http.0:270
+1fc2: e9 97 f5 ff ff ; src/http.0:271 @post
+; http_now: (vaddr 0x1fc7)
+1fc7: bf 01 00 00 00 ; src/http.0:275
+1fcc: 48 8d b5 78 ff ff ff ; src/http.0:276
+1fd3: b8 e4 00 00 00 ; src/http.0:277
+1fd8: 0f 05 ; src/http.0:278
+1fda: 85 c0 ; src/http.0:279
+1fdc: 78 16 ; src/http.0:280 %http_now_done
+1fde: 4c 69 06 e8 03 00 00 ; src/http.0:281
+1fe5: 8b 46 08 ; src/http.0:282
+1fe8: 31 d2 ; src/http.0:283
+1fea: b9 40 42 0f 00 ; src/http.0:284
+1fef: f7 f1 ; src/http.0:285
+1ff1: 4c 01 c0 ; src/http.0:286
+; http_now_done: (vaddr 0x1ff4)
+1ff4: c3 ; src/http.0:288
+; http_wait: (vaddr 0x1ff5)
+1ff5: 56 ; src/http.0:293
+1ff6: 52 ; src/http.0:294
+1ff7: 89 45 94 ; src/http.0:295
+; http_wait_again: (vaddr 0x1ffa)
+1ffa: e8 c8 ff ff ff ; src/http.0:297 @http_now
+1fff: 48 85 c0 ; src/http.0:298
+2002: 78 21 ; src/http.0:299 %http_wait_bad
+2004: 4c 89 fa ; src/http.0:300
+2007: 48 29 c2 ; src/http.0:301
+200a: 7e 19 ; src/http.0:302 %http_wait_bad
+200c: 48 8d 7d 90 ; src/http.0:303
+2010: be 01 00 00 00 ; src/http.0:304
+2015: b8 07 00 00 00 ; src/http.0:305
+201a: 0f 05 ; src/http.0:306
+201c: 83 f8 fc ; src/http.0:307
+201f: 74 d9 ; src/http.0:308 %http_wait_again
+2021: 85 c0 ; src/http.0:309
+2023: 7f 05 ; src/http.0:310 %http_wait_done
+; http_wait_bad: (vaddr 0x2025)
+2025: b8 ff ff ff ff ; src/http.0:312
+; http_wait_done: (vaddr 0x202a)
+202a: 5a ; src/http.0:314
+202b: 5e ; src/http.0:315
+202c: c3 ; src/http.0:316
+; http_send: (vaddr 0x202d)
+202d: 48 85 d2 ; src/http.0:320
+2030: 74 3d ; src/http.0:321 %http_send_done
+2032: b8 04 00 00 00 ; src/http.0:322
+2037: e8 b9 ff ff ff ; src/http.0:323 @http_wait
+203c: 85 c0 ; src/http.0:324
+203e: 78 52 ; src/http.0:325 %http_io_bad
+2040: 44 89 f7 ; src/http.0:326
+2043: 41 ba 00 40 00 00 ; src/http.0:327
+2049: 45 31 c0 ; src/http.0:328
+204c: 45 31 c9 ; src/http.0:329
+204f: b8 2c 00 00 00 ; src/http.0:330
+2054: 0f 05 ; src/http.0:331
+2056: 48 85 c0 ; src/http.0:332
+2059: 7e 08 ; src/http.0:333 %http_send_check
+205b: 48 01 c6 ; src/http.0:334
+205e: 48 29 c2 ; src/http.0:335
+2061: eb ca ; src/http.0:336 %http_send
+; http_send_check: (vaddr 0x2063)
+2063: 83 f8 fc ; src/http.0:338
+2066: 74 c5 ; src/http.0:339 %http_send
+2068: 83 f8 f5 ; src/http.0:340
+206b: 74 c0 ; src/http.0:341 %http_send
+206d: eb 23 ; src/http.0:342 %http_io_bad
+; http_send_done: (vaddr 0x206f)
+206f: 31 c0 ; src/http.0:344
+2071: c3 ; src/http.0:345
+; http_recv: (vaddr 0x2072)
+2072: b8 01 00 00 00 ; src/http.0:347
+2077: e8 79 ff ff ff ; src/http.0:348 @http_wait
+207c: 85 c0 ; src/http.0:349
+207e: 78 12 ; src/http.0:350 %http_io_bad
+2080: 44 89 f7 ; src/http.0:351
+2083: 31 c0 ; src/http.0:352
+2085: 0f 05 ; src/http.0:353
+2087: 83 f8 fc ; src/http.0:354
+208a: 74 e6 ; src/http.0:355 %http_recv
+208c: 83 f8 f5 ; src/http.0:356
+208f: 74 e1 ; src/http.0:357 %http_recv
+2091: c3 ; src/http.0:358
+; http_io_bad: (vaddr 0x2092)
+2092: b8 ff ff ff ff ; src/http.0:360
+2097: c3 ; src/http.0:361
+; http_status: (vaddr 0x2098)
+2098: 48 89 f0 ; src/http.0:367
+209b: 48 29 f8 ; src/http.0:368
+209e: 48 83 f8 10 ; src/http.0:369
+20a2: 0f 82 6a 01 00 00 ; src/http.0:370 @http_status_bad
+20a8: 81 3f 48 54 54 50 ; src/http.0:371
+20ae: 0f 85 5e 01 00 00 ; src/http.0:372 @http_status_bad
+20b4: 8b 47 04 ; src/http.0:373
+20b7: 25 ff ff ff fe ; src/http.0:374
+20bc: 3d 2f 31 2e 30 ; src/http.0:375
+20c1: 0f 85 4b 01 00 00 ; src/http.0:376 @http_status_bad
+20c7: 66 81 7f 08 20 32 ; src/http.0:377
+20cd: 0f 85 3f 01 00 00 ; src/http.0:378 @http_status_bad
+20d3: 0f b6 47 0a ; src/http.0:379
+20d7: 83 e8 30 ; src/http.0:380
+20da: 83 f8 09 ; src/http.0:381
+20dd: 0f 87 2f 01 00 00 ; src/http.0:382 @http_status_bad
+20e3: 0f b6 47 0b ; src/http.0:383
+20e7: 83 e8 30 ; src/http.0:384
+20ea: 83 f8 09 ; src/http.0:385
+20ed: 0f 87 1f 01 00 00 ; src/http.0:386 @http_status_bad
+20f3: 48 83 c7 0c ; src/http.0:387
+20f7: 80 3f 20 ; src/http.0:388
+20fa: 74 09 ; src/http.0:389 %http_status_line
+20fc: 80 3f 0d ; src/http.0:390
+20ff: 0f 85 0d 01 00 00 ; src/http.0:391 @http_status_bad
+; http_status_line: (vaddr 0x2105)
+2105: 49 c7 c1 ff ff ff ff ; src/http.0:393
+; http_reason_byte: (vaddr 0x210c)
+210c: 80 3f 0d ; src/http.0:395
+210f: 74 0e ; src/http.0:396 %http_reason_end
+2111: 80 3f 0a ; src/http.0:397
+2114: 0f 84 f8 00 00 00 ; src/http.0:398 @http_status_bad
+211a: 48 ff c7 ; src/http.0:399
+211d: eb ed ; src/http.0:400 %http_reason_byte
+; http_reason_end: (vaddr 0x211f)
+211f: 80 7f 01 0a ; src/http.0:402
+2123: 0f 85 e9 00 00 00 ; src/http.0:403 @http_status_bad
+2129: 4c 8d 47 02 ; src/http.0:404
+; http_field: (vaddr 0x212d)
+212d: 49 8d 40 02 ; src/http.0:406
+2131: 48 39 f0 ; src/http.0:407
+2134: 0f 84 d4 00 00 00 ; src/http.0:408 @http_status_ok
+213a: 0f 87 d2 00 00 00 ; src/http.0:409 @http_status_bad
+2140: 4c 89 c2 ; src/http.0:410
+; http_field_name: (vaddr 0x2143)
+2143: 8a 02 ; src/http.0:412
+2145: 3c 3a ; src/http.0:413
+2147: 74 15 ; src/http.0:414 %http_field_colon
+2149: 3c 21 ; src/http.0:415
+214b: 0f 82 c1 00 00 00 ; src/http.0:416 @http_status_bad
+2151: 3c 7e ; src/http.0:417
+2153: 0f 87 b9 00 00 00 ; src/http.0:418 @http_status_bad
+2159: 48 ff c2 ; src/http.0:419
+215c: eb e5 ; src/http.0:420 %http_field_name
+; http_field_colon: (vaddr 0x215e)
+215e: 48 89 d1 ; src/http.0:422
+2161: 4c 29 c1 ; src/http.0:423
+2164: 0f 84 a8 00 00 00 ; src/http.0:424 @http_status_bad
+216a: 4c 8d 52 01 ; src/http.0:425
+; http_field_value: (vaddr 0x216e)
+216e: 41 8a 02 ; src/http.0:427
+2171: 3c 0d ; src/http.0:428
+2173: 74 0d ; src/http.0:429 %http_field_end
+2175: 3c 0a ; src/http.0:430
+2177: 0f 84 95 00 00 00 ; src/http.0:431 @http_status_bad
+217d: 49 ff c2 ; src/http.0:432
+2180: eb ec ; src/http.0:433 %http_field_value
+; http_field_end: (vaddr 0x2182)
+2182: 41 80 7a 01 0a ; src/http.0:435
+2187: 0f 85 85 00 00 00 ; src/http.0:436 @http_status_bad
+218d: 48 83 f9 11 ; src/http.0:437
+2191: 75 15 ; src/http.0:438 %http_length_name
+2193: 4c 89 c7 ; src/http.0:439
+2196: 48 8d 05 c7 0d 00 00 ; src/http.0:440 @http_transfer_name
+219d: e8 88 00 00 00 ; src/http.0:441 @http_ieq
+21a2: 85 c0 ; src/http.0:442
+21a4: 75 6c ; src/http.0:443 %http_status_bad
+21a6: eb 5d ; src/http.0:444 %http_next_field
+; http_length_name: (vaddr 0x21a8)
+21a8: 48 83 f9 0e ; src/http.0:446
+21ac: 75 57 ; src/http.0:447 %http_next_field
+21ae: 4c 89 c7 ; src/http.0:448
+21b1: 48 8d 05 9d 0d 00 00 ; src/http.0:449 @http_content_name
+21b8: e8 6d 00 00 00 ; src/http.0:450 @http_ieq
+21bd: 85 c0 ; src/http.0:451
+21bf: 74 44 ; src/http.0:452 %http_next_field
+21c1: 49 83 f9 ff ; src/http.0:453
+21c5: 75 4b ; src/http.0:454 %http_status_bad
+21c7: 48 8d 7a 01 ; src/http.0:455
+21cb: e8 4a 00 00 00 ; src/http.0:456 @http_ows
+21d0: 49 89 fb ; src/http.0:457
+21d3: 45 31 c9 ; src/http.0:458
+; http_length_digit: (vaddr 0x21d6)
+21d6: 0f b6 07 ; src/http.0:460
+21d9: 83 e8 30 ; src/http.0:461
+21dc: 83 f8 09 ; src/http.0:462
+21df: 77 15 ; src/http.0:463 %http_length_end
+21e1: 45 6b c9 0a ; src/http.0:464
+21e5: 41 01 c1 ; src/http.0:465
+21e8: 41 81 f9 00 00 20 00 ; src/http.0:466
+21ef: 77 21 ; src/http.0:467 %http_status_bad
+21f1: 48 ff c7 ; src/http.0:468
+21f4: eb e0 ; src/http.0:469 %http_length_digit
+; http_length_end: (vaddr 0x21f6)
+21f6: 4c 39 df ; src/http.0:471
+21f9: 74 17 ; src/http.0:472 %http_status_bad
+21fb: e8 1a 00 00 00 ; src/http.0:473 @http_ows
+2200: 4c 39 d7 ; src/http.0:474
+2203: 75 0d ; src/http.0:475 %http_status_bad
+; http_next_field: (vaddr 0x2205)
+2205: 4d 8d 42 02 ; src/http.0:477
+2209: e9 1f ff ff ff ; src/http.0:478 @http_field
+; http_status_ok: (vaddr 0x220e)
+220e: 4c 89 c8 ; src/http.0:480
+2211: c3 ; src/http.0:481
+; http_status_bad: (vaddr 0x2212)
+2212: 48 c7 c0 fe ff ff ff ; src/http.0:483
+2219: c3 ; src/http.0:484
+; http_ows: (vaddr 0x221a)
+221a: 80 3f 20 ; src/http.0:488
+221d: 74 05 ; src/http.0:489 %http_ows_skip
+221f: 80 3f 09 ; src/http.0:490
+2222: 75 05 ; src/http.0:491 %http_ows_done
+; http_ows_skip: (vaddr 0x2224)
+2224: 48 ff c7 ; src/http.0:493
+2227: eb f1 ; src/http.0:494 %http_ows
+; http_ows_done: (vaddr 0x2229)
+2229: c3 ; src/http.0:496
+; http_ieq: (vaddr 0x222a)
+222a: 44 8a 1f ; src/http.0:500
+222d: 41 80 cb 20 ; src/http.0:501
+2231: 44 3a 18 ; src/http.0:502
+2234: 75 11 ; src/http.0:503 %http_ieq_no
+2236: 48 ff c7 ; src/http.0:504
+2239: 48 ff c0 ; src/http.0:505
+223c: 48 ff c9 ; src/http.0:506
+223f: 75 e9 ; src/http.0:507 %http_ieq
+2241: b8 01 00 00 00 ; src/http.0:508
+2246: c3 ; src/http.0:509
+; http_ieq_no: (vaddr 0x2247)
+2247: 31 c0 ; src/http.0:511
+2249: c3 ; src/http.0:512
+
+; .rodata
+; cli_default_model: (vaddr 0x224a)
+224a: 67 70 74 2d 34 6f 2d 6d 69 6e 69 00 ; src/cli.0:294
+; cli_default_url: (vaddr 0x2256)
+2256: 68 74 74 70 73 3a 2f 2f 61 70 69 2e 6f 70 65 6e ; src/cli.0:296
+2266: 61 69 2e 63 6f 6d 2f 76 31 2f 63 68 61 74 2f 63
+2276: 6f 6d 70 6c 65 74 69 6f 6e 73 00
+; cli_flag_end: (vaddr 0x2281)
+2281: 2d 2d 00 ; src/cli.0:298
+; cli_flag_print_short: (vaddr 0x2284)
+2284: 2d 70 00 ; src/cli.0:300
+; cli_flag_print: (vaddr 0x2287)
+2287: 2d 2d 70 72 69 6e 74 00 ; src/cli.0:302
+; cli_flag_json: (vaddr 0x228f)
+228f: 2d 2d 6a 73 6f 6e 00 ; src/cli.0:304
+; cli_flag_model: (vaddr 0x2296)
+2296: 2d 2d 6d 6f 64 65 6c 00 ; src/cli.0:306
+; cli_flag_url: (vaddr 0x229e)
+229e: 2d 2d 61 70 69 2d 75 72 6c 00 ; src/cli.0:308
+; cli_flag_system: (vaddr 0x22a8)
+22a8: 2d 2d 73 79 73 74 65 6d 00 ; src/cli.0:310
+; cli_flag_turns: (vaddr 0x22b1)
+22b1: 2d 2d 6d 61 78 2d 74 75 72 6e 73 00 ; src/cli.0:312
+; cli_flag_help: (vaddr 0x22bd)
+22bd: 2d 2d 68 65 6c 70 00 ; src/cli.0:314
+; cli_flag_help_short: (vaddr 0x22c4)
+22c4: 2d 68 00 ; src/cli.0:316
+; cli_flag_version: (vaddr 0x22c7)
+22c7: 2d 2d 76 65 72 73 69 6f 6e 00 ; src/cli.0:318
+; cli_flag_version_short: (vaddr 0x22d1)
+22d1: 2d 76 00 ; src/cli.0:320
+; cli_version_text: (vaddr 0x22d4)
+22d4: 70 69 2d 7a 65 72 6f 20 30 2e 31 2e 30 00 ; src/cli.0:322
+; cli_usage: (vaddr 0x22e2)
+22e2: 55 73 61 67 65 3a 20 70 69 2d 7a 65 72 6f 20 5b ; src/cli.0:324
+22f2: 6f 70 74 69 6f 6e 73 5d 20 5b 2d 2d 5d 20 5b 70
+2302: 72 6f 6d 70 74 5d 0a 20 20 2d 70 2c 20 2d 2d 70
+2312: 72 69 6e 74 20 20 41 73 6b 20 6f 6e 63 65 20 28
+2322: 70 72 6f 6d 70 74 20 6f 72 20 73 74 64 69 6e 29
+2332: 0a 20 20 2d 2d 6d 6f 64 65 6c 20 4d 4f 44 45 4c
+2342: 20 28 67 70 74 2d 34 6f 2d 6d 69 6e 69 29 0a 20
+2352: 20 2d 2d 61 70 69 2d 75 72 6c 20 55 52 4c 20 28
+2362: 66 75 6c 6c 20 65 6e 64 70 6f 69 6e 74 29 0a 20
+2372: 20 2d 2d 73 79 73 74 65 6d 20 54 45 58 54 0a 20
+2382: 20 2d 2d 6d 61 78 2d 74 75 72 6e 73 20 4e 20 28
+2392: 31 30 29 0a 20 20 2d 2d 6a 73 6f 6e 20 20 41 73
+23a2: 73 69 73 74 61 6e 74 20 4a 53 4f 4e 4c 0a 20 20
+23b2: 2d 76 2c 20 2d 2d 76 65 72 73 69 6f 6e 20 20 20
+23c2: 2d 68 2c 20 2d 2d 68 65 6c 70 0a 44 65 66 61 75
+23d2: 6c 74 3a 20 6c 69 6e 65 20 52 45 50 4c 20 75 6e
+23e2: 74 69 6c 20 45 4f 46 2e 00
+; cli_err_flag: (vaddr 0x23eb)
+23eb: 70 69 2d 7a 65 72 6f 3a 20 75 6e 6b 6e 6f 77 6e ; src/cli.0:326
+23fb: 20 6f 70 74 69 6f 6e 20 28 73 65 65 20 2d 2d 68
+240b: 65 6c 70 29 00
+; cli_err_extra: (vaddr 0x2410)
+2410: 70 69 2d 7a 65 72 6f 3a 20 65 78 70 65 63 74 65 ; src/cli.0:328
+2420: 64 20 61 74 20 6d 6f 73 74 20 6f 6e 65 20 70 72
+2430: 6f 6d 70 74 20 61 72 67 75 6d 65 6e 74 00
+; cli_err_value: (vaddr 0x243e)
+243e: 70 69 2d 7a 65 72 6f 3a 20 6d 69 73 73 69 6e 67 ; src/cli.0:330
+244e: 20 6f 70 74 69 6f 6e 20 76 61 6c 75 65 20 28 73
+245e: 65 65 20 2d 2d 68 65 6c 70 29 00
+; cli_err_turns: (vaddr 0x2469)
+2469: 70 69 2d 7a 65 72 6f 3a 20 2d 2d 6d 61 78 2d 74 ; src/cli.0:332
+2479: 75 72 6e 73 20 72 65 71 75 69 72 65 73 20 61 20
+2489: 70 6f 73 69 74 69 76 65 20 69 6e 74 65 67 65 72
+2499: 20 6e 6f 20 67 72 65 61 74 65 72 20 74 68 61 6e
+24a9: 20 32 31 34 37 34 38 33 36 34 37 00
+; cli_err_read: (vaddr 0x24b5)
+24b5: 70 69 2d 7a 65 72 6f 3a 20 63 6f 75 6c 64 20 6e ; src/cli.0:334
+24c5: 6f 74 20 72 65 61 64 20 73 74 64 69 6e 00
+; cli_err_full: (vaddr 0x24d3)
+24d3: 70 69 2d 7a 65 72 6f 3a 20 73 74 64 69 6e 20 70 ; src/cli.0:336
+24e3: 72 6f 6d 70 74 20 65 78 63 65 65 64 73 20 36 35
+24f3: 35 33 35 20 62 79 74 65 73 00
+; cli_err_nul: (vaddr 0x24fd)
+24fd: 70 69 2d 7a 65 72 6f 3a 20 73 74 64 69 6e 20 70 ; src/cli.0:338
+250d: 72 6f 6d 70 74 20 63 6f 6e 74 61 69 6e 73 20 61
+251d: 20 4e 55 4c 20 62 79 74 65 00
+; cli_err_no_prompt: (vaddr 0x2527)
+2527: 70 69 2d 7a 65 72 6f 3a 20 6e 6f 20 70 72 6f 6d ; src/cli.0:340
+2537: 70 74 20 70 72 6f 76 69 64 65 64 00
+; lf: (vaddr 0x2543)
+2543: 0a 00 ; src/core.0:286
+; err_full: (vaddr 0x2545)
+2545: 70 69 2d 7a 65 72 6f 3a 20 34 20 4d 69 42 20 68 ; src/core.0:288
+2555: 69 73 74 6f 72 79 20 6c 69 6d 69 74 20 72 65 61
+2565: 63 68 65 64 00
+; err_json: (vaddr 0x256a)
+256a: 70 69 2d 7a 65 72 6f 3a 20 69 6e 76 61 6c 69 64 ; src/core.0:290
+257a: 20 63 6f 6d 70 6c 65 74 69 6f 6e 20 6f 72 20 74
+258a: 6f 6f 6c 20 61 72 67 75 6d 65 6e 74 73 00
+; err_turns: (vaddr 0x2598)
+2598: 70 69 2d 7a 65 72 6f 3a 20 6d 61 78 69 6d 75 6d ; src/core.0:292
+25a8: 20 74 75 72 6e 73 20 72 65 61 63 68 65 64 00
+; err_post: (vaddr 0x25b7)
+25b7: 70 69 2d 7a 65 72 6f 3a 20 72 65 71 75 65 73 74 ; src/core.0:294
+25c7: 20 66 61 69 6c 65 64 20 28 74 72 61 6e 73 70 6f
+25d7: 72 74 2c 20 48 54 54 50 20 73 74 61 74 75 73 20
+25e7: 6f 72 20 72 65 73 70 6f 6e 73 65 20 73 69 7a 65
+25f7: 29 00
+; prompt: (vaddr 0x25f9)
+25f9: 59 6f 75 20 61 72 65 20 61 20 63 6f 64 69 6e 67 ; src/core.0:296
+2609: 20 61 73 73 69 73 74 61 6e 74 20 72 75 6e 6e 69
+2619: 6e 67 20 69 6e 73 69 64 65 20 70 69 2c 20 61 20
+2629: 63 6f 64 69 6e 67 20 61 67 65 6e 74 20 68 61 72
+2639: 6e 65 73 73 2e 20 48 65 6c 70 20 75 73 65 72 73
+2649: 20 69 6e 73 70 65 63 74 20 66 69 6c 65 73 2c 20
+2659: 72 75 6e 20 63 6f 6d 6d 61 6e 64 73 2c 20 61 6e
+2669: 64 20 6d 6f 64 69 66 79 20 63 6f 64 65 2e 20 52
+2679: 65 61 64 20 62 65 66 6f 72 65 20 65 64 69 74 69
+2689: 6e 67 2e 20 55 73 65 20 72 65 61 64 20 66 6f 72
+2699: 20 74 65 78 74 20 28 6f 66 66 73 65 74 20 69 73
+26a9: 20 31 2d 62 61 73 65 64 29 2c 20 65 64 69 74 20
+26b9: 66 6f 72 20 6f 6e 65 20 75 6e 69 71 75 65 20 65
+26c9: 78 61 63 74 20 72 65 70 6c 61 63 65 6d 65 6e 74
+26d9: 2c 20 77 72 69 74 65 20 66 6f 72 20 63 6f 6d 70
+26e9: 6c 65 74 65 20 66 69 6c 65 73 20 61 6e 64 20 62
+26f9: 61 73 68 20 66 6f 72 20 63 6f 6d 6d 61 6e 64 73
+2709: 2e 20 56 65 72 69 66 79 20 63 68 61 6e 67 65 73
+2719: 20 61 6e 64 20 72 65 70 6f 72 74 20 63 6f 6e 63
+2729: 69 73 65 20 72 65 73 75 6c 74 73 2e 00
+; prefix: (vaddr 0x2736)
+2736: 7b 22 6d 6f 64 65 6c 22 3a 00 ; src/core.0:298
+; user_start: (vaddr 0x2740)
+2740: 2c 7b 22 72 6f 6c 65 22 3a 22 75 73 65 72 22 2c ; src/core.0:300
+2750: 22 63 6f 6e 74 65 6e 74 22 3a 00
+; tool_start: (vaddr 0x275b)
+275b: 2c 7b 22 72 6f 6c 65 22 3a 22 74 6f 6f 6c 22 2c ; src/core.0:302
+276b: 22 74 6f 6f 6c 5f 63 61 6c 6c 5f 69 64 22 3a 00
+; tool_content: (vaddr 0x277b)
+277b: 2c 22 63 6f 6e 74 65 6e 74 22 3a 00 ; src/core.0:304
+; choices: (vaddr 0x2787)
+2787: 63 68 6f 69 63 65 73 00 ; src/core.0:306
+; message: (vaddr 0x278f)
+278f: 6d 65 73 73 61 67 65 00 ; src/core.0:308
+; calls: (vaddr 0x2797)
+2797: 74 6f 6f 6c 5f 63 61 6c 6c 73 00 ; src/core.0:310
+; id: (vaddr 0x27a2)
+27a2: 69 64 00 ; src/core.0:312
+; function: (vaddr 0x27a5)
+27a5: 66 75 6e 63 74 69 6f 6e 00 ; src/core.0:314
+; name: (vaddr 0x27ae)
+27ae: 6e 61 6d 65 00 ; src/core.0:316
+; arguments: (vaddr 0x27b3)
+27b3: 61 72 67 75 6d 65 6e 74 73 00 ; src/core.0:318
+; content: (vaddr 0x27bd)
+27bd: 63 6f 6e 74 65 6e 74 00 ; src/core.0:320
+; schema: (vaddr 0x27c5)
+27c5: 2c 22 74 6f 6f 6c 73 22 3a 5b 7b 22 74 79 70 65 ; src/core.0:322
+27d5: 22 3a 22 66 75 6e 63 74 69 6f 6e 22 2c 22 66 75
+27e5: 6e 63 74 69 6f 6e 22 3a 7b 22 6e 61 6d 65 22 3a
+27f5: 22 72 65 61 64 22 2c 22 70 61 72 61 6d 65 74 65
+2805: 72 73 22 3a 7b 22 74 79 70 65 22 3a 22 6f 62 6a
+2815: 65 63 74 22 2c 22 70 72 6f 70 65 72 74 69 65 73
+2825: 22 3a 7b 22 70 61 74 68 22 3a 7b 22 74 79 70 65
+2835: 22 3a 22 73 74 72 69 6e 67 22 7d 2c 22 6f 66 66
+2845: 73 65 74 22 3a 7b 22 74 79 70 65 22 3a 22 69 6e
+2855: 74 65 67 65 72 22 2c 22 6d 69 6e 69 6d 75 6d 22
+2865: 3a 31 7d 2c 22 6c 69 6d 69 74 22 3a 7b 22 74 79
+2875: 70 65 22 3a 22 69 6e 74 65 67 65 72 22 2c 22 6d
+2885: 69 6e 69 6d 75 6d 22 3a 31 7d 7d 2c 22 72 65 71
+2895: 75 69 72 65 64 22 3a 5b 22 70 61 74 68 22 5d 7d
+28a5: 7d 7d 2c 7b 22 74 79 70 65 22 3a 22 66 75 6e 63
+28b5: 74 69 6f 6e 22 2c 22 66 75 6e 63 74 69 6f 6e 22
+28c5: 3a 7b 22 6e 61 6d 65 22 3a 22 77 72 69 74 65 22
+28d5: 2c 22 70 61 72 61 6d 65 74 65 72 73 22 3a 7b 22
+28e5: 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22 2c 22
+28f5: 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22 70 61
+2905: 74 68 22 3a 7b 22 74 79 70 65 22 3a 22 73 74 72
+2915: 69 6e 67 22 7d 2c 22 63 6f 6e 74 65 6e 74 22 3a
+2925: 7b 22 74 79 70 65 22 3a 22 73 74 72 69 6e 67 22
+2935: 7d 7d 2c 22 72 65 71 75 69 72 65 64 22 3a 5b 22
+2945: 70 61 74 68 22 2c 22 63 6f 6e 74 65 6e 74 22 5d
+2955: 7d 7d 7d 2c 7b 22 74 79 70 65 22 3a 22 66 75 6e
+2965: 63 74 69 6f 6e 22 2c 22 66 75 6e 63 74 69 6f 6e
+2975: 22 3a 7b 22 6e 61 6d 65 22 3a 22 65 64 69 74 22
+2985: 2c 22 70 61 72 61 6d 65 74 65 72 73 22 3a 7b 22
+2995: 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22 2c 22
+29a5: 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22 70 61
+29b5: 74 68 22 3a 7b 22 74 79 70 65 22 3a 22 73 74 72
+29c5: 69 6e 67 22 7d 2c 22 65 64 69 74 73 22 3a 7b 22
+29d5: 74 79 70 65 22 3a 22 61 72 72 61 79 22 2c 22 6d
+29e5: 69 6e 49 74 65 6d 73 22 3a 31 2c 22 6d 61 78 49
+29f5: 74 65 6d 73 22 3a 31 2c 22 69 74 65 6d 73 22 3a
+2a05: 7b 22 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22
+2a15: 2c 22 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22
+2a25: 6f 6c 64 54 65 78 74 22 3a 7b 22 74 79 70 65 22
+2a35: 3a 22 73 74 72 69 6e 67 22 7d 2c 22 6e 65 77 54
+2a45: 65 78 74 22 3a 7b 22 74 79 70 65 22 3a 22 73 74
+2a55: 72 69 6e 67 22 7d 7d 2c 22 72 65 71 75 69 72 65
+2a65: 64 22 3a 5b 22 6f 6c 64 54 65 78 74 22 2c 22 6e
+2a75: 65 77 54 65 78 74 22 5d 7d 7d 7d 2c 22 72 65 71
+2a85: 75 69 72 65 64 22 3a 5b 22 70 61 74 68 22 2c 22
+2a95: 65 64 69 74 73 22 5d 7d 7d 7d 2c 7b 22 74 79 70
+2aa5: 65 22 3a 22 66 75 6e 63 74 69 6f 6e 22 2c 22 66
+2ab5: 75 6e 63 74 69 6f 6e 22 3a 7b 22 6e 61 6d 65 22
+2ac5: 3a 22 62 61 73 68 22 2c 22 70 61 72 61 6d 65 74
+2ad5: 65 72 73 22 3a 7b 22 74 79 70 65 22 3a 22 6f 62
+2ae5: 6a 65 63 74 22 2c 22 70 72 6f 70 65 72 74 69 65
+2af5: 73 22 3a 7b 22 63 6f 6d 6d 61 6e 64 22 3a 7b 22
+2b05: 74 79 70 65 22 3a 22 73 74 72 69 6e 67 22 7d 2c
+2b15: 22 74 69 6d 65 6f 75 74 22 3a 7b 22 74 79 70 65
+2b25: 22 3a 22 69 6e 74 65 67 65 72 22 2c 22 6d 69 6e
+2b35: 69 6d 75 6d 22 3a 31 7d 7d 2c 22 72 65 71 75 69
+2b45: 72 65 64 22 3a 5b 22 63 6f 6d 6d 61 6e 64 22 5d
+2b55: 7d 7d 7d 5d 2c 22 6d 65 73 73 61 67 65 73 22 3a
+2b65: 5b 7b 22 72 6f 6c 65 22 3a 22 73 79 73 74 65 6d
+2b75: 22 2c 22 63 6f 6e 74 65 6e 74 22 3a 00
+; role: (vaddr 0x2b82)
+2b82: 72 6f 6c 65 00 ; src/core.0:324
+; assistant: (vaddr 0x2b87)
+2b87: 61 73 73 69 73 74 61 6e 74 00 ; src/core.0:326
+; call_type: (vaddr 0x2b91)
+2b91: 74 79 70 65 00 ; src/core.0:328
+; j_true_data: (vaddr 0x2b96)
+2b96: 74 72 75 65 00 ; src/json.0:324
+; j_false_data: (vaddr 0x2b9b)
+2b9b: 66 61 6c 73 65 00 ; src/json.0:326
+; j_null_data: (vaddr 0x2ba1)
+2ba1: 6e 75 6c 6c 00 ; src/json.0:328
+; tl_name_read: (vaddr 0x2ba6)
+2ba6: 72 65 61 64 00 ; src/tools.0:515
+; tl_name_write: (vaddr 0x2bab)
+2bab: 77 72 69 74 65 00 ; src/tools.0:517
+; tl_name_edit: (vaddr 0x2bb1)
+2bb1: 65 64 69 74 00 ; src/tools.0:519
+; tl_name_bash: (vaddr 0x2bb6)
+2bb6: 62 61 73 68 00 ; src/tools.0:521
+; tl_key_path: (vaddr 0x2bbb)
+2bbb: 70 61 74 68 00 ; src/tools.0:523
+; tl_key_offset: (vaddr 0x2bc0)
+2bc0: 6f 66 66 73 65 74 00 ; src/tools.0:525
+; tl_key_limit: (vaddr 0x2bc7)
+2bc7: 6c 69 6d 69 74 00 ; src/tools.0:527
+; tl_key_content: (vaddr 0x2bcd)
+2bcd: 63 6f 6e 74 65 6e 74 00 ; src/tools.0:529
+; tl_key_edits: (vaddr 0x2bd5)
+2bd5: 65 64 69 74 73 00 ; src/tools.0:531
+; tl_key_old: (vaddr 0x2bdb)
+2bdb: 6f 6c 64 54 65 78 74 00 ; src/tools.0:533
+; tl_key_new: (vaddr 0x2be3)
+2be3: 6e 65 77 54 65 78 74 00 ; src/tools.0:535
+; tl_key_command: (vaddr 0x2beb)
+2beb: 63 6f 6d 6d 61 6e 64 00 ; src/tools.0:537
+; tl_key_timeout: (vaddr 0x2bf3)
+2bf3: 74 69 6d 65 6f 75 74 00 ; src/tools.0:539
+; tl_trunc: (vaddr 0x2bfb)
+2bfb: 0a 5b 4f 75 74 70 75 74 20 74 72 75 6e 63 61 74 ; src/tools.0:541
+2c0b: 65 64 5d 0a 00
+; tl_ok: (vaddr 0x2c10)
+2c10: 4f 4b 00 ; src/tools.0:543
+; tl_err_tool: (vaddr 0x2c13)
+2c13: 45 72 72 6f 72 3a 20 75 6e 6b 6e 6f 77 6e 20 74 ; src/tools.0:545
+2c23: 6f 6f 6c 00
+; tl_err_args: (vaddr 0x2c27)
+2c27: 45 72 72 6f 72 3a 20 6d 69 73 73 69 6e 67 2c 20 ; src/tools.0:547
+2c37: 69 6e 76 61 6c 69 64 2c 20 6f 72 20 6f 76 65 72
+2c47: 73 69 7a 65 64 20 74 6f 6f 6c 20 61 72 67 75 6d
+2c57: 65 6e 74 00
+; tl_err_edit: (vaddr 0x2c5b)
+2c5b: 45 72 72 6f 72 3a 20 70 72 6f 76 69 64 65 20 6f ; src/tools.0:549
+2c6b: 6e 65 20 72 65 70 6c 61 63 65 6d 65 6e 74 20 77
+2c7b: 69 74 68 20 6e 6f 6e 65 6d 70 74 79 20 6f 6c 64
+2c8b: 54 65 78 74 20 61 6e 64 20 73 74 72 69 6e 67 20
+2c9b: 6e 65 77 54 65 78 74 00
+; tl_err_missing: (vaddr 0x2ca3)
+2ca3: 45 72 72 6f 72 3a 20 6f 6c 64 54 65 78 74 20 6e ; src/tools.0:551
+2cb3: 6f 74 20 66 6f 75 6e 64 00
+; tl_err_multiple: (vaddr 0x2cbc)
+2cbc: 45 72 72 6f 72 3a 20 6f 6c 64 54 65 78 74 20 6f ; src/tools.0:553
+2ccc: 63 63 75 72 73 20 6d 6f 72 65 20 74 68 61 6e 20
+2cdc: 6f 6e 63 65 00
+; tl_err_open: (vaddr 0x2ce1)
+2ce1: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/tools.0:555
+2cf1: 20 6f 70 65 6e 20 66 69 6c 65 00
+; tl_err_read: (vaddr 0x2cfc)
+2cfc: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/tools.0:557
+2d0c: 20 72 65 61 64 20 66 69 6c 65 00
+; tl_err_write: (vaddr 0x2d17)
+2d17: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/tools.0:559
+2d27: 20 77 72 69 74 65 20 66 69 6c 65 00
+; tl_err_size: (vaddr 0x2d33)
+2d33: 45 72 72 6f 72 3a 20 66 69 6c 65 20 65 78 63 65 ; src/tools.0:561
+2d43: 65 64 73 20 74 68 65 20 31 20 4d 69 42 20 65 64
+2d53: 69 74 20 6c 69 6d 69 74 00
+; tl_err_shell: (vaddr 0x2d5c)
+2d5c: 45 72 72 6f 72 3a 20 73 68 65 6c 6c 20 66 61 69 ; src/tools.0:563
+2d6c: 6c 65 64 00
+; tr_bash: (vaddr 0x2d70)
+2d70: 2f 62 69 6e 2f 62 61 73 68 00 ; src/transport.0:634
+; tr_timeout: (vaddr 0x2d7a)
+2d7a: 2f 75 73 72 2f 62 69 6e 2f 74 69 6d 65 6f 75 74 ; src/transport.0:636
+2d8a: 00
+; tr_devnull: (vaddr 0x2d8b)
+2d8b: 2f 64 65 76 2f 6e 75 6c 6c 00 ; src/transport.0:638
+; tr_kill_after: (vaddr 0x2d95)
+2d95: 2d 2d 6b 69 6c 6c 2d 61 66 74 65 72 3d 32 73 00 ; src/transport.0:640
+; tr_bash_c: (vaddr 0x2da5)
+2da5: 2d 63 00 ; src/transport.0:642
+; tr_curl: (vaddr 0x2da8)
+2da8: 2f 75 73 72 2f 62 69 6e 2f 63 75 72 6c 00 ; src/transport.0:644
+; tr_disable: (vaddr 0x2db6)
+2db6: 2d 2d 64 69 73 61 62 6c 65 00 ; src/transport.0:646
+; tr_silent: (vaddr 0x2dc0)
+2dc0: 2d 2d 73 69 6c 65 6e 74 00 ; src/transport.0:648
+; tr_globoff: (vaddr 0x2dc9)
+2dc9: 2d 2d 67 6c 6f 62 6f 66 66 00 ; src/transport.0:650
+; tr_proto: (vaddr 0x2dd3)
+2dd3: 2d 2d 70 72 6f 74 6f 00 ; src/transport.0:652
+; tr_protocols: (vaddr 0x2ddb)
+2ddb: 3d 68 74 74 70 2c 68 74 74 70 73 00 ; src/transport.0:654
+; tr_no_proxy: (vaddr 0x2de7)
+2de7: 2d 2d 6e 6f 70 72 6f 78 79 00 ; src/transport.0:656
+; tr_all_hosts: (vaddr 0x2df1)
+2df1: 2a 00 ; src/transport.0:658
+; tr_max_time: (vaddr 0x2df3)
+2df3: 2d 2d 6d 61 78 2d 74 69 6d 65 00 ; src/transport.0:660
+; tr_curl_secs: (vaddr 0x2dfe)
+2dfe: 31 32 30 00 ; src/transport.0:662
+; tr_data_arg: (vaddr 0x2e02)
+2e02: 2d 2d 64 61 74 61 2d 62 69 6e 61 72 79 00 ; src/transport.0:664
+; tr_data_value: (vaddr 0x2e10)
+2e10: 40 2d 00 ; src/transport.0:666
+; tr_header_arg: (vaddr 0x2e13)
+2e13: 2d 2d 68 65 61 64 65 72 00 ; src/transport.0:668
+; tr_json_header: (vaddr 0x2e1c)
+2e1c: 43 6f 6e 74 65 6e 74 2d 54 79 70 65 3a 20 61 70 ; src/transport.0:670
+2e2c: 70 6c 69 63 61 74 69 6f 6e 2f 6a 73 6f 6e 00
+; tr_auth_header: (vaddr 0x2e3b)
+2e3b: 40 2f 70 72 6f 63 2f 73 65 6c 66 2f 66 64 2f 39 ; src/transport.0:672
+2e4b: 00
+; tr_arg_end: (vaddr 0x2e4c)
+2e4c: 2d 2d 00 ; src/transport.0:674
+; tr_base_env: (vaddr 0x2e4f)
+2e4f: 4f 50 45 4e 41 49 5f 42 41 53 45 5f 55 52 4c 3d ; src/transport.0:676
+2e5f: 00
+; tr_key_env: (vaddr 0x2e60)
+2e60: 4f 50 45 4e 41 49 5f 41 50 49 5f 4b 45 59 3d 00 ; src/transport.0:678
+; tr_mem_name: (vaddr 0x2e70)
+2e70: 70 69 2d 7a 65 72 6f 00 ; src/transport.0:680
+; tr_bearer: (vaddr 0x2e78)
+2e78: 41 75 74 68 6f 72 69 7a 61 74 69 6f 6e 3a 20 42 ; src/transport.0:682
+2e88: 65 61 72 65 72 20 00
+; tr_linefeed: (vaddr 0x2e8f)
+2e8f: 0a 00 ; src/transport.0:684
+; tr_shell_failed: (vaddr 0x2e91)
+2e91: 0a 5b 63 6f 6d 6d 61 6e 64 20 66 61 69 6c 65 64 ; src/transport.0:686
+2ea1: 5d 0a 00
+; tr_shell_timeout: (vaddr 0x2ea4)
+2ea4: 0a 5b 63 6f 6d 6d 61 6e 64 20 74 69 6d 65 64 20 ; src/transport.0:688
+2eb4: 6f 75 74 5d 0a 00
+; tr_shell_truncated: (vaddr 0x2eba)
+2eba: 0a 5b 6f 75 74 70 75 74 20 74 72 75 6e 63 61 74 ; src/transport.0:690
+2eca: 65 64 5d 0a 00
+; tr_fail_http: (vaddr 0x2ecf)
+2ecf: 2d 2d 66 61 69 6c 00 ; src/transport.0:701
+; http_prefix: (vaddr 0x2ed6)
+2ed6: 68 74 74 70 3a 2f 2f 31 32 37 2e 30 2e 30 2e 31 ; src/http.0:515
+2ee6: 3a 00
+; http_post_text: (vaddr 0x2ee8)
+2ee8: 50 4f 53 54 20 00 ; src/http.0:517
+; http_host_text: (vaddr 0x2eee)
+2eee: 20 48 54 54 50 2f 31 2e 30 0d 0a 48 6f 73 74 3a ; src/http.0:519
+2efe: 20 31 32 37 2e 30 2e 30 2e 31 3a 00
+; http_headers_text: (vaddr 0x2f0a)
+2f0a: 0d 0a 43 6f 6e 74 65 6e 74 2d 54 79 70 65 3a 20 ; src/http.0:521
+2f1a: 61 70 70 6c 69 63 61 74 69 6f 6e 2f 6a 73 6f 6e
+2f2a: 0d 0a 43 6f 6e 6e 65 63 74 69 6f 6e 3a 20 63 6c
+2f3a: 6f 73 65 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e
+2f4a: 67 74 68 3a 20 00
+; http_crlf2: (vaddr 0x2f50)
+2f50: 0d 0a 0d 0a 00 ; src/http.0:523
+; http_content_name: (vaddr 0x2f55)
+2f55: 63 6f 6e 74 65 6e 74 2d 6c 65 6e 67 74 68 00 ; src/http.0:525
+; http_transfer_name: (vaddr 0x2f64)
+2f64: 74 72 61 6e 73 66 65 72 2d 65 6e 63 6f 64 69 6e ; src/http.0:527
+2f74: 67 00
+
+; .bss
+; envp: (vaddr 0x3000)
+; src/cli.0:274: 8 zero-filled bytes at 0x3000
+; model: (vaddr 0x3008)
+; src/cli.0:276: 8 zero-filled bytes at 0x3008
+; url: (vaddr 0x3010)
+; src/cli.0:278: 8 zero-filled bytes at 0x3010
+; system: (vaddr 0x3018)
+; src/cli.0:280: 8 zero-filled bytes at 0x3018
+; jsonmode: (vaddr 0x3020)
+; src/cli.0:282: 4 zero-filled bytes at 0x3020
+; turns: (vaddr 0x3024)
+; src/cli.0:284: 4 zero-filled bytes at 0x3024
+; cursor: (vaddr 0x3028)
+; src/cli.0:286: 8 zero-filled bytes at 0x3028
+; toolname: (vaddr 0x3030)
+; src/cli.0:288: 128 zero-filled bytes at 0x3030
+; cli_input: (vaddr 0x30b0)
+; src/cli.0:290: 65536 zero-filled bytes at 0x30b0
+; cli_chunk: (vaddr 0x130b0)
+; src/cli.0:292: 4096 zero-filled bytes at 0x130b0
+; body: (vaddr 0x140b0)
+; src/core.0:280: 4194304 zero-filled bytes at 0x140b0
+; body_end: (vaddr 0x4140b0)
+; src/core.0:282: 4 zero-filled bytes at 0x4140b0
+; scratch: (vaddr 0x4140b4)
+; src/core.0:284: 2097153 zero-filled bytes at 0x4140b4
+; tl_path: (vaddr 0x6140b5)
+; src/tools.0:566: 4096 zero-filled bytes at 0x6140b5
+; tl_block: (vaddr 0x6150b5)
+; tl_content: (vaddr 0x6150b5)
+; src/tools.0:570: 1048576 zero-filled bytes at 0x6150b5
+; tl_result: (vaddr 0x7150b5)
+; tl_old: (vaddr 0x7150b5)
+; src/tools.0:573: 1048576 zero-filled bytes at 0x7150b5
+; tl_prefix: (vaddr 0x8150b5)
+; src/tools.0:575: 4194304 zero-filled bytes at 0x8150b5
+; tr_emptyenv: (vaddr 0xc150b5)
+; src/transport.0:692: 8 zero-filled bytes at 0xc150b5
+; tr_discard: (vaddr 0xc150bd)
+; src/transport.0:694: 4096 zero-filled bytes at 0xc150bd
+; tl_file: (vaddr 0xc160bd)
+; tr_output: (vaddr 0xc160bd)
+; src/transport.0:698: 2097280 zero-filled bytes at 0xc160bd

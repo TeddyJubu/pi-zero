@@ -1,0 +1,701 @@
+; Linux x86-64 transport. Shared result is valid until the next call.
+post:
+55 ; push rbp
+4889e5
+4154 ; r12 URL
+4155 ; r13 body fd
+4156 ; r14 header fd
+4989fc
+4989f6 ; r14 temporarily holds body
+e8 @tr_memfd
+85c0
+0f88 @tr_post_early
+4189c5
+4c89f7
+e8 @strlen
+4c89f6
+4889c2
+4489ef
+e8 @tr_write
+85c0
+0f85 @tr_post_bad_body
+4489ef
+e8 @tr_rewind
+85c0
+0f85 @tr_post_bad_body
+e8 @tr_auth
+4189c6 ; optional header fd (-1 means no bearer)
+; Build argv backwards on the stack; URL is after --.
+6a00
+4154
+488d05 @tr_arg_end
+50
+488d05 @tr_data_value
+50
+488d05 @tr_data_arg
+50
+488d05 @tr_json_header
+50
+488d05 @tr_header_arg
+50
+4585f6
+78 %tr_post_common
+488d05 @tr_auth_header
+50
+488d05 @tr_header_arg
+50
+tr_post_common:
+488d05 @tr_curl_secs
+50
+488d05 @tr_max_time
+50
+488d05 @tr_all_hosts
+50
+488d05 @tr_no_proxy
+50
+488d05 @tr_protocols
+50
+488d05 @tr_proto
+50
+488d05 @tr_globoff
+50
+488d05 @tr_fail_http
+50
+488d05 @tr_silent
+50
+488d05 @tr_disable
+50
+488d3d @tr_curl
+57
+4889e6
+4489ea
+4489f1
+e8 @tr_run
+; curl succeeds only if exit status and overflow flag are both zero
+09d0
+4189c4
+4585f6
+78 %tr_post_close_body
+4489f7
+e8 @tr_close
+tr_post_close_body:
+4489ef
+e8 @tr_close
+31c0
+4585e4
+75 %tr_post_done
+488d05 @tr_output
+eb %tr_post_done
+tr_post_bad_body:
+4489ef
+e8 @tr_close
+tr_post_early:
+31c0
+tr_post_done:
+488d65e8
+415e
+415d
+415c
+5d
+c3
+
+shell:
+55
+4889e5
+4154
+4989fc
+4883ec20
+89f0
+85c0
+75 %tr_duration
+b81e000000 ; default 30 seconds
+tr_duration:
+488d4df7 ; write decimal timeout backwards before this NUL
+c60100
+41b80a000000
+tr_duration_digit:
+31d2
+41f7f0
+80c230
+48ffc9
+8811
+85c0
+75 %tr_duration_digit
+6a00
+4154
+488d05 @tr_bash_c
+50
+488d05 @tr_bash
+50
+51
+488d05 @tr_arg_end
+50
+488d05 @tr_kill_after
+50
+488d3d @tr_timeout
+57
+4889e6
+baffffffff ; no stdin memfd: use /dev/null, merge stderr
+b9ffffffff
+e8 @tr_run
+4189d4 ; overflow flag
+85c0
+74 %tr_shell_trunc
+488d35 @tr_shell_failed
+3d007c0000
+75 %tr_shell_err_append
+488d35 @tr_shell_timeout
+tr_shell_err_append:
+e8 @tr_append
+tr_shell_trunc:
+4585e4
+74 %tr_shell_done
+488d35 @tr_shell_truncated
+e8 @tr_append
+tr_shell_done:
+488d05 @tr_output
+488d65f8
+415c
+5d
+c3
+
+; Append small diagnostic string (result buffer reserves 128 extra bytes).
+tr_append:
+56
+488d3d @tr_output
+e8 @strlen
+5e
+488d3d @tr_output
+4801c7
+tr_append_byte:
+8a06
+8807
+48ffc6
+48ffc7
+84c0
+75 %tr_append_byte
+c3
+
+; tr_auth(): create and rewind a header memfd only for URLs at the configured
+; proxy base. No credential is in argv or the execve environment.
+tr_auth:
+4155
+4156
+488d3d @tr_base_env
+e8 @tr_getenv
+4885c0
+0f84 @tr_auth_none
+4889c6
+4c89e7
+e8 @tr_baseok
+85c0
+0f84 @tr_auth_none
+488d3d @tr_key_env
+e8 @tr_getenv
+4885c0
+0f84 @tr_auth_none
+4989c6
+4889c1
+tr_key_scan:
+0fb611
+84d2
+74 %tr_key_end
+80fa21
+72 %tr_auth_none
+80fa7e
+77 %tr_auth_none
+48ffc1
+eb %tr_key_scan
+tr_key_end:
+4c29f1
+74 %tr_auth_none
+51
+e8 @tr_memfd
+59
+85c0
+78 %tr_auth_none
+4189c5
+51
+89c7
+488d35 @tr_bearer
+ba16000000
+e8 @tr_write
+5a
+85c0
+75 %tr_auth_bad
+4489ef
+4c89f6
+e8 @tr_write
+85c0
+75 %tr_auth_bad
+4489ef
+488d35 @tr_linefeed
+ba01000000
+e8 @tr_write
+85c0
+75 %tr_auth_bad
+4489ef
+e8 @tr_rewind
+85c0
+75 %tr_auth_bad
+4489e8
+eb %tr_auth_done
+tr_auth_bad:
+4489ef
+e8 @tr_close
+tr_auth_none:
+b8ffffffff
+tr_auth_done:
+415e
+415d
+c3
+
+; getenv by exact NAME= prefix, reading only the two requested entries.
+tr_getenv:
+4c8b05 @envp
+4d85c0
+74 %tr_env_none
+tr_env_next:
+498b30
+4885f6
+74 %tr_env_none
+4983c008
+4889f9
+tr_env_compare:
+8a01
+84c0
+74 %tr_env_found
+3a06
+75 %tr_env_next
+48ffc1
+48ffc6
+eb %tr_env_compare
+tr_env_found:
+4889f0
+c3
+tr_env_none:
+31c0
+c3
+
+; tr_baseok(URL,base): literal HTTP(S) base match, requiring a path boundary
+; before any suffix. Reject ambiguous authority syntax, fragments/control bytes
+; in the base, and backslashes/control bytes anywhere in the requested URL.
+tr_baseok:
+31c0
+803e68 ; h
+0f85 @tr_base_return
+807e0174
+0f85 @tr_base_return
+807e0274
+0f85 @tr_base_return
+807e0370
+0f85 @tr_base_return
+488d4e04
+803973 ; optional s
+75 %tr_base_colon
+48ffc1
+tr_base_colon:
+80393a
+0f85 @tr_base_return
+8079012f
+0f85 @tr_base_return
+8079022f
+0f85 @tr_base_return
+4883c103
+803900
+0f84 @tr_base_return
+80392f
+0f84 @tr_base_return
+; rcx tracks authority, ending at first slash; r9b tracks previous byte.
+4531c9
+tr_base_compare:
+8a16
+84d2
+74 %tr_base_boundary
+3a17
+75 %tr_base_return
+80fa21
+72 %tr_base_return
+80fa7e
+77 %tr_base_return
+80fa3f
+74 %tr_base_return
+80fa23
+74 %tr_base_return
+80fa5c
+74 %tr_base_return
+4839ce
+72 %tr_base_advance
+80fa2f
+75 %tr_base_auth_char
+48c7c1ffffffff ; all remaining positions are below this unsigned sentinel
+eb %tr_base_advance
+tr_base_auth_char:
+80fa40
+74 %tr_base_return
+80fa25
+74 %tr_base_return
+tr_base_advance:
+4188d1
+48ffc6
+48ffc7
+eb %tr_base_compare
+tr_base_boundary:
+8a17
+84d2
+74 %tr_base_ok
+4180f92f
+74 %tr_base_url_scan
+80fa2f
+75 %tr_base_return
+tr_base_url_scan:
+8a17
+84d2
+74 %tr_base_ok
+80fa21
+72 %tr_base_return
+80fa7e
+77 %tr_base_return
+80fa5c
+74 %tr_base_return
+48ffc7
+eb %tr_base_url_scan
+tr_base_ok:
+b801000000
+tr_base_return:
+c3
+
+; Create a CLOEXEC memfd at fd >= 10 so child dup2 cannot collide with it.
+tr_memfd:
+488d3d @tr_mem_name
+be01000000
+b83f010000
+0f05
+85c0
+78 %tr_memfd_done
+50
+89c7
+be06040000 ; F_DUPFD_CLOEXEC
+ba0a000000
+b848000000
+0f05
+5f
+50
+e8 @tr_close
+58
+tr_memfd_done:
+c3
+tr_close:
+b803000000
+0f05
+c3
+tr_rewind:
+31f6
+31d2
+b808000000
+0f05
+c3
+tr_write:
+4885d2
+74 %tr_write_done
+b801000000
+0f05
+4885c0
+7e %tr_write_check
+4801c6
+4829c2
+eb %tr_write
+tr_write_check:
+83f8fc
+74 %tr_write
+b8ffffffff
+c3
+tr_write_done:
+31c0
+c3
+
+; tr_run(path, argv, input_fd, header_fd) -> eax wait status/-1, edx overflow.
+; The poll/read loop drains a bounded capture even after the capture is full.
+; Once the child is reaped, don't wait for a background grandchild to close it.
+tr_run:
+55
+4889e5
+53
+4154
+4155
+4156
+4157
+4883ec38
+48897dd0 ; path at -48
+488975c8 ; argv at -56
+8955c4 ; input fd at -60
+894dc0 ; auth fd at -64
+488d7db8 ; pipe fds at -72 and -68
+be00000800 ; O_CLOEXEC
+b825010000 ; pipe2
+0f05
+4885c0
+0f88 @tr_run_early
+8b7db8
+be04000000 ; F_SETFL
+ba00080000 ; O_NONBLOCK on read side only
+b848000000
+0f05
+85c0
+0f88 @tr_run_close_both
+b839000000 ; fork
+0f05
+85c0
+0f88 @tr_run_close_both
+0f84 @tr_child
+4189c4
+8b7dbc
+e8 @tr_close
+488d1d @tr_output
+4531ed ; child reaped flag
+4531f6 ; capture length
+4531ff ; overflow flag
+8b45b8
+8945a8 ; pollfd.fd at -88
+c745ac01000000 ; events=POLLIN, revents=0
+tr_read_loop:
+4585ed
+75 %tr_pipe_read
+4489e7
+488d75b4 ; wait status at -76
+ba01000000 ; WNOHANG
+4531d2
+b83d000000 ; wait4
+0f05
+85c0
+78 %tr_wait_nonblock_error
+74 %tr_pipe_read
+41bd01000000
+tr_pipe_read:
+8b7db8
+4a8d3433 ; dest = rbx + r14
+ba00002000 ; 2 MiB for HTTP, 50 KiB for shell text
+837dc400
+79 %tr_cap_ready
+ba00c80000
+tr_cap_ready:
+4429f2
+75 %tr_read_call
+488d35 @tr_discard
+ba00100000
+tr_read_call:
+31c0
+0f05
+85c0
+74 %tr_block_wait
+78 %tr_read_error
+488d15 @tr_discard
+4839d6
+74 %tr_read_overflow
+4101c6
+eb %tr_read_loop
+tr_read_overflow:
+41bf01000000
+4585ed
+75 %tr_run_done
+eb %tr_read_loop
+tr_wait_nonblock_error:
+83f8fc
+74 %tr_read_loop
+eb %tr_run_failed
+tr_read_error:
+83f8fc
+0f84 @tr_read_loop
+83f8f5 ; EAGAIN
+75 %tr_run_failed
+4585ed
+75 %tr_run_done
+488d7da8
+be01000000
+ba64000000 ; wait up to 100 ms before checking child status again
+b807000000 ; poll
+0f05
+e9 @tr_read_loop
+tr_block_wait:
+4585ed
+75 %tr_run_done
+4489e7
+488d75b4
+31d2
+4531d2
+b83d000000
+0f05
+85c0
+79 %tr_run_done
+83f8fc
+74 %tr_block_wait
+tr_run_failed:
+c745b4ffffffff
+tr_run_done:
+8b7db8
+e8 @tr_close
+42c6043300 ; terminate result at rbx+r14
+8b45b4
+4489fa
+eb %tr_run_return
+tr_run_close_both:
+8b7dbc
+e8 @tr_close
+8b7db8
+e8 @tr_close
+tr_run_early:
+488d05 @tr_output
+c60000
+b8ffffffff
+31d2
+tr_run_return:
+4883c438
+415f
+415e
+415d
+415c
+5b
+5d
+c3
+
+tr_child:
+8b7db8
+e8 @tr_close
+8b7dc0
+85ff
+78 %tr_child_input
+be09000000
+b821000000 ; dup2(auth_fd, 9)
+0f05
+85c0
+0f88 @tr_child_failed
+tr_child_input:
+8b7dc4
+85ff
+79 %tr_child_dup_input
+488d3d @tr_devnull
+31f6
+31d2
+b802000000 ; open /dev/null read-only
+0f05
+85c0
+78 %tr_child_failed
+74 %tr_child_output
+4189c4
+89c7
+31f6
+b821000000
+0f05
+85c0
+78 %tr_child_failed
+4489e7
+e8 @tr_close
+eb %tr_child_output
+tr_child_dup_input:
+31f6
+b821000000
+0f05
+85c0
+78 %tr_child_failed
+tr_child_output:
+8b7dbc
+be01000000
+e8 @tr_dup_output
+837dc400
+79 %tr_child_exec
+8b7dbc
+be02000000
+e8 @tr_dup_output
+tr_child_exec:
+488b7dd0
+488b75c8
+488d15 @tr_emptyenv
+b83b000000 ; execve with clean environment
+0f05
+tr_child_failed:
+bf7f000000
+b83c000000
+0f05
+tr_dup_output:
+b821000000 ; dup2
+0f05
+85c0
+78 %tr_child_failed
+89f7
+be02000000 ; F_SETFD (for the case dst == src)
+31d2
+b848000000
+0f05
+85c0
+78 %tr_child_failed
+c3
+
+tr_bash:
+.str "/bin/bash"
+tr_timeout:
+.str "/usr/bin/timeout"
+tr_devnull:
+.str "/dev/null"
+tr_kill_after:
+.str "--kill-after=2s"
+tr_bash_c:
+.str "-c"
+tr_curl:
+.str "/usr/bin/curl"
+tr_disable:
+.str "--disable"
+tr_silent:
+.str "--silent"
+tr_globoff:
+.str "--globoff"
+tr_proto:
+.str "--proto"
+tr_protocols:
+.str "=http,https"
+tr_no_proxy:
+.str "--noproxy"
+tr_all_hosts:
+.str "*"
+tr_max_time:
+.str "--max-time"
+tr_curl_secs:
+.str "120"
+tr_data_arg:
+.str "--data-binary"
+tr_data_value:
+.str "@-"
+tr_header_arg:
+.str "--header"
+tr_json_header:
+.str "Content-Type: application/json"
+tr_auth_header:
+.str "@/proc/self/fd/9"
+tr_arg_end:
+.str "--"
+tr_base_env:
+.str "OPENAI_BASE_URL="
+tr_key_env:
+.str "OPENAI_API_KEY="
+tr_mem_name:
+.str "pi-zero"
+tr_bearer:
+.str "Authorization: Bearer "
+tr_linefeed:
+.str "\n"
+tr_shell_failed:
+.str "\n[command failed]\n"
+tr_shell_timeout:
+.str "\n[command timed out]\n"
+tr_shell_truncated:
+.str "\n[output truncated]\n"
+tr_emptyenv:
+.buf 8
+tr_discard:
+.buf 4096
+; Agent copies assistant into history BEFORE tools: edit may reuse HTTP storage.
+tl_file:
+tr_output:
+.buf 2097280
+
+tr_fail_http:
+.str "--fail"

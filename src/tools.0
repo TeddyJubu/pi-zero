@@ -1,0 +1,575 @@
+; tools(name, arguments) -> NUL-terminated result; buffers are reused per call.
+tools:
+53
+55
+4154
+4155
+4156
+4157
+4889fb ; rbx = name
+4889f5 ; rbp = arguments
+488d35 @tl_name_read
+e8 @eq
+85c0
+0f85 @tl_read
+4889df
+488d35 @tl_name_write
+e8 @eq
+85c0
+0f85 @tl_write
+4889df
+488d35 @tl_name_edit
+e8 @eq
+85c0
+0f85 @tl_edit
+4889df
+488d35 @tl_name_bash
+e8 @eq
+85c0
+75 %tl_bash
+488d05 @tl_err_tool
+e9 @tl_return
+
+tl_bash:
+4889ef
+488d35 @tl_key_command
+e8 @get
+4885c0
+0f84 @tl_bad_args
+4889c7
+488d35 @tl_content
+ba 00001000
+e8 @decode
+4885c0
+0f84 @tl_bad_args
+4889ef
+488d35 @tl_key_timeout
+e8 @get
+31f6
+4885c0
+74 %tl_bash_run
+4889c7
+e8 @atoi
+89c6
+tl_bash_run:
+488d3d @tl_content
+e8 @shell
+4885c0
+0f85 @tl_return
+488d05 @tl_err_shell
+e9 @tl_return
+
+tl_read:
+e8 @tl_parse_path
+85c0
+0f84 @tl_bad_args
+4531ed ; r13d = lines to skip
+4889ef
+488d35 @tl_key_offset
+e8 @get
+4885c0
+74 %tl_read_limit
+4889c7
+e8 @atoi
+85c0
+74 %tl_read_limit
+448d68ff ; offset - 1
+tl_read_limit:
+41be ffffffff ; default: no explicit line limit
+4889ef
+488d35 @tl_key_limit
+e8 @get
+4885c0
+74 %tl_read_open
+4889c7
+e8 @atoi
+85c0
+74 %tl_read_open
+4189c6
+tl_read_open:
+31f6
+31d2
+e8 @tl_open
+4885c0
+0f88 @tl_open_error
+4189c4 ; fd
+4531ff ; emitted line breaks
+488d2d @tl_result
+tl_read_block:
+31c0
+4489e7
+488d35 @tl_block
+ba 00200000
+0f05
+83f8fc
+74 %tl_read_block
+4885c0
+0f88 @tl_read_error_close
+74 %tl_read_finish
+4c8d0406 ; r8 = chunk end
+4c8d0d @tl_result
+4981c1 00c80000 ; r9 = end of the 50 KiB text window
+tl_read_byte:
+4c39c6
+73 %tl_read_block
+8a06
+48ffc6
+4585ed
+74 %tl_read_keep
+3c0a
+75 %tl_read_byte
+41ffcd
+eb %tl_read_byte
+tl_read_keep:
+4c39cd
+73 %tl_read_trunc
+4181ff d0070000
+73 %tl_read_trunc
+84c0
+7502
+b03f ; NUL can't be returned in a string
+884500
+48ffc5
+3c0a
+75 %tl_read_byte
+41ffc7
+41ffce
+75 %tl_read_byte
+eb %tl_read_finish
+tl_read_trunc:
+4889ef
+488d35 @tl_trunc
+ba 15000000 ; includes terminator
+e8 @copy
+488d68ff
+tl_read_finish:
+c6450000
+4489e7
+e8 @tl_close
+488d05 @tl_result
+e9 @tl_return
+
+tl_write:
+e8 @tl_parse_path
+85c0
+0f84 @tl_bad_args
+4889ef
+488d35 @tl_key_content
+e8 @get
+4885c0
+0f84 @tl_bad_args
+4889c7
+488d35 @tl_content
+ba 00001000
+e8 @decode
+4885c0
+0f84 @tl_bad_args
+4889c7
+e8 @strlen
+4989c5
+e8 @tl_open_write
+4885c0
+0f88 @tl_open_error
+4189c4
+89c7
+488d35 @tl_content
+4c89ea
+e8 @tl_write_all
+85c0
+0f88 @tl_write_error_close
+e9 @tl_write_finish
+
+tl_edit:
+e8 @tl_parse_path
+85c0
+0f84 @tl_bad_args
+4889eb ; default: flat arguments object
+4889ef
+488d35 @tl_key_edits
+e8 @get
+4885c0
+74 %tl_edit_fields
+80385b
+0f85 @tl_bad_edit
+4989c5
+4889ef
+488d35 @tl_key_old
+e8 @get
+4885c0
+0f85 @tl_bad_edit
+4889ef
+488d35 @tl_key_new
+e8 @get
+4885c0
+0f85 @tl_bad_edit
+4c89ef
+31f6
+e8 @item
+4885c0
+0f84 @tl_bad_edit
+80387b
+0f85 @tl_bad_edit
+4889c3
+4c89ef
+be 01000000
+e8 @item
+4885c0
+0f85 @tl_bad_edit
+tl_edit_fields:
+4889df
+488d35 @tl_key_old
+e8 @get
+4885c0
+0f84 @tl_bad_edit
+4889c7
+488d35 @tl_old
+ba 00001000
+e8 @decode
+4885c0
+0f84 @tl_bad_edit
+803800
+0f84 @tl_bad_edit
+4889c7
+e8 @strlen
+4889c5 ; rbp = old length
+4889df
+488d35 @tl_key_new
+e8 @get
+4885c0
+0f84 @tl_bad_edit
+4889c7
+488d35 @tl_content
+ba 00001000
+e8 @decode
+4885c0
+0f84 @tl_bad_edit
+4889c7
+e8 @strlen
+4989c6 ; r14 = new length
+31f6
+31d2
+e8 @tl_open
+4885c0
+0f88 @tl_open_error
+4189c4
+4531ed ; r13 = file length
+tl_edit_load:
+31c0
+4489e7
+488d35 @tl_file
+4c01ee
+ba 01001000
+4c29ea
+0f05
+83f8fc
+74 %tl_edit_load
+4885c0
+0f88 @tl_read_error_close
+74 %tl_edit_loaded
+4901c5
+4981fd 00001000
+76 %tl_edit_load
+4489e7
+e8 @tl_close
+488d05 @tl_err_size
+e9 @tl_return
+tl_edit_loaded:
+4489e7
+e8 @tl_close
+488d3d @tl_file
+4c89ee
+488d15 @tl_old
+89e9
+e8 @tl_find
+4885c0
+0f84 @tl_edit_missing
+4883f8ff
+0f84 @tl_edit_multiple
+4989c7
+488d0d @tl_file
+4929cf ; r15 = prefix length
+4c89eb
+4c29fb
+4829eb ; rbx = suffix length
+4801c5 ; rbp = suffix pointer
+e8 @tl_open_existing
+4885c0
+0f88 @tl_open_error
+4189c4
+89c7
+488d35 @tl_file
+4c89fa
+e8 @tl_write_all
+85c0
+0f88 @tl_write_error_close
+4489e7
+488d35 @tl_content
+4c89f2
+e8 @tl_write_all
+85c0
+78 %tl_write_error_close
+4489e7
+4889ee
+4889da
+e8 @tl_write_all
+85c0
+78 %tl_write_error_close
+tl_write_finish:
+4489e7
+e8 @tl_close
+4885c0
+78 %tl_write_error
+488d05 @tl_ok
+eb %tl_return
+
+tl_bad_edit:
+488d05 @tl_err_edit
+eb %tl_return
+tl_edit_missing:
+488d05 @tl_err_missing
+eb %tl_return
+tl_edit_multiple:
+488d05 @tl_err_multiple
+eb %tl_return
+tl_bad_args:
+488d05 @tl_err_args
+eb %tl_return
+tl_open_error:
+488d05 @tl_err_open
+eb %tl_return
+tl_read_error_close:
+4489e7
+e8 @tl_close
+488d05 @tl_err_read
+eb %tl_return
+tl_write_error_close:
+4489e7
+e8 @tl_close
+tl_write_error:
+488d05 @tl_err_write
+tl_return:
+415f
+415e
+415d
+415c
+5d
+5b
+c3
+
+; Parse required path from the original arguments in rbp.
+tl_parse_path:
+4889ef
+488d35 @tl_key_path
+e8 @get
+4885c0
+74 %tl_parse_path_ret
+4889c7
+488d35 @tl_path
+ba 00100000
+e8 @decode
+4885c0
+74 %tl_parse_path_ret
+803800
+0f95c0
+0fb6c0
+tl_parse_path_ret:
+c3
+
+; open(tl_path, esi, edx), retrying EINTR.
+tl_open:
+488d3d @tl_path
+tl_open_retry:
+b8 02000000
+0f05
+83f8fc
+74 %tl_open_retry
+c3
+
+tl_close:
+b8 03000000
+0f05
+c3
+
+tl_open_existing:
+be 01020000 ; O_WRONLY | O_TRUNC
+31d2
+eb %tl_open
+
+tl_open_write:
+e8 @tl_open_create
+83f8fe ; ENOENT: try creating parent directories
+75 %tl_open_write_ret
+e8 @tl_mkdir_parents
+eb %tl_open_create
+tl_open_write_ret:
+c3
+
+tl_open_create:
+be 41020000 ; O_WRONLY | O_CREAT | O_TRUNC
+ba a4010000 ; 0644
+eb %tl_open
+
+tl_mkdir_parents:
+488d3d @tl_path
+4c8d4701
+be ff010000 ; 0777, subject to umask
+tl_mkdir_scan:
+41803800
+74 %tl_mkdir_done
+4180382f
+75 %tl_mkdir_next
+41c60000
+tl_mkdir_retry:
+b8 53000000
+0f05
+83f8fc
+74 %tl_mkdir_retry
+41c6002f
+tl_mkdir_next:
+49ffc0
+eb %tl_mkdir_scan
+tl_mkdir_done:
+c3
+
+; write_all(fd, ptr, len) -> 0 or -1.
+tl_write_all:
+4885d2
+74 %tl_write_all_ok
+b8 01000000
+0f05
+83f8fc
+74 %tl_write_all
+4885c0
+7e %tl_write_all_fail
+4801c6
+4829c2
+eb %tl_write_all
+tl_write_all_ok:
+31c0
+c3
+tl_write_all_fail:
+83c8ff
+c3
+
+; KMP find(haystack, size, needle, nonzero size) -> match, 0, or -1.
+; r8d = current index, eax = matched prefix length, r10 = first match.
+tl_find:
+53
+488d1d @tl_prefix
+c703 00000000
+31c0
+41b8 01000000
+tl_prefix_loop:
+4139c8
+73 %tl_find_start
+468a0c02 ; r9b = needle[i]
+tl_prefix_compare:
+443a0c02 ; compare to needle[j]
+74 %tl_prefix_extend
+85c0
+74 %tl_prefix_store
+8b4483fc ; j = prefix[j-1]
+eb %tl_prefix_compare
+tl_prefix_extend:
+ffc0
+tl_prefix_store:
+42890483
+41ffc0
+eb %tl_prefix_loop
+tl_find_start:
+4531c0
+4531d2
+31c0
+tl_find_loop:
+4939f0
+73 %tl_find_done
+468a0c07 ; r9b = haystack[i]
+tl_find_compare:
+443a0c02
+74 %tl_find_extend
+85c0
+74 %tl_find_next
+8b4483fc
+eb %tl_find_compare
+tl_find_extend:
+ffc0
+39c8
+75 %tl_find_next
+4d85d2
+75 %tl_find_many
+458d5801
+4129cb
+4e8d141f ; first match = haystack + i + 1 - m
+8b4483fc ; continue with overlapping prefixes
+tl_find_next:
+41ffc0
+eb %tl_find_loop
+tl_find_many:
+4983caff
+tl_find_done:
+4c89d0
+5b
+c3
+
+tl_name_read:
+.str "read"
+tl_name_write:
+.str "write"
+tl_name_edit:
+.str "edit"
+tl_name_bash:
+.str "bash"
+tl_key_path:
+.str "path"
+tl_key_offset:
+.str "offset"
+tl_key_limit:
+.str "limit"
+tl_key_content:
+.str "content"
+tl_key_edits:
+.str "edits"
+tl_key_old:
+.str "oldText"
+tl_key_new:
+.str "newText"
+tl_key_command:
+.str "command"
+tl_key_timeout:
+.str "timeout"
+tl_trunc:
+.str "\n[Output truncated]\n"
+tl_ok:
+.str "OK"
+tl_err_tool:
+.str "Error: unknown tool"
+tl_err_args:
+.str "Error: missing, invalid, or oversized tool argument"
+tl_err_edit:
+.str "Error: provide one replacement with nonempty oldText and string newText"
+tl_err_missing:
+.str "Error: oldText not found"
+tl_err_multiple:
+.str "Error: oldText occurs more than once"
+tl_err_open:
+.str "Error: could not open file"
+tl_err_read:
+.str "Error: could not read file"
+tl_err_write:
+.str "Error: could not write file"
+tl_err_size:
+.str "Error: file exceeds the 1 MiB edit limit"
+tl_err_shell:
+.str "Error: shell failed"
+
+tl_path:
+.buf 4096
+; Read chunk and result reuse the mutually exclusive edit buffers.
+tl_block:
+tl_content:
+.buf 1048576
+tl_result:
+tl_old:
+.buf 1048576
+tl_prefix:
+.buf 4194304
