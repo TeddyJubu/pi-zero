@@ -7,6 +7,7 @@ test_real_write_long_prompt_and_clear_context (__main__.DirectTests.test_real_wr
 test_resize_storm_idle_and_busy (__main__.DirectTests.test_resize_storm_idle_and_busy) ... ok
 test_sibling_lookup_and_missing_binary (__main__.DirectTests.test_sibling_lookup_and_missing_binary) ... ok
 test_slow_cancel_then_next_turn_succeeds (__main__.DirectTests.test_slow_cancel_then_next_turn_succeeds) ... ok
+test_url_and_key_commands (__main__.DirectTests.test_url_and_key_commands) ... ok
 test_cancel_slow_turn_and_send_another (socket_cases.SocketTests.test_cancel_slow_turn_and_send_another) ... ok
 test_empty_and_truncated_reply_then_reconnect (socket_cases.SocketTests.test_empty_and_truncated_reply_then_reconnect) ... ok
 test_input_limit_rejects_overflow_then_recovers (socket_cases.SocketTests.test_input_limit_rejects_overflow_then_recovers) ... ok
@@ -27,6 +28,6 @@ test_pty_hangup_exits (__main__.TerminalTests.test_pty_hangup_exits) ... ok
 test_terminal_cleanup (__main__.TerminalTests.test_terminal_cleanup) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 3.114s
+Ran 28 tests in 2.958s
 
 OK

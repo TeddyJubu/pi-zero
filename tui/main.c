@@ -13,6 +13,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/un.h>
 #include <sys/wait.h>
 #include <termios.h>
@@ -23,8 +24,8 @@ int busy, raw, rows = 24, cols = 80, turns, tools;
 long latency;
 const char *model = "gpt-4o-mini", *sock;
 static const char *binary, *url, *system_text, *limit;
-static char *sibling, *custom;
-static int alt = 1, wakeup[2], channel = -1, connecting, reply;
+static char *sibling, *custom, *custom_url;
+static int alt = 1, wakeup[2], channel = -1, connecting, reply, tui_key;
 static volatile sig_atomic_t done;
 static pid_t child;
 static long long started, last_interrupt;
@@ -112,6 +113,9 @@ static int launch(void)
         signal(SIGPIPE, SIG_DFL);
         signal(SIGQUIT, SIG_DFL);
         signal(SIGTSTP, SIG_DFL);
+        /* A key entered in the TUI trusts exactly the endpoint typed with it;
+         * a shell-exported key still needs an explicit OPENAI_BASE_URL. */
+        if (tui_key && url && !getenv("OPENAI_BASE_URL")) setenv("OPENAI_BASE_URL", url, 1);
         args[n++] = binary ? binary : "pi-zero";
         args[n++] = "--json";
         args[n++] = "--model"; args[n++] = model;
@@ -144,11 +148,47 @@ static int open_socket(void)
     return connecting ? 0 : -1;
 }
 
+/* Saved key lives at ~/.pi-zero/key; an exported OPENAI_API_KEY wins. */
+static int key_path(char *out, size_t size)
+{
+    const char *home = getenv("HOME");
+    return home && *home && snprintf(out, size, "%s/.pi-zero/key", home) < (int)size ? 0 : -1;
+}
+
+static void load_key(void)
+{
+    char path[PATH_MAX], buf[4096];
+    if (getenv("OPENAI_API_KEY") || key_path(path, sizeof path)) return;
+    FILE *f = fopen(path, "r");
+    if (!f) return;
+    if (fgets(buf, sizeof buf, f)) {
+        buf[strcspn(buf, "\r\n")] = 0;
+        if (*buf && !setenv("OPENAI_API_KEY", buf, 1)) tui_key = 1;
+    }
+    fclose(f);
+}
+
+/* Called by /key after OPENAI_API_KEY is set for this session. */
+static void save_key(const char *k)
+{
+    char path[PATH_MAX];
+    if (key_path(path, sizeof path)) { add(ERROR, "HOME unset; key kept for this session only"); return; }
+    char *slash = strrchr(path, '/');
+    *slash = 0;
+    if (mkdir(path, 0700) && errno != EEXIST) { add(ERROR, "Cannot create ~/.pi-zero; key not saved"); return; }
+    *slash = '/';
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);  /* owner-only: it's a secret */
+    if (fd < 0) { add(ERROR, "Cannot save key; kept for this session only"); return; }
+    size_t n = strlen(k);
+    int ok = !fchmod(fd, 0600) && write(fd, k, n) == (ssize_t)n && write(fd, "\n", 1) == 1;
+    if (close(fd) || !ok) add(ERROR, "Key not fully saved; kept for this session only");
+}
+
 static void command(void)
 {
     if (!strcmp(input, "/quit")) quit();
     else if (!strcmp(input, "/help"))
-        add(INFO, "/help  /clear  /status  /raw  /model NAME  /quit\nPgUp/PgDn: scroll   Ctrl-C: cancel   Ctrl-D: exit");
+        add(INFO, "/help  /clear  /status  /raw  /model NAME  /url URL  /key KEY  /quit\nPgUp/PgDn: scroll   Ctrl-C: cancel   Ctrl-D: exit");
     else if (!strcmp(input, "/status")) {
         char status[256];
         snprintf(status, sizeof status, "Status: %s  %s  turns:%d tools:%d  last:%ldms",
@@ -164,6 +204,21 @@ static void command(void)
         if (!name) { add(ERROR, "Out of memory"); return; }
         disconnect(); free(custom); model = custom = name;
         add(INFO, "Model changed; new session");
+    } else if (!strncmp(input, "/url ", 5) && input[5]) {
+        if (sock) { add(ERROR, "Set --api-url on the daemon and restart it."); return; }
+        char *u = strdup(input + 5);
+        if (!u) { add(ERROR, "Out of memory"); return; }
+        /* The key is only sent to a matching base, so trust exactly this endpoint. */
+        if (setenv("OPENAI_BASE_URL", u, 1)) { free(u); add(ERROR, "Cannot set URL"); return; }
+        disconnect(); free(custom_url); url = custom_url = u;
+        add(INFO, "API URL changed; new session");
+    } else if (!strncmp(input, "/key ", 5) && input[5]) {
+        if (sock) { add(ERROR, "Set OPENAI_API_KEY in the daemon's environment."); return; }
+        if (setenv("OPENAI_API_KEY", input + 5, 1)) { add(ERROR, "Cannot set key"); return; }
+        tui_key = 1;
+        save_key(input + 5);
+        disconnect();
+        add(INFO, "API key set; new session");
     } else add(ERROR, "Unknown command; try /help");
 }
 
@@ -340,6 +395,7 @@ int main(int argc, char **argv)
     struct termios old, tty;
     struct sigaction sa = {0};
     if (options(argc, argv)) { fputs("Invalid option or value; try --help\n", stderr); return 2; }
+    load_key();
     if (!isatty(0) || !isatty(1) || tcgetattr(0, &old)) {
         fputs("pi-zero-tui needs a TTY on stdin and stdout\n", stderr); return 1;
     }

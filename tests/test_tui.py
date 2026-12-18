@@ -32,6 +32,7 @@ PI_BIN = Path(os.environ.get(
     "PI_BIN", str(_ROOT / "bin" / ("pi-zero-darwin-arm64" if _DARWIN_ARM64 else "pi-zero"))
 )).expanduser().resolve()
 ENDPOINT = "/mock/v1/chat/completions"
+AUTH = []  # Authorization headers seen by mock_http, newest last
 TIMEOUT = 5
 
 def _norm_termios(attrs):
@@ -236,6 +237,7 @@ def mock_http(*replies):
             with lock:
                 index = len(requests)
                 requests.append((self.path, body))
+                AUTH.append(self.headers.get("Authorization"))
             if self.path != ENDPOINT or not isinstance(body, dict) or index >= len(replies):
                 status, data = 400, b'{"error":{"message":"unexpected request"}}'
             else:
@@ -487,6 +489,24 @@ class DirectTests(unittest.TestCase):
         for body, prompt in ((first, "Initial model request."), (second, "Custom model request.")):
             self.assertEqual(body["messages"][0], {"role": "system", "content": system})
             self.assertEqual(body["messages"][-1], {"role": "user", "content": prompt})
+
+    def test_url_and_key_commands(self):
+        with mock_http(assistant("Keyed reply.")) as (url, requests):
+            with TUI("--pi-bin", PI_BIN, "--api-url", "http://127.0.0.1:9/none", cwd=self.cwd) as ui:
+                ui.send(f"/url {url}\r".encode())
+                ui.expect(b"API URL changed")
+                ui.send(b"/key fw-secret-123\r")
+                ui.expect(b"API key set")
+                ui.send(b"Hello.\r")
+                self.idle_output(ui, b"Keyed reply.")
+                ui.send(b"\x1b[A")  # Up arrow must recall the prompt, never the key
+                frame = ui.expect(b"Hello.")
+                self.assertNotIn(b"fw-secret-123", frame)
+                saved = Path(ui.home.name) / ".pi-zero" / "key"
+                self.assertEqual(saved.read_text(), "fw-secret-123\n")
+                self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
+            self.bodies(requests, 1)
+        self.assertEqual(AUTH[-1], "Bearer fw-secret-123")
 
     def test_invalid_http_responses_and_recovery(self):
         for reply in ((500, b'{"error":{"message":"mock failure"}}'), (200, b"not JSON"),
