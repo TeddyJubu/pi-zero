@@ -159,29 +159,39 @@ static void load_key(void)
 {
     char path[PATH_MAX], buf[4096];
     if (getenv("OPENAI_API_KEY") || key_path(path, sizeof path)) return;
-    FILE *f = fopen(path, "r");
-    if (!f) return;
-    if (fgets(buf, sizeof buf, f)) {
+    int fd = open(path, O_RDONLY | O_NOFOLLOW);  /* never read through a symlink */
+    if (fd < 0) return;
+    ssize_t n = read(fd, buf, sizeof buf - 1);
+    close(fd);
+    if (n > 0) {
+        buf[n] = 0;
         buf[strcspn(buf, "\r\n")] = 0;
         if (*buf && !setenv("OPENAI_API_KEY", buf, 1)) tui_key = 1;
     }
-    fclose(f);
 }
 
-/* Called by /key after OPENAI_API_KEY is set for this session. */
+/* Called by /key after OPENAI_API_KEY is set for this session. Writes a temp
+ * file and renames it into place, so a failed save leaves any previously
+ * saved key intact instead of truncating or corrupting it; rename() also
+ * replaces a symlink at the target rather than writing through it. */
 static void save_key(const char *k)
 {
-    char path[PATH_MAX];
+    char path[PATH_MAX], tmp[PATH_MAX];
     if (key_path(path, sizeof path)) { add(ERROR, "HOME unset; key kept for this session only"); return; }
+    int n = snprintf(tmp, sizeof tmp, "%s.tmp.%ld", path, (long)getpid());
+    if (n < 0 || (size_t)n >= sizeof tmp) { add(ERROR, "Cannot save key; kept for this session only"); return; }
     char *slash = strrchr(path, '/');
     *slash = 0;
     if (mkdir(path, 0700) && errno != EEXIST) { add(ERROR, "Cannot create ~/.pi-zero; key not saved"); return; }
     *slash = '/';
-    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);  /* owner-only: it's a secret */
+    int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600);  /* owner-only: it's a secret */
     if (fd < 0) { add(ERROR, "Cannot save key; kept for this session only"); return; }
-    size_t n = strlen(k);
-    int ok = !fchmod(fd, 0600) && write(fd, k, n) == (ssize_t)n && write(fd, "\n", 1) == 1;
-    if (close(fd) || !ok) add(ERROR, "Key not fully saved; kept for this session only");
+    size_t len = strlen(k);
+    int ok = !fchmod(fd, 0600) && write(fd, k, len) == (ssize_t)len && write(fd, "\n", 1) == 1;
+    if (close(fd) || !ok || rename(tmp, path)) {
+        unlink(tmp);
+        add(ERROR, "Cannot save key; kept for this session only");
+    }
 }
 
 static void command(void)

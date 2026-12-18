@@ -180,7 +180,7 @@ See [`docs/MACOS_DAEMON.md`](docs/MACOS_DAEMON.md) and [`docs/OPTIMIZATION_RESEA
 
 ### 4. Native Terminal UI (`pi-zero-tui`)
 
-A separate zero-dependency POSIX C99 terminal UI (**69856 B** signed on Apple Silicon macOS with **1.34 MiB** idle footprint / **0.0%** idle CPU; **69120 B** static musl on Linux x86-64; zero Node, zero Python, zero ncurses) so your always-on `pi-zero --daemon` stays untouched at 1.09 MiB:
+A separate zero-dependency POSIX C99 terminal UI (**69824 B** signed on Apple Silicon macOS with **1.34 MiB** idle footprint / **0.0%** idle CPU; **67216 B** static musl on Linux x86-64; zero Node, zero Python, zero ncurses) so your always-on `pi-zero --daemon` stays untouched at 1.09 MiB:
 
 ```sh
 # Attach to your always-on Mac daemon (sub-millisecond handoff)
@@ -191,7 +191,8 @@ pi-zero-tui --api-url http://127.0.0.1:8080/v1/chat/completions --model local
 ```
 
 - **Features:** Live status bar (mode, model, turns, tools, latency ms, scroll offset), formatted tool-call cards (`read`, `write`, `edit`, `bash`), strict ANSI/OSC escape-injection sanitization, full line editor (arrows, Home/End, `Ctrl-A/E/K/U/W`, prompt history Up/Down, bracketed paste up to 64 KiB), scrollback (`PgUp`/`PgDn`, `Ctrl-B`/`Ctrl-F`, mouse wheel), slash commands (`/help`, `/clear`, `/status`, `/raw`, `/model NAME`, `/url URL`, `/key KEY` (saved owner-only to `~/.pi-zero/key`, kept out of history), `/quit`), dynamic `SIGWINCH` resize, `Ctrl-C` mid-turn cancel, and guaranteed `termios` restoration.
-- **Verified across 27 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)).
+- **API key handling:** an exported `OPENAI_API_KEY` wins over `~/.pi-zero/key`; a key from `/key` or the saved file is passed to the child process via its environment, so it reaches the default `pi-zero` binary — or whatever `--pi-bin` names — and is only sent to the endpoint given with `/url`/`--api-url`.
+- **Verified across 30 PTY scenarios** natively on Apple Silicon macOS (`make test-tui`, logged in [`tests/TUI_TEST_DARWIN_ARM64.log`](tests/TUI_TEST_DARWIN_ARM64.log) and [`benchmarks/TUI_BENCHMARK.md`](benchmarks/TUI_BENCHMARK.md)).
 
 ### CLI Flags & Environment Variables
 
