@@ -1,0 +1,867 @@
+; pi-zero | Darwin arm64 | transport
+; HTTPS/non-native path: rewind private body and optional header descriptors.
+post:
+0a8f1ff8                          ; str x10, [x24, #-8]!
+ea0318aa                          ; mov x10, x24
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+f4030caa                          ; mov x20, x12
+f6030baa                          ; mov x22, x11
+00000094 @tr_memfd                ; bl tr_memfd
+df000071                          ; cmp w6, #0
+04000054 @tr_post_early           ; b.mi tr_post_early
+f503062a                          ; mov w21, w6
+ec0316aa                          ; mov x12, x22
+00000094 @strlen                  ; bl strlen
+eb0316aa                          ; mov x11, x22
+e80306aa                          ; mov x8, x6
+ec03152a                          ; mov w12, w21
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_post_bad_body        ; cbnz w6, tr_post_bad_body
+ec03152a                          ; mov w12, w21
+00000094 @tr_rewind               ; bl tr_rewind
+06000035 @tr_post_bad_body        ; cbnz w6, tr_post_bad_body
+00000094 @tr_auth                 ; bl tr_auth
+f603062a                          ; mov w22, w6
+; Build argv backwards on the stack; URL is after --.
+1f8f1ff8                          ; str xzr, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+06000010 @tr_arg_end              ; adr x6, tr_arg_end
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_data_value           ; adr x6, tr_data_value
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_data_arg             ; adr x6, tr_data_arg
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_json_header          ; adr x6, tr_json_header
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_header_arg           ; adr x6, tr_header_arg
+068f1ff8                          ; str x6, [x24, #-8]!
+df020071                          ; cmp w22, #0
+04000054 @tr_post_common          ; b.mi tr_post_common
+06000010 @tr_auth_header          ; adr x6, tr_auth_header
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_header_arg           ; adr x6, tr_header_arg
+068f1ff8                          ; str x6, [x24, #-8]!
+tr_post_common:
+06000010 @tr_curl_secs            ; adr x6, tr_curl_secs
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_max_time             ; adr x6, tr_max_time
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_all_hosts            ; adr x6, tr_all_hosts
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_no_proxy             ; adr x6, tr_no_proxy
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_protocols            ; adr x6, tr_protocols
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_proto                ; adr x6, tr_proto
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_globoff              ; adr x6, tr_globoff
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_fail_http            ; adr x6, tr_fail_http
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_silent               ; adr x6, tr_silent
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_disable              ; adr x6, tr_disable
+068f1ff8                          ; str x6, [x24, #-8]!
+0c000010 @tr_curl                 ; adr x12, tr_curl
+0c8f1ff8                          ; str x12, [x24, #-8]!
+eb0318aa                          ; mov x11, x24
+e803152a                          ; mov w8, w21
+e703162a                          ; mov w7, w22
+00000094 @tr_run                  ; bl tr_run
+c600082a                          ; orr w6, w6, w8
+f403062a                          ; mov w20, w6
+df020071                          ; cmp w22, #0
+04000054 @tr_post_close_body      ; b.mi tr_post_close_body
+ec03162a                          ; mov w12, w22
+00000094 @tr_close                ; bl tr_close
+tr_post_close_body:
+ec03152a                          ; mov w12, w21
+00000094 @tr_close                ; bl tr_close
+e6031f2a                          ; mov w6, wzr
+14000035 @tr_post_done            ; cbnz w20, tr_post_done
+06000090 @tr_output               ; adrp x6, tr_output
+c6000091 @tr_output               ; add x6, x6, tr_output
+00000014 @tr_post_done            ; b tr_post_done
+tr_post_bad_body:
+ec03152a                          ; mov w12, w21
+00000094 @tr_close                ; bl tr_close
+tr_post_early:
+e6031f2a                          ; mov w6, wzr
+tr_post_done:
+586100d1                          ; sub x24, x10, #0x18
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Run timeout --kill-after=2s -- SECONDS /bin/bash -c COMMAND, default 30s.
+shell:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+shell_body:
+0a8f1ff8                          ; str x10, [x24, #-8]!
+ea0318aa                          ; mov x10, x24
+148f1ff8                          ; str x20, [x24, #-8]!
+f4030caa                          ; mov x20, x12
+188300f1                          ; subs x24, x24, #0x20
+e6030b2a                          ; mov w6, w11
+06000035 @tr_duration             ; cbnz w6, tr_duration
+c6038052                          ; mov w6, #0x1e
+tr_duration:
+472500d1                          ; sub x7, x10, #9
+ff000038                          ; sturb wzr, [x7]
+4d018052                          ; mov w13, #0xa
+tr_duration_digit:
+e8031f2a                          ; mov w8, wzr
+d908cd1a                          ; udiv w25, w6, w13
+289b0d1b                          ; msub w8, w25, w13, w6
+e603192a                          ; mov w6, w25
+191d0053                          ; uxtb w25, w8
+39c30031                          ; adds w25, w25, #0x30
+281f40b3                          ; bfxil x8, x25, #0, #8
+e70400f1                          ; subs x7, x7, #1
+e8000038                          ; sturb w8, [x7]
+06000035 @tr_duration_digit       ; cbnz w6, tr_duration_digit
+1f8f1ff8                          ; str xzr, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+06000010 @tr_bash_c               ; adr x6, tr_bash_c
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_bash                 ; adr x6, tr_bash
+068f1ff8                          ; str x6, [x24, #-8]!
+078f1ff8                          ; str x7, [x24, #-8]!
+06000010 @tr_arg_end              ; adr x6, tr_arg_end
+068f1ff8                          ; str x6, [x24, #-8]!
+06000010 @tr_kill_after           ; adr x6, tr_kill_after
+068f1ff8                          ; str x6, [x24, #-8]!
+0c000010 @tr_timeout              ; adr x12, tr_timeout
+0c8f1ff8                          ; str x12, [x24, #-8]!
+eb0318aa                          ; mov x11, x24
+08008012                          ; mov w8, #-1
+07008012                          ; mov w7, #-1
+00000094 @tr_run                  ; bl tr_run
+f403082a                          ; mov w20, w8
+06000034 @tr_shell_trunc          ; cbz w6, tr_shell_trunc
+0b000010 @tr_shell_failed         ; adr x11, tr_shell_failed
+1c808f52                          ; mov w28, #0x7c00
+df001c6b                          ; cmp w6, w28
+01000054 @tr_shell_err_append     ; b.ne tr_shell_err_append
+0b000010 @tr_shell_timeout        ; adr x11, tr_shell_timeout
+tr_shell_err_append:
+00000094 @tr_append               ; bl tr_append
+tr_shell_trunc:
+14000034 @tr_shell_done           ; cbz w20, tr_shell_done
+0b000010 @tr_shell_truncated      ; adr x11, tr_shell_truncated
+00000094 @tr_append               ; bl tr_append
+tr_shell_done:
+06000090 @tr_output               ; adrp x6, tr_output
+c6000091 @tr_output               ; add x6, x6, tr_output
+582100d1                          ; sub x24, x10, #8
+148740f8                          ; ldr x20, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_append:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_append_body:
+0b8f1ff8                          ; str x11, [x24, #-8]!
+0c000090 @tr_output               ; adrp x12, tr_output
+8c010091 @tr_output               ; add x12, x12, tr_output
+00000094 @strlen                  ; bl strlen
+0b8740f8                          ; ldr x11, [x24], #8
+0c000090 @tr_output               ; adrp x12, tr_output
+8c010091 @tr_output               ; add x12, x12, tr_output
+8c0106ab                          ; adds x12, x12, x6
+tr_append_byte:
+79014038                          ; ldurb w25, [x11]
+261f40b3                          ; bfxil x6, x25, #0, #8
+86010038                          ; sturb w6, [x12]
+6b0500b1                          ; adds x11, x11, #1
+8c0500b1                          ; adds x12, x12, #1
+d91c0853                          ; lsl w25, w6, #0x18
+19000035 @tr_append_byte          ; cbnz w25, tr_append_byte
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_auth:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_auth_body:
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+0c000010 @tr_base_env             ; adr x12, tr_base_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b4 @tr_auth_none            ; cbz x6, tr_auth_none
+eb0306aa                          ; mov x11, x6
+ec0314aa                          ; mov x12, x20
+00000094 @tr_baseok               ; bl tr_baseok
+06000034 @tr_auth_none            ; cbz w6, tr_auth_none
+0c000010 @tr_key_env              ; adr x12, tr_key_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b4 @tr_auth_none            ; cbz x6, tr_auth_none
+f60306aa                          ; mov x22, x6
+e70306aa                          ; mov x7, x6
+tr_key_scan:
+e8004038                          ; ldurb w8, [x7]
+191d0853                          ; lsl w25, w8, #0x18
+19000034 @tr_key_end              ; cbz w25, tr_key_end
+191d0053                          ; uxtb w25, w8
+3f870071                          ; cmp w25, #0x21
+03000054 @tr_auth_none            ; b.lo tr_auth_none
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @tr_auth_none            ; b.hi tr_auth_none
+e70400b1                          ; adds x7, x7, #1
+00000014 @tr_key_scan             ; b tr_key_scan
+tr_key_end:
+e70016eb                          ; subs x7, x7, x22
+00000054 @tr_auth_none            ; b.eq tr_auth_none
+078f1ff8                          ; str x7, [x24, #-8]!
+00000094 @tr_memfd                ; bl tr_memfd
+078740f8                          ; ldr x7, [x24], #8
+df000071                          ; cmp w6, #0
+04000054 @tr_auth_none            ; b.mi tr_auth_none
+f503062a                          ; mov w21, w6
+078f1ff8                          ; str x7, [x24, #-8]!
+ec03062a                          ; mov w12, w6
+0b000010 @tr_bearer               ; adr x11, tr_bearer
+c8028052                          ; mov w8, #0x16
+00000094 @tr_write                ; bl tr_write
+088740f8                          ; ldr x8, [x24], #8
+06000035 @tr_auth_bad             ; cbnz w6, tr_auth_bad
+ec03152a                          ; mov w12, w21
+eb0316aa                          ; mov x11, x22
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_auth_bad             ; cbnz w6, tr_auth_bad
+ec03152a                          ; mov w12, w21
+0b000010 @tr_linefeed             ; adr x11, tr_linefeed
+28008052                          ; mov w8, #1
+00000094 @tr_write                ; bl tr_write
+06000035 @tr_auth_bad             ; cbnz w6, tr_auth_bad
+ec03152a                          ; mov w12, w21
+00000094 @tr_rewind               ; bl tr_rewind
+06000035 @tr_auth_bad             ; cbnz w6, tr_auth_bad
+e603152a                          ; mov w6, w21
+00000014 @tr_auth_done            ; b tr_auth_done
+tr_auth_bad:
+ec03152a                          ; mov w12, w21
+00000094 @tr_close                ; bl tr_close
+tr_auth_none:
+06008012                          ; mov w6, #-1
+tr_auth_done:
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_getenv:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_getenv_body:
+1b000010 @envp                    ; adr x27, envp
+6d0340f8                          ; ldur x13, [x27]
+0d0000b4 @tr_env_none             ; cbz x13, tr_env_none
+tr_env_next:
+ab0140f8                          ; ldur x11, [x13]
+0b0000b4 @tr_env_none             ; cbz x11, tr_env_none
+ad2100b1                          ; adds x13, x13, #8
+e7030caa                          ; mov x7, x12
+tr_env_compare:
+f9004038                          ; ldurb w25, [x7]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @tr_env_found            ; cbz w25, tr_env_found
+d91c0053                          ; uxtb w25, w6
+7a014038                          ; ldurb w26, [x11]
+3f031a6b                          ; cmp w25, w26
+01000054 @tr_env_next             ; b.ne tr_env_next
+e70400b1                          ; adds x7, x7, #1
+6b0500b1                          ; adds x11, x11, #1
+00000014 @tr_env_compare          ; b tr_env_compare
+tr_env_found:
+e6030baa                          ; mov x6, x11
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_env_none:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Require an exact base match or path boundary before attaching the bearer.
+tr_baseok:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_baseok_body:
+e6031f2a                          ; mov w6, wzr
+79014038                          ; ldurb w25, [x11]
+3fa30171                          ; cmp w25, #0x68
+01000054 @tr_base_return          ; b.ne tr_base_return
+79114038                          ; ldurb w25, [x11, #1]
+3fd30171                          ; cmp w25, #0x74
+01000054 @tr_base_return          ; b.ne tr_base_return
+79214038                          ; ldurb w25, [x11, #2]
+3fd30171                          ; cmp w25, #0x74
+01000054 @tr_base_return          ; b.ne tr_base_return
+79314038                          ; ldurb w25, [x11, #3]
+3fc30171                          ; cmp w25, #0x70
+01000054 @tr_base_return          ; b.ne tr_base_return
+67110091                          ; add x7, x11, #4
+f9004038                          ; ldurb w25, [x7]
+3fcf0171                          ; cmp w25, #0x73
+01000054 @tr_base_colon           ; b.ne tr_base_colon
+e70400b1                          ; adds x7, x7, #1
+tr_base_colon:
+f9004038                          ; ldurb w25, [x7]
+3feb0071                          ; cmp w25, #0x3a
+01000054 @tr_base_return          ; b.ne tr_base_return
+f9104038                          ; ldurb w25, [x7, #1]
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tr_base_return          ; b.ne tr_base_return
+f9204038                          ; ldurb w25, [x7, #2]
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tr_base_return          ; b.ne tr_base_return
+e70c00b1                          ; adds x7, x7, #3
+f9004038                          ; ldurb w25, [x7]
+19000034 @tr_base_return          ; cbz w25, tr_base_return
+f9004038                          ; ldurb w25, [x7]
+3fbf0071                          ; cmp w25, #0x2f
+00000054 @tr_base_return          ; b.eq tr_base_return
+ee031f2a                          ; mov w14, wzr
+tr_base_compare:
+79014038                          ; ldurb w25, [x11]
+281f40b3                          ; bfxil x8, x25, #0, #8
+191d0853                          ; lsl w25, w8, #0x18
+19000034 @tr_base_boundary        ; cbz w25, tr_base_boundary
+191d0053                          ; uxtb w25, w8
+9a014038                          ; ldurb w26, [x12]
+3f031a6b                          ; cmp w25, w26
+01000054 @tr_base_return          ; b.ne tr_base_return
+191d0053                          ; uxtb w25, w8
+3f870071                          ; cmp w25, #0x21
+03000054 @tr_base_return          ; b.lo tr_base_return
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @tr_base_return          ; b.hi tr_base_return
+3fff0071                          ; cmp w25, #0x3f
+00000054 @tr_base_return          ; b.eq tr_base_return
+3f8f0071                          ; cmp w25, #0x23
+00000054 @tr_base_return          ; b.eq tr_base_return
+3f730171                          ; cmp w25, #0x5c
+00000054 @tr_base_return          ; b.eq tr_base_return
+7f0107eb                          ; cmp x11, x7
+03000054 @tr_base_advance         ; b.lo tr_base_advance
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tr_base_auth_char       ; b.ne tr_base_auth_char
+07008092                          ; mov x7, #-1
+00000014 @tr_base_advance         ; b tr_base_advance
+tr_base_auth_char:
+191d0053                          ; uxtb w25, w8
+3f030171                          ; cmp w25, #0x40
+00000054 @tr_base_return          ; b.eq tr_base_return
+3f970071                          ; cmp w25, #0x25
+00000054 @tr_base_return          ; b.eq tr_base_return
+tr_base_advance:
+0e1d40b3                          ; bfxil x14, x8, #0, #8
+6b0500b1                          ; adds x11, x11, #1
+8c0500b1                          ; adds x12, x12, #1
+00000014 @tr_base_compare         ; b tr_base_compare
+tr_base_boundary:
+99014038                          ; ldurb w25, [x12]
+281f40b3                          ; bfxil x8, x25, #0, #8
+191d0853                          ; lsl w25, w8, #0x18
+19000034 @tr_base_ok              ; cbz w25, tr_base_ok
+d91d0053                          ; uxtb w25, w14
+3fbf0071                          ; cmp w25, #0x2f
+00000054 @tr_base_url_scan        ; b.eq tr_base_url_scan
+191d0053                          ; uxtb w25, w8
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tr_base_return          ; b.ne tr_base_return
+tr_base_url_scan:
+99014038                          ; ldurb w25, [x12]
+281f40b3                          ; bfxil x8, x25, #0, #8
+191d0853                          ; lsl w25, w8, #0x18
+19000034 @tr_base_ok              ; cbz w25, tr_base_ok
+191d0053                          ; uxtb w25, w8
+3f870071                          ; cmp w25, #0x21
+03000054 @tr_base_return          ; b.lo tr_base_return
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @tr_base_return          ; b.hi tr_base_return
+3f730171                          ; cmp w25, #0x5c
+00000054 @tr_base_return          ; b.eq tr_base_return
+8c0500b1                          ; adds x12, x12, #1
+00000014 @tr_base_url_scan        ; b tr_base_url_scan
+tr_base_ok:
+26008052                          ; mov w6, #1
+tr_base_return:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_memfd:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_memfd_body:
+; Exclusive, mode 0600. Unlink before writing any body or header bytes.
+900280d2                          ; mov x16, #20
+011000d4                          ; svc #0x80
+47e03bd5                          ; mrs x7, cntvct_el0
+0000074a                          ; eor w0, w0, w7
+0c000090 @tr_tmp                  ; adrp x12, tr_tmp
+8c010091 @tr_tmp                  ; add x12, x12, tr_tmp
+0b000090 @tr_tmp_prefix           ; adrp x11, tr_tmp_prefix
+6b010091 @tr_tmp_prefix           ; add x11, x11, tr_tmp_prefix
+a20180d2                          ; mov x2, #0xd
+tmp_copy:
+63154038                          ; ldrb w3, [x11], #1
+83150038                          ; strb w3, [x12], #1
+420400f1                          ; subs x2, x2, #1
+01000054 @tmp_copy                ; b.ne tmp_copy
+020180d2                          ; mov x2, #8
+tmp_digit:
+030c0053                          ; ubfx w3, w0, #0, #4
+63040191                          ; add x3, x3, #0x41
+83150038                          ; strb w3, [x12], #1
+007c0453                          ; lsr w0, w0, #4
+420400f1                          ; subs x2, x2, #1
+01000054 @tmp_digit               ; b.ne tmp_digit
+0c000090 @tr_tmp                  ; adrp x12, tr_tmp
+8c010091 @tr_tmp                  ; add x12, x12, tr_tmp
+4b4081d2                          ; mov x11, #0xa02
+0b20a0f2                          ; movk x11, #0x100, lsl #16
+083080d2                          ; mov x8, #0x180
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+b00080d2                          ; mov x16, #5
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+02000054 @tr_memfd_done           ; b.hs tr_memfd_done
+f90306aa                          ; mov x25, x6
+e0030caa                          ; mov x0, x12
+500180d2                          ; mov x16, #0xa
+011000d4                          ; svc #0x80
+e60319aa                          ; mov x6, x25
+03000054 @tmp_ok                  ; b.lo tmp_ok
+e00319aa                          ; mov x0, x25
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+06008092                          ; mov x6, #-1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tmp_ok:
+df000071                          ; cmp w6, #0
+04000054 @tr_memfd_done           ; b.mi tr_memfd_done
+068f1ff8                          ; str x6, [x24, #-8]!
+ec03062a                          ; mov w12, w6
+6b088052                          ; mov w11, #0x43
+48018052                          ; mov w8, #0xa
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+0c8740f8                          ; ldr x12, [x24], #8
+068f1ff8                          ; str x6, [x24, #-8]!
+00000094 @tr_close                ; bl tr_close
+068740f8                          ; ldr x6, [x24], #8
+tr_memfd_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_close:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_close_body:
+e0030caa                          ; mov x0, x12
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_rewind:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_rewind_body:
+eb031f2a                          ; mov w11, wzr
+e8031f2a                          ; mov w8, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+f01880d2                          ; mov x16, #0xc7
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_write:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_write_body:
+080000b4 @tr_write_done           ; cbz x8, tr_write_done
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900080d2                          ; mov x16, #4
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df0000f1                          ; cmp x6, #0
+0d000054 @tr_write_check          ; b.le tr_write_check
+6b0106ab                          ; adds x11, x11, x6
+080106eb                          ; subs x8, x8, x6
+00000014 @tr_write_body           ; b tr_write_body
+tr_write_check:
+df100031                          ; cmn w6, #4
+00000054 @tr_write_body           ; b.eq tr_write_body
+06008012                          ; mov w6, #-1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tr_write_done:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_run:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_run_body:
+0a8f1ff8                          ; str x10, [x24, #-8]!
+ea0318aa                          ; mov x10, x24
+098f1ff8                          ; str x9, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+178f1ff8                          ; str x23, [x24, #-8]!
+18e300f1                          ; subs x24, x24, #0x38
+4c011df8                          ; stur x12, [x10, #-0x30]
+4b811cf8                          ; stur x11, [x10, #-0x38]
+48411cb8                          ; stur w8, [x10, #-0x3c]
+47011cb8                          ; stur w7, [x10, #-0x40]
+4c2101d1                          ; sub x12, x10, #0x48
+; pipe returns read and write descriptors directly in x0, x1.
+500580d2                          ; mov x16, #0x2a
+011000d4                          ; svc #0x80
+02000054 @tr_run_early            ; b.hs tr_run_early
+80050029                          ; stp w0, w1, [x12]
+e00301aa                          ; mov x0, x1
+410080d2                          ; mov x1, #2
+220080d2                          ; mov x2, #1
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+02000054 @tr_run_close_both       ; b.hs tr_run_close_both
+4c815bb8                          ; ldur w12, [x10, #-0x48]
+8b008052                          ; mov w11, #4
+88008052                          ; mov w8, #4
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_run_close_both       ; b.mi tr_run_close_both
+; Darwin fork: carry = error, x1 != 0 selects the child.
+500080d2                          ; mov x16, #2
+011000d4                          ; svc #0x80
+02000054 @tr_run_close_both       ; b.hs tr_run_close_both
+010000b5 @tr_child                ; cbnz x1, tr_child
+e60300aa                          ; mov x6, x0
+f403062a                          ; mov w20, w6
+4cc15bb8                          ; ldur w12, [x10, #-0x44]
+00000094 @tr_close                ; bl tr_close
+09000090 @tr_output               ; adrp x9, tr_output
+29010091 @tr_output               ; add x9, x9, tr_output
+f5031f2a                          ; mov w21, wzr
+f6031f2a                          ; mov w22, wzr
+f7031f2a                          ; mov w23, wzr
+46815bb8                          ; ldur w6, [x10, #-0x48]
+46811ab8                          ; stur w6, [x10, #-0x58]
+39008052                          ; mov w25, #1
+59c11ab8                          ; stur w25, [x10, #-0x54]
+; Poll and drain even when capture is full. Do not wait on orphaned writers.
+tr_read_loop:
+15000035 @tr_pipe_read            ; cbnz w21, tr_pipe_read
+ec03142a                          ; mov w12, w20
+4b3101d1                          ; sub x11, x10, #0x4c
+28008052                          ; mov w8, #1
+ef031f2a                          ; mov w15, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+e3030faa                          ; mov x3, x15
+f00080d2                          ; mov x16, #7
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_wait_nonblock_error  ; b.mi tr_wait_nonblock_error
+00000054 @tr_pipe_read            ; b.eq tr_pipe_read
+35008052                          ; mov w21, #1
+tr_pipe_read:
+4c815bb8                          ; ldur w12, [x10, #-0x48]
+2b01168b                          ; add x11, x9, x22
+0804a052                          ; mov w8, #0x200000
+59415cb8                          ; ldur w25, [x10, #-0x3c]
+3f030071                          ; cmp w25, #0
+05000054 @tr_cap_ready            ; b.pl tr_cap_ready
+08009952                          ; mov w8, #0xc800
+tr_cap_ready:
+0801166b                          ; subs w8, w8, w22
+01000054 @tr_read_call            ; b.ne tr_read_call
+0b000090 @tr_discard              ; adrp x11, tr_discard
+6b010091 @tr_discard              ; add x11, x11, tr_discard
+08008252                          ; mov w8, #0x1000
+tr_read_call:
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+00000054 @tr_block_wait           ; b.eq tr_block_wait
+04000054 @tr_read_error           ; b.mi tr_read_error
+08000090 @tr_discard              ; adrp x8, tr_discard
+08010091 @tr_discard              ; add x8, x8, tr_discard
+7f0108eb                          ; cmp x11, x8
+00000054 @tr_read_overflow        ; b.eq tr_read_overflow
+d602062b                          ; adds w22, w22, w6
+00000014 @tr_read_loop            ; b tr_read_loop
+tr_read_overflow:
+37008052                          ; mov w23, #1
+15000035 @tr_run_done             ; cbnz w21, tr_run_done
+00000014 @tr_read_loop            ; b tr_read_loop
+tr_wait_nonblock_error:
+df100031                          ; cmn w6, #4
+00000054 @tr_read_loop            ; b.eq tr_read_loop
+00000014 @tr_run_failed           ; b tr_run_failed
+tr_read_error:
+df100031                          ; cmn w6, #4
+00000054 @tr_read_loop            ; b.eq tr_read_loop
+df8c0031                          ; cmn w6, #0x23
+01000054 @tr_run_failed           ; b.ne tr_run_failed
+15000035 @tr_run_done             ; cbnz w21, tr_run_done
+4c6101d1                          ; sub x12, x10, #0x58
+2b008052                          ; mov w11, #1
+880c8052                          ; mov w8, #0x64
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+d01c80d2                          ; mov x16, #0xe6
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+00000014 @tr_read_loop            ; b tr_read_loop
+tr_block_wait:
+15000035 @tr_run_done             ; cbnz w21, tr_run_done
+ec03142a                          ; mov w12, w20
+4b3101d1                          ; sub x11, x10, #0x4c
+e8031f2a                          ; mov w8, wzr
+ef031f2a                          ; mov w15, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+e3030faa                          ; mov x3, x15
+f00080d2                          ; mov x16, #7
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+05000054 @tr_run_done             ; b.pl tr_run_done
+df100031                          ; cmn w6, #4
+00000054 @tr_block_wait           ; b.eq tr_block_wait
+tr_run_failed:
+19008012                          ; mov w25, #-1
+59411bb8                          ; stur w25, [x10, #-0x4c]
+tr_run_done:
+4c815bb8                          ; ldur w12, [x10, #-0x48]
+00000094 @tr_close                ; bl tr_close
+3b01168b                          ; add x27, x9, x22
+7f030038                          ; sturb wzr, [x27]
+46415bb8                          ; ldur w6, [x10, #-0x4c]
+e803172a                          ; mov w8, w23
+00000014 @tr_run_return           ; b tr_run_return
+tr_run_close_both:
+4cc15bb8                          ; ldur w12, [x10, #-0x44]
+00000094 @tr_close                ; bl tr_close
+4c815bb8                          ; ldur w12, [x10, #-0x48]
+00000094 @tr_close                ; bl tr_close
+tr_run_early:
+06000090 @tr_output               ; adrp x6, tr_output
+c6000091 @tr_output               ; add x6, x6, tr_output
+df000038                          ; sturb wzr, [x6]
+06008012                          ; mov w6, #-1
+e8031f2a                          ; mov w8, wzr
+tr_run_return:
+18e300b1                          ; adds x24, x24, #0x38
+178740f8                          ; ldr x23, [x24], #8
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+098740f8                          ; ldr x9, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_child:
+4c815bb8                          ; ldur w12, [x10, #-0x48]
+00000094 @tr_close                ; bl tr_close
+4c015cb8                          ; ldur w12, [x10, #-0x40]
+9f010071                          ; cmp w12, #0
+04000054 @tr_child_input          ; b.mi tr_child_input
+2b018052                          ; mov w11, #9
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+500b80d2                          ; mov x16, #0x5a
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+tr_child_input:
+4c415cb8                          ; ldur w12, [x10, #-0x3c]
+9f010071                          ; cmp w12, #0
+05000054 @tr_child_dup_input      ; b.pl tr_child_dup_input
+0c000010 @tr_devnull              ; adr x12, tr_devnull
+eb031f2a                          ; mov w11, wzr
+e8031f2a                          ; mov w8, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+b00080d2                          ; mov x16, #5
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+00000054 @tr_child_output         ; b.eq tr_child_output
+f403062a                          ; mov w20, w6
+ec03062a                          ; mov w12, w6
+eb031f2a                          ; mov w11, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+500b80d2                          ; mov x16, #0x5a
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+ec03142a                          ; mov w12, w20
+00000094 @tr_close                ; bl tr_close
+00000014 @tr_child_output         ; b tr_child_output
+tr_child_dup_input:
+eb031f2a                          ; mov w11, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+500b80d2                          ; mov x16, #0x5a
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+tr_child_output:
+4cc15bb8                          ; ldur w12, [x10, #-0x44]
+2b008052                          ; mov w11, #1
+00000094 @tr_dup_output           ; bl tr_dup_output
+59415cb8                          ; ldur w25, [x10, #-0x3c]
+3f030071                          ; cmp w25, #0
+05000054 @tr_child_exec           ; b.pl tr_child_exec
+4cc15bb8                          ; ldur w12, [x10, #-0x44]
+4b008052                          ; mov w11, #2
+00000094 @tr_dup_output           ; bl tr_dup_output
+; All helper processes use absolute paths and an empty environment.
+tr_child_exec:
+4c015df8                          ; ldur x12, [x10, #-0x30]
+4b815cf8                          ; ldur x11, [x10, #-0x38]
+08000090 @tr_emptyenv             ; adrp x8, tr_emptyenv
+08010091 @tr_emptyenv             ; add x8, x8, tr_emptyenv
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700780d2                          ; mov x16, #0x3b
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+tr_child_failed:
+ec0f8052                          ; mov w12, #0x7f
+e0030caa                          ; mov x0, x12
+300080d2                          ; mov x16, #1
+011000d4                          ; svc #0x80
+tr_dup_output:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tr_dup_output_body:
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+500b80d2                          ; mov x16, #0x5a
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+ec030b2a                          ; mov w12, w11
+4b008052                          ; mov w11, #2
+e8031f2a                          ; mov w8, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @tr_child_failed         ; b.mi tr_child_failed
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tr_bash:
+.str "/bin/bash"
+tr_timeout:
+.str "/usr/bin/timeout"
+tr_devnull:
+.str "/dev/null"
+tr_kill_after:
+.str "--kill-after=2s"
+tr_bash_c:
+.str "-c"
+tr_curl:
+.str "/usr/bin/curl"
+tr_disable:
+.str "--disable"
+tr_silent:
+.str "--silent"
+tr_globoff:
+.str "--globoff"
+tr_proto:
+.str "--proto"
+tr_protocols:
+.str "=http,https"
+tr_no_proxy:
+.str "--noproxy"
+tr_all_hosts:
+.str "*"
+tr_max_time:
+.str "--max-time"
+tr_curl_secs:
+.str "120"
+tr_data_arg:
+.str "--data-binary"
+tr_data_value:
+.str "@-"
+tr_header_arg:
+.str "--header"
+tr_json_header:
+.str "Content-Type: application/json"
+tr_auth_header:
+.str "@/dev/fd/9"
+tr_arg_end:
+.str "--"
+tr_base_env:
+.str "OPENAI_BASE_URL="
+tr_key_env:
+.str "OPENAI_API_KEY="
+tr_mem_name:
+.str "pi-zero"
+tr_bearer:
+.str "Authorization: Bearer "
+tr_linefeed:
+.str "\n"
+tr_shell_failed:
+.str "\n[command failed]\n"
+tr_shell_timeout:
+.str "\n[command timed out]\n"
+tr_shell_truncated:
+.str "\n[output truncated]\n"
+tr_emptyenv:
+.buf 8
+tr_discard:
+.buf 4096
+tl_file:
+tr_output:
+.buf 2097280
+
+tr_fail_http:
+.str "--fail"
+tr_tmp_prefix:
+.str "/tmp/pi-zero-"
+tr_tmp:
+.buf 24

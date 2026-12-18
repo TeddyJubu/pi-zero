@@ -1,0 +1,643 @@
+; pi-zero | Darwin arm64 | tools
+; x12 tool name, x11 decoded arguments object; x6 returns a reusable result string.
+tools:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tools_body:
+098f1ff8                          ; str x9, [x24, #-8]!
+0a8f1ff8                          ; str x10, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+178f1ff8                          ; str x23, [x24, #-8]!
+e9030caa                          ; mov x9, x12
+ea030baa                          ; mov x10, x11
+0b000010 @tl_name_read            ; adr x11, tl_name_read
+00000094 @eq                      ; bl eq
+06000035 @tl_read                 ; cbnz w6, tl_read
+ec0309aa                          ; mov x12, x9
+0b000010 @tl_name_write           ; adr x11, tl_name_write
+00000094 @eq                      ; bl eq
+06000035 @tl_write                ; cbnz w6, tl_write
+ec0309aa                          ; mov x12, x9
+0b000010 @tl_name_edit            ; adr x11, tl_name_edit
+00000094 @eq                      ; bl eq
+06000035 @tl_edit                 ; cbnz w6, tl_edit
+ec0309aa                          ; mov x12, x9
+0b000010 @tl_name_bash            ; adr x11, tl_name_bash
+00000094 @eq                      ; bl eq
+06000035 @tl_bash                 ; cbnz w6, tl_bash
+06000010 @tl_err_tool             ; adr x6, tl_err_tool
+00000014 @tl_return               ; b tl_return
+
+tl_bash:
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_command          ; adr x11, tl_key_command
+00000094 @get                     ; bl get
+060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
+ec0306aa                          ; mov x12, x6
+0b000090 @tl_content              ; adrp x11, tl_content
+6b010091 @tl_content              ; add x11, x11, tl_content
+0802a052                          ; mov w8, #0x100000
+00000094 @decode                  ; bl decode
+060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_timeout          ; adr x11, tl_key_timeout
+00000094 @get                     ; bl get
+eb031f2a                          ; mov w11, wzr
+060000b4 @tl_bash_run             ; cbz x6, tl_bash_run
+ec0306aa                          ; mov x12, x6
+00000094 @atoi                    ; bl atoi
+eb03062a                          ; mov w11, w6
+tl_bash_run:
+0c000090 @tl_content              ; adrp x12, tl_content
+8c010091 @tl_content              ; add x12, x12, tl_content
+00000094 @shell                   ; bl shell
+060000b5 @tl_return               ; cbnz x6, tl_return
+06000010 @tl_err_shell            ; adr x6, tl_err_shell
+00000014 @tl_return               ; b tl_return
+
+tl_read:
+00000094 @tl_parse_path           ; bl tl_parse_path
+06000034 @tl_bad_args             ; cbz w6, tl_bad_args
+f5031f2a                          ; mov w21, wzr
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_offset           ; adr x11, tl_key_offset
+00000094 @get                     ; bl get
+060000b4 @tl_read_limit           ; cbz x6, tl_read_limit
+ec0306aa                          ; mov x12, x6
+00000094 @atoi                    ; bl atoi
+06000034 @tl_read_limit           ; cbz w6, tl_read_limit
+d5040051                          ; sub w21, w6, #1
+tl_read_limit:
+16008012                          ; mov w22, #-1
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_limit            ; adr x11, tl_key_limit
+00000094 @get                     ; bl get
+060000b4 @tl_read_open            ; cbz x6, tl_read_open
+ec0306aa                          ; mov x12, x6
+00000094 @atoi                    ; bl atoi
+06000034 @tl_read_open            ; cbz w6, tl_read_open
+f603062a                          ; mov w22, w6
+tl_read_open:
+eb031f2a                          ; mov w11, wzr
+e8031f2a                          ; mov w8, wzr
+00000094 @tl_open                 ; bl tl_open
+df0000f1                          ; cmp x6, #0
+04000054 @tl_open_error           ; b.mi tl_open_error
+f403062a                          ; mov w20, w6
+f7031f2a                          ; mov w23, wzr
+0a000090 @tl_result               ; adrp x10, tl_result
+4a010091 @tl_result               ; add x10, x10, tl_result
+; 8 KiB streaming reads. Skip lines before enforcing the output cap.
+tl_read_block:
+e6031f2a                          ; mov w6, wzr
+ec03142a                          ; mov w12, w20
+0b000090 @tl_block                ; adrp x11, tl_block
+6b010091 @tl_block                ; add x11, x11, tl_block
+08008452                          ; mov w8, #0x2000
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @tl_read_block           ; b.eq tl_read_block
+df0000f1                          ; cmp x6, #0
+04000054 @tl_read_error_close     ; b.mi tl_read_error_close
+00000054 @tl_read_finish          ; b.eq tl_read_finish
+6d01068b                          ; add x13, x11, x6
+0e000090 @tl_result               ; adrp x14, tl_result
+ce010091 @tl_result               ; add x14, x14, tl_result
+1c0099d2                          ; mov x28, #0xc800
+ce011cab                          ; adds x14, x14, x28
+tl_read_byte:
+7f010deb                          ; cmp x11, x13
+02000054 @tl_read_block           ; b.hs tl_read_block
+79014038                          ; ldurb w25, [x11]
+261f40b3                          ; bfxil x6, x25, #0, #8
+6b0500b1                          ; adds x11, x11, #1
+15000034 @tl_read_keep            ; cbz w21, tl_read_keep
+d91c0053                          ; uxtb w25, w6
+3f2b0071                          ; cmp w25, #0xa
+01000054 @tl_read_byte            ; b.ne tl_read_byte
+b5060071                          ; subs w21, w21, #1
+00000014 @tl_read_byte            ; b tl_read_byte
+tl_read_keep:
+5f010eeb                          ; cmp x10, x14
+02000054 @tl_read_trunc           ; b.hs tl_read_trunc
+ff421f71                          ; cmp w23, #0x7d0
+02000054 @tl_read_trunc           ; b.hs tl_read_trunc
+d91c0853                          ; lsl w25, w6, #0x18
+19000035 @tl_store_byte           ; cbnz w25, tl_store_byte
+f9078052                          ; mov w25, #0x3f
+261f40b3                          ; bfxil x6, x25, #0, #8
+tl_store_byte:
+46010038                          ; sturb w6, [x10]
+4a0500b1                          ; adds x10, x10, #1
+d91c0053                          ; uxtb w25, w6
+3f2b0071                          ; cmp w25, #0xa
+01000054 @tl_read_byte            ; b.ne tl_read_byte
+f7060031                          ; adds w23, w23, #1
+d6060071                          ; subs w22, w22, #1
+01000054 @tl_read_byte            ; b.ne tl_read_byte
+00000014 @tl_read_finish          ; b tl_read_finish
+tl_read_trunc:
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_trunc                ; adr x11, tl_trunc
+a8028052                          ; mov w8, #0x15
+00000094 @copy                    ; bl copy
+ca0400d1                          ; sub x10, x6, #1
+tl_read_finish:
+5f010038                          ; sturb wzr, [x10]
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+06000090 @tl_result               ; adrp x6, tl_result
+c6000091 @tl_result               ; add x6, x6, tl_result
+00000014 @tl_return               ; b tl_return
+
+tl_write:
+00000094 @tl_parse_path           ; bl tl_parse_path
+06000034 @tl_bad_args             ; cbz w6, tl_bad_args
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_content          ; adr x11, tl_key_content
+00000094 @get                     ; bl get
+060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
+ec0306aa                          ; mov x12, x6
+0b000090 @tl_content              ; adrp x11, tl_content
+6b010091 @tl_content              ; add x11, x11, tl_content
+0802a052                          ; mov w8, #0x100000
+00000094 @decode                  ; bl decode
+060000b4 @tl_bad_args             ; cbz x6, tl_bad_args
+ec0306aa                          ; mov x12, x6
+00000094 @strlen                  ; bl strlen
+f50306aa                          ; mov x21, x6
+00000094 @tl_open_write           ; bl tl_open_write
+df0000f1                          ; cmp x6, #0
+04000054 @tl_open_error           ; b.mi tl_open_error
+f403062a                          ; mov w20, w6
+ec03062a                          ; mov w12, w6
+0b000090 @tl_content              ; adrp x11, tl_content
+6b010091 @tl_content              ; add x11, x11, tl_content
+e80315aa                          ; mov x8, x21
+00000094 @tl_write_all            ; bl tl_write_all
+df000071                          ; cmp w6, #0
+04000054 @tl_write_error_close    ; b.mi tl_write_error_close
+00000014 @tl_write_finish         ; b tl_write_finish
+
+tl_edit:
+00000094 @tl_parse_path           ; bl tl_parse_path
+06000034 @tl_bad_args             ; cbz w6, tl_bad_args
+e9030aaa                          ; mov x9, x10
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_edits            ; adr x11, tl_key_edits
+00000094 @get                     ; bl get
+060000b4 @tl_edit_fields          ; cbz x6, tl_edit_fields
+d9004038                          ; ldurb w25, [x6]
+3f6f0171                          ; cmp w25, #0x5b
+01000054 @tl_bad_edit             ; b.ne tl_bad_edit
+f50306aa                          ; mov x21, x6
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_old              ; adr x11, tl_key_old
+00000094 @get                     ; bl get
+060000b5 @tl_bad_edit             ; cbnz x6, tl_bad_edit
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_new              ; adr x11, tl_key_new
+00000094 @get                     ; bl get
+060000b5 @tl_bad_edit             ; cbnz x6, tl_bad_edit
+ec0315aa                          ; mov x12, x21
+eb031f2a                          ; mov w11, wzr
+00000094 @item                    ; bl item
+060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
+d9004038                          ; ldurb w25, [x6]
+3fef0171                          ; cmp w25, #0x7b
+01000054 @tl_bad_edit             ; b.ne tl_bad_edit
+e90306aa                          ; mov x9, x6
+ec0315aa                          ; mov x12, x21
+2b008052                          ; mov w11, #1
+00000094 @item                    ; bl item
+060000b5 @tl_bad_edit             ; cbnz x6, tl_bad_edit
+tl_edit_fields:
+ec0309aa                          ; mov x12, x9
+0b000010 @tl_key_old              ; adr x11, tl_key_old
+00000094 @get                     ; bl get
+060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
+ec0306aa                          ; mov x12, x6
+0b000090 @tl_old                  ; adrp x11, tl_old
+6b010091 @tl_old                  ; add x11, x11, tl_old
+0802a052                          ; mov w8, #0x100000
+00000094 @decode                  ; bl decode
+060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
+d9004038                          ; ldurb w25, [x6]
+19000034 @tl_bad_edit             ; cbz w25, tl_bad_edit
+ec0306aa                          ; mov x12, x6
+00000094 @strlen                  ; bl strlen
+ea0306aa                          ; mov x10, x6
+ec0309aa                          ; mov x12, x9
+0b000010 @tl_key_new              ; adr x11, tl_key_new
+00000094 @get                     ; bl get
+060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
+ec0306aa                          ; mov x12, x6
+0b000090 @tl_content              ; adrp x11, tl_content
+6b010091 @tl_content              ; add x11, x11, tl_content
+0802a052                          ; mov w8, #0x100000
+00000094 @decode                  ; bl decode
+060000b4 @tl_bad_edit             ; cbz x6, tl_bad_edit
+ec0306aa                          ; mov x12, x6
+00000094 @strlen                  ; bl strlen
+f60306aa                          ; mov x22, x6
+eb031f2a                          ; mov w11, wzr
+e8031f2a                          ; mov w8, wzr
+00000094 @tl_open                 ; bl tl_open
+df0000f1                          ; cmp x6, #0
+04000054 @tl_open_error           ; b.mi tl_open_error
+f403062a                          ; mov w20, w6
+f5031f2a                          ; mov w21, wzr
+; Read 1 MiB + one sentinel byte before considering a destructive open.
+tl_edit_load:
+e6031f2a                          ; mov w6, wzr
+ec03142a                          ; mov w12, w20
+0b000090 @tl_file                 ; adrp x11, tl_file
+6b010091 @tl_file                 ; add x11, x11, tl_file
+6b0115ab                          ; adds x11, x11, x21
+28008052                          ; mov w8, #1
+0802a072                          ; movk w8, #0x10, lsl #16
+080115eb                          ; subs x8, x8, x21
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @tl_edit_load            ; b.eq tl_edit_load
+df0000f1                          ; cmp x6, #0
+04000054 @tl_read_error_close     ; b.mi tl_read_error_close
+00000054 @tl_edit_loaded          ; b.eq tl_edit_loaded
+b50206ab                          ; adds x21, x21, x6
+bf0244f1                          ; cmp x21, #0x100, lsl #12
+09000054 @tl_edit_load            ; b.ls tl_edit_load
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+06000010 @tl_err_size             ; adr x6, tl_err_size
+00000014 @tl_return               ; b tl_return
+tl_edit_loaded:
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+0c000090 @tl_file                 ; adrp x12, tl_file
+8c010091 @tl_file                 ; add x12, x12, tl_file
+eb0315aa                          ; mov x11, x21
+08000090 @tl_old                  ; adrp x8, tl_old
+08010091 @tl_old                  ; add x8, x8, tl_old
+e7030a2a                          ; mov w7, w10
+00000094 @tl_find                 ; bl tl_find
+060000b4 @tl_edit_missing         ; cbz x6, tl_edit_missing
+df0400b1                          ; cmn x6, #1
+00000054 @tl_edit_multiple        ; b.eq tl_edit_multiple
+f70306aa                          ; mov x23, x6
+07000090 @tl_file                 ; adrp x7, tl_file
+e7000091 @tl_file                 ; add x7, x7, tl_file
+f70207eb                          ; subs x23, x23, x7
+e90315aa                          ; mov x9, x21
+290117eb                          ; subs x9, x9, x23
+29010aeb                          ; subs x9, x9, x10
+4a0106ab                          ; adds x10, x10, x6
+00000094 @tl_open_existing        ; bl tl_open_existing
+df0000f1                          ; cmp x6, #0
+04000054 @tl_open_error           ; b.mi tl_open_error
+f403062a                          ; mov w20, w6
+ec03062a                          ; mov w12, w6
+0b000090 @tl_file                 ; adrp x11, tl_file
+6b010091 @tl_file                 ; add x11, x11, tl_file
+e80317aa                          ; mov x8, x23
+00000094 @tl_write_all            ; bl tl_write_all
+df000071                          ; cmp w6, #0
+04000054 @tl_write_error_close    ; b.mi tl_write_error_close
+ec03142a                          ; mov w12, w20
+0b000090 @tl_content              ; adrp x11, tl_content
+6b010091 @tl_content              ; add x11, x11, tl_content
+e80316aa                          ; mov x8, x22
+00000094 @tl_write_all            ; bl tl_write_all
+df000071                          ; cmp w6, #0
+04000054 @tl_write_error_close    ; b.mi tl_write_error_close
+ec03142a                          ; mov w12, w20
+eb030aaa                          ; mov x11, x10
+e80309aa                          ; mov x8, x9
+00000094 @tl_write_all            ; bl tl_write_all
+df000071                          ; cmp w6, #0
+04000054 @tl_write_error_close    ; b.mi tl_write_error_close
+tl_write_finish:
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+df0000f1                          ; cmp x6, #0
+04000054 @tl_write_error          ; b.mi tl_write_error
+06000010 @tl_ok                   ; adr x6, tl_ok
+00000014 @tl_return               ; b tl_return
+
+tl_bad_edit:
+06000010 @tl_err_edit             ; adr x6, tl_err_edit
+00000014 @tl_return               ; b tl_return
+tl_edit_missing:
+06000010 @tl_err_missing          ; adr x6, tl_err_missing
+00000014 @tl_return               ; b tl_return
+tl_edit_multiple:
+06000010 @tl_err_multiple         ; adr x6, tl_err_multiple
+00000014 @tl_return               ; b tl_return
+tl_bad_args:
+06000010 @tl_err_args             ; adr x6, tl_err_args
+00000014 @tl_return               ; b tl_return
+tl_open_error:
+06000010 @tl_err_open             ; adr x6, tl_err_open
+00000014 @tl_return               ; b tl_return
+tl_read_error_close:
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+06000010 @tl_err_read             ; adr x6, tl_err_read
+00000014 @tl_return               ; b tl_return
+tl_write_error_close:
+ec03142a                          ; mov w12, w20
+00000094 @tl_close                ; bl tl_close
+tl_write_error:
+06000010 @tl_err_write            ; adr x6, tl_err_write
+tl_return:
+178740f8                          ; ldr x23, [x24], #8
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+098740f8                          ; ldr x9, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tl_parse_path:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_parse_path_body:
+ec030aaa                          ; mov x12, x10
+0b000010 @tl_key_path             ; adr x11, tl_key_path
+00000094 @get                     ; bl get
+060000b4 @tl_parse_path_ret       ; cbz x6, tl_parse_path_ret
+ec0306aa                          ; mov x12, x6
+0b000090 @tl_path                 ; adrp x11, tl_path
+6b010091 @tl_path                 ; add x11, x11, tl_path
+08008252                          ; mov w8, #0x1000
+00000094 @decode                  ; bl decode
+060000b4 @tl_parse_path_ret       ; cbz x6, tl_parse_path_ret
+d9004038                          ; ldurb w25, [x6]
+3f030071                          ; cmp w25, #0
+f9079f1a                          ; cset w25, ne
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+e603192a                          ; mov w6, w25
+tl_parse_path_ret:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tl_open:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_open_body:
+0c000090 @tl_path                 ; adrp x12, tl_path
+8c010091 @tl_path                 ; add x12, x12, tl_path
+tl_open_retry:
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+b00080d2                          ; mov x16, #5
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @tl_open_retry           ; b.eq tl_open_retry
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tl_close:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_close_body:
+e0030caa                          ; mov x0, x12
+d00080d2                          ; mov x16, #6
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tl_open_existing:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_open_existing_body:
+2b808052                          ; mov w11, #0x401
+e8031f2a                          ; mov w8, wzr
+00000014 @tl_open_body            ; b tl_open_body
+
+tl_open_write:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_open_write_body:
+00000094 @tl_open_create          ; bl tl_open_create
+df080031                          ; cmn w6, #2
+01000054 @tl_open_write_ret       ; b.ne tl_open_write_ret
+00000094 @tl_mkdir_parents        ; bl tl_mkdir_parents
+00000014 @tl_open_create_body     ; b tl_open_create_body
+tl_open_write_ret:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; O_WRONLY | O_CREAT | O_TRUNC, mode 0644 subject to umask.
+tl_open_create:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_open_create_body:
+2bc08052                          ; mov w11, #0x601
+88348052                          ; mov w8, #0x1a4
+00000014 @tl_open_body            ; b tl_open_body
+
+tl_mkdir_parents:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_mkdir_parents_body:
+0c000090 @tl_path                 ; adrp x12, tl_path
+8c010091 @tl_path                 ; add x12, x12, tl_path
+8d050091                          ; add x13, x12, #1
+eb3f8052                          ; mov w11, #0x1ff
+tl_mkdir_scan:
+b9014038                          ; ldurb w25, [x13]
+19000034 @tl_mkdir_done           ; cbz w25, tl_mkdir_done
+b9014038                          ; ldurb w25, [x13]
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @tl_mkdir_next           ; b.ne tl_mkdir_next
+bf010038                          ; sturb wzr, [x13]
+tl_mkdir_retry:
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+101180d2                          ; mov x16, #0x88
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @tl_mkdir_retry          ; b.eq tl_mkdir_retry
+f9058052                          ; mov w25, #0x2f
+b9010038                          ; sturb w25, [x13]
+tl_mkdir_next:
+ad0500b1                          ; adds x13, x13, #1
+00000014 @tl_mkdir_scan           ; b tl_mkdir_scan
+tl_mkdir_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; write_all(fd, ptr, len) -> 0 or -1.
+tl_write_all:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_write_all_body:
+080000b4 @tl_write_all_ok         ; cbz x8, tl_write_all_ok
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900080d2                          ; mov x16, #4
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @tl_write_all_body       ; b.eq tl_write_all_body
+df0000f1                          ; cmp x6, #0
+0d000054 @tl_write_all_fail       ; b.le tl_write_all_fail
+6b0106ab                          ; adds x11, x11, x6
+080106eb                          ; subs x8, x8, x6
+00000014 @tl_write_all_body       ; b tl_write_all_body
+tl_write_all_ok:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+tl_write_all_fail:
+1a008012                          ; mov w26, #-1
+c6001a2a                          ; orr w6, w6, w26
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; KMP find(haystack, size, needle, nonzero size) -> match, 0, or -1.
+tl_find:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+tl_find_body:
+098f1ff8                          ; str x9, [x24, #-8]!
+09000090 @tl_prefix               ; adrp x9, tl_prefix
+29010091 @tl_prefix               ; add x9, x9, tl_prefix
+3f0100b8                          ; stur wzr, [x9]
+e6031f2a                          ; mov w6, wzr
+2d008052                          ; mov w13, #1
+tl_prefix_loop:
+bf01076b                          ; cmp w13, w7
+02000054 @tl_find_start           ; b.hs tl_find_start
+1b010d8b                          ; add x27, x8, x13
+79034038                          ; ldurb w25, [x27]
+2e1f40b3                          ; bfxil x14, x25, #0, #8
+tl_prefix_compare:
+d91d0053                          ; uxtb w25, w14
+1b01068b                          ; add x27, x8, x6
+7a034038                          ; ldurb w26, [x27]
+3f031a6b                          ; cmp w25, w26
+00000054 @tl_prefix_extend        ; b.eq tl_prefix_extend
+06000034 @tl_prefix_store         ; cbz w6, tl_prefix_store
+3b09068b                          ; add x27, x9, x6, lsl #2
+66c35fb8                          ; ldur w6, [x27, #-4]
+00000014 @tl_prefix_compare       ; b tl_prefix_compare
+tl_prefix_extend:
+c6040031                          ; adds w6, w6, #1
+tl_prefix_store:
+3b090d8b                          ; add x27, x9, x13, lsl #2
+660300b8                          ; stur w6, [x27]
+ad050031                          ; adds w13, w13, #1
+00000014 @tl_prefix_loop          ; b tl_prefix_loop
+tl_find_start:
+ed031f2a                          ; mov w13, wzr
+ef031f2a                          ; mov w15, wzr
+e6031f2a                          ; mov w6, wzr
+tl_find_loop:
+bf010beb                          ; cmp x13, x11
+02000054 @tl_find_done            ; b.hs tl_find_done
+9b010d8b                          ; add x27, x12, x13
+79034038                          ; ldurb w25, [x27]
+2e1f40b3                          ; bfxil x14, x25, #0, #8
+tl_find_compare:
+d91d0053                          ; uxtb w25, w14
+1b01068b                          ; add x27, x8, x6
+7a034038                          ; ldurb w26, [x27]
+3f031a6b                          ; cmp w25, w26
+00000054 @tl_find_extend          ; b.eq tl_find_extend
+06000034 @tl_find_next            ; cbz w6, tl_find_next
+3b09068b                          ; add x27, x9, x6, lsl #2
+66c35fb8                          ; ldur w6, [x27, #-4]
+00000014 @tl_find_compare         ; b tl_find_compare
+tl_find_extend:
+c6040031                          ; adds w6, w6, #1
+df00076b                          ; cmp w6, w7
+01000054 @tl_find_next            ; b.ne tl_find_next
+0f0000b5 @tl_find_many            ; cbnz x15, tl_find_many
+b3050011                          ; add w19, w13, #1
+7302076b                          ; subs w19, w19, w7
+8f01138b                          ; add x15, x12, x19
+3b09068b                          ; add x27, x9, x6, lsl #2
+66c35fb8                          ; ldur w6, [x27, #-4]
+tl_find_next:
+ad050031                          ; adds w13, w13, #1
+00000014 @tl_find_loop            ; b tl_find_loop
+tl_find_many:
+1a008092                          ; mov x26, #-1
+ef011aaa                          ; orr x15, x15, x26
+tl_find_done:
+e6030faa                          ; mov x6, x15
+098740f8                          ; ldr x9, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+tl_name_read:
+.str "read"
+tl_name_write:
+.str "write"
+tl_name_edit:
+.str "edit"
+tl_name_bash:
+.str "bash"
+tl_key_path:
+.str "path"
+tl_key_offset:
+.str "offset"
+tl_key_limit:
+.str "limit"
+tl_key_content:
+.str "content"
+tl_key_edits:
+.str "edits"
+tl_key_old:
+.str "oldText"
+tl_key_new:
+.str "newText"
+tl_key_command:
+.str "command"
+tl_key_timeout:
+.str "timeout"
+tl_trunc:
+.str "\n[Output truncated]\n"
+tl_ok:
+.str "OK"
+tl_err_tool:
+.str "Error: unknown tool"
+tl_err_args:
+.str "Error: missing, invalid, or oversized tool argument"
+tl_err_edit:
+.str "Error: provide one replacement with nonempty oldText and string newText"
+tl_err_missing:
+.str "Error: oldText not found"
+tl_err_multiple:
+.str "Error: oldText occurs more than once"
+tl_err_open:
+.str "Error: could not open file"
+tl_err_read:
+.str "Error: could not read file"
+tl_err_write:
+.str "Error: could not write file"
+tl_err_size:
+.str "Error: file exceeds the 1 MiB edit limit"
+tl_err_shell:
+.str "Error: shell failed"
+
+tl_path:
+.buf 4096
+tl_block:
+tl_content:
+.buf 1048576
+tl_result:
+tl_old:
+.buf 1048576
+tl_prefix:
+.buf 4194304

@@ -1,0 +1,419 @@
+; pi-zero | Darwin arm64 | core
+; Leaf helpers: x12 = string, x11 = second string. No link spills.
+strlen:
+060080d2                          ; mov x6, #0
+sl_more:
+99696638                          ; ldrb w25, [x12, x6]
+19000034 @sl_done                 ; cbz w25, sl_done
+c6040091                          ; add x6, x6, #1
+00000014 @sl_more                 ; b sl_more
+sl_done:
+c0035fd6                          ; ret
+eq:
+060080d2                          ; mov x6, #0
+eq_more:
+99154038                          ; ldrb w25, [x12], #1
+7a154038                          ; ldrb w26, [x11], #1
+3f031a6b                          ; cmp w25, w26
+01000054 @eq_done                 ; b.ne eq_done
+19000035 @eq_more                 ; cbnz w25, eq_more
+260080d2                          ; mov x6, #1
+eq_done:
+c0035fd6                          ; ret
+
+; Copy x8 bytes forward; return end of destination in x6.
+copy:
+e70308aa                          ; mov x7, x8
+070000b4 @core_copy_done          ; cbz x7, core_copy_done
+core_copy_next:
+79154038                          ; ldrb w25, [x11], #1
+99150038                          ; strb w25, [x12], #1
+e70400f1                          ; subs x7, x7, #1
+01000054 @core_copy_next          ; b.ne core_copy_next
+core_copy_done:
+e6030caa                          ; mov x6, x12
+c0035fd6                          ; ret
+
+atoi:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+atoi_body:
+e6031f2a                          ; mov w6, wzr
+at_digit:
+87014038                          ; ldurb w7, [x12]
+e7c00071                          ; subs w7, w7, #0x30
+ff240071                          ; cmp w7, #9
+08000054 @at_done                 ; b.hi at_done
+5a018052                          ; mov w26, #0xa
+c67cba9b                          ; umull x6, w6, w26
+fcff9fd2                          ; mov x28, #0xffff
+fcffaff2                          ; movk x28, #0x7fff, lsl #16
+df001ceb                          ; cmp x6, x28
+08000054 @at_bad                  ; b.hi at_bad
+c600072b                          ; adds w6, w6, w7
+06000054 @at_bad                  ; b.vs at_bad
+8c0500b1                          ; adds x12, x12, #1
+00000014 @at_digit                ; b at_digit
+at_bad:
+e6031f2a                          ; mov w6, wzr
+at_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+puts:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+puts_body:
+2b008052                          ; mov w11, #1
+00000014 @line_body               ; b line_body
+fail:
+4b008052                          ; mov w11, #2
+00000094 @line                    ; bl line
+io_bad:
+2c008052                          ; mov w12, #1
+e0030caa                          ; mov x0, x12
+300080d2                          ; mov x16, #1
+011000d4                          ; svc #0x80
+line:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+line_body:
+00000094 @strlen                  ; bl strlen
+e80306aa                          ; mov x8, x6
+f9030baa                          ; mov x25, x11
+eb030caa                          ; mov x11, x12
+ec0319aa                          ; mov x12, x25
+00000094 @out                     ; bl out
+0b000010 @lf                      ; adr x11, lf
+28008052                          ; mov w8, #1
+00000014 @out_body                ; b out_body
+out:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+out_body:
+080000b4 @out_done                ; cbz x8, out_done
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900080d2                          ; mov x16, #4
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df1000b1                          ; cmn x6, #4
+00000054 @out_body                ; b.eq out_body
+df0000f1                          ; cmp x6, #0
+0d000054 @io_bad                  ; b.le io_bad
+6b0106ab                          ; adds x11, x11, x6
+080106eb                          ; subs x8, x8, x6
+00000014 @out_body                ; b out_body
+out_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+; Append one byte, leaving the 4-byte temporary JSON suffix outside the limit.
+putc:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+putc_body:
+1b000010 @cursor                  ; adr x27, cursor
+660340f8                          ; ldur x6, [x27]
+08000090 @body_end                ; adrp x8, body_end
+08010091 @body_end                ; add x8, x8, body_end
+df0008eb                          ; cmp x6, x8
+02000054 @full                    ; b.hs full
+cc140038                          ; strb w12, [x6], #1
+660300f8                          ; stur x6, [x27]
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+append:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+append_body:
+eb030caa                          ; mov x11, x12
+ap_next:
+6c014038                          ; ldurb w12, [x11]
+991d0853                          ; lsl w25, w12, #0x18
+19000034 @ap_done                 ; cbz w25, ap_done
+00000094 @putc                    ; bl putc
+6b0500b1                          ; adds x11, x11, #1
+00000014 @ap_next                 ; b ap_next
+ap_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+full:
+0c000010 @err_full                ; adr x12, err_full
+00000014 @fail                    ; b fail
+bad:
+0c000010 @err_json                ; adr x12, err_json
+00000014 @fail                    ; b fail
+validate:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+validate_body:
+0c8f1ff8                          ; str x12, [x24, #-8]!
+00000094 @endval                  ; bl endval
+060000b4 @bad                     ; cbz x6, bad
+ec0306aa                          ; mov x12, x6
+00000094 @skipws                  ; bl skipws
+d9004038                          ; ldurb w25, [x6]
+19000035 @bad                     ; cbnz w25, bad
+0c8740f8                          ; ldr x12, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+required:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+required_body:
+00000094 @get                     ; bl get
+060000b4 @bad                     ; cbz x6, bad
+ec0306aa                          ; mov x12, x6
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+unpack:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+unpack_body:
+00000094 @decode                  ; bl decode
+060000b4 @bad                     ; cbz x6, bad
+ec0306aa                          ; mov x12, x6
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+; x9 holds the user text; initialize the system prefix only on the first turn.
+ask:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+ask_body:
+098f1ff8                          ; str x9, [x24, #-8]!
+0a8f1ff8                          ; str x10, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+178f1ff8                          ; str x23, [x24, #-8]!
+e9030caa                          ; mov x9, x12
+1b000010 @cursor                  ; adr x27, cursor
+660340f8                          ; ldur x6, [x27]
+060000b5 @user                    ; cbnz x6, user
+06000010 @body                    ; adr x6, body
+1b000010 @cursor                  ; adr x27, cursor
+660300f8                          ; stur x6, [x27]
+0c000010 @prefix                  ; adr x12, prefix
+00000094 @append                  ; bl append
+1b000010 @model                   ; adr x27, model
+6c0340f8                          ; ldur x12, [x27]
+00000094 @quote                   ; bl quote
+0c000010 @schema                  ; adr x12, schema
+00000094 @append                  ; bl append
+1b000010 @system                  ; adr x27, system
+6c0340f8                          ; ldur x12, [x27]
+00000094 @quote                   ; bl quote
+ac0f8052                          ; mov w12, #0x7d
+00000094 @putc                    ; bl putc
+user:
+0c000010 @user_start              ; adr x12, user_start
+00000094 @append                  ; bl append
+ec0309aa                          ; mov x12, x9
+00000094 @quote                   ; bl quote
+ac0f8052                          ; mov w12, #0x7d
+00000094 @putc                    ; bl putc
+1b000010 @turns                   ; adr x27, turns
+770340b8                          ; ldur w23, [x27]
+; w23 is the remaining request budget. Close the messages array temporarily.
+request:
+17000035 @send                    ; cbnz w23, send
+0c000010 @err_turns               ; adr x12, err_turns
+00000014 @fail                    ; b fail
+send:
+f7060071                          ; subs w23, w23, #1
+1b000010 @cursor                  ; adr x27, cursor
+660340f8                          ; ldur x6, [x27]
+b9ab8f52                          ; mov w25, #0x7d5d
+d90000b8                          ; stur w25, [x6]
+1b000010 @url                     ; adr x27, url
+6c0340f8                          ; ldur x12, [x27]
+0b000010 @body                    ; adr x11, body
+00000094 @sendrequest             ; bl sendrequest
+060000b5 @received                ; cbnz x6, received
+0c000010 @err_post                ; adr x12, err_post
+00000014 @fail                    ; b fail
+received:
+ec0306aa                          ; mov x12, x6
+00000094 @validate                ; bl validate
+0b000010 @choices                 ; adr x11, choices
+00000094 @required                ; bl required
+eb031f2a                          ; mov w11, wzr
+00000094 @item                    ; bl item
+ec0306aa                          ; mov x12, x6
+0b000010 @message                 ; adr x11, message
+00000094 @required                ; bl required
+e9030caa                          ; mov x9, x12
+0b000010 @role                    ; adr x11, role
+00000094 @required                ; bl required
+0b000010 @toolname                ; adr x11, toolname
+08108052                          ; mov w8, #0x80
+00000094 @unpack                  ; bl unpack
+0b000010 @assistant               ; adr x11, assistant
+00000094 @eq                      ; bl eq
+06000034 @bad                     ; cbz w6, bad
+ec0309aa                          ; mov x12, x9
+00000094 @endval                  ; bl endval
+ea0306aa                          ; mov x10, x6
+8c058052                          ; mov w12, #0x2c
+00000094 @putc                    ; bl putc
+1b000010 @cursor                  ; adr x27, cursor
+740340f8                          ; ldur x20, [x27]
+; Keep a stable assistant object: tool execution reuses the response arena.
+msg_copy:
+3f010aeb                          ; cmp x9, x10
+00000054 @msg_copied              ; b.eq msg_copied
+2c014038                          ; ldurb w12, [x9]
+290500b1                          ; adds x9, x9, #1
+9f810071                          ; cmp w12, #0x20
+02000054 @msg_char                ; b.hs msg_char
+0c048052                          ; mov w12, #0x20
+msg_char:
+00000094 @putc                    ; bl putc
+00000014 @msg_copy                ; b msg_copy
+msg_copied:
+1b000010 @cursor                  ; adr x27, cursor
+660340f8                          ; ldur x6, [x27]
+df000038                          ; sturb wzr, [x6]
+1b000010 @jsonmode                ; adr x27, jsonmode
+660340b8                          ; ldur w6, [x27]
+06000034 @no_event                ; cbz w6, no_event
+ec0314aa                          ; mov x12, x20
+00000094 @puts                    ; bl puts
+no_event:
+ec0314aa                          ; mov x12, x20
+0b000010 @calls                   ; adr x11, calls
+00000094 @get                     ; bl get
+f50306aa                          ; mov x21, x6
+060000b4 @no_calls                ; cbz x6, no_calls
+d9004038                          ; ldurb w25, [x6]
+3f6f0171                          ; cmp w25, #0x5b
+00000054 @no_calls                ; b.eq no_calls
+d9004038                          ; ldurb w25, [x6]
+3fbb0171                          ; cmp w25, #0x6e
+01000054 @bad                     ; b.ne bad
+no_calls:
+f6031f2a                          ; mov w22, wzr
+; x21 points into history; w22 indexes up to 64 calls in this batch.
+next_call:
+ec0315aa                          ; mov x12, x21
+eb03162a                          ; mov w11, w22
+00000094 @item                    ; bl item
+060000b4 @calls_done              ; cbz x6, calls_done
+df020171                          ; cmp w22, #0x40
+02000054 @bad                     ; b.hs bad
+d6060031                          ; adds w22, w22, #1
+e90306aa                          ; mov x9, x6
+ec0306aa                          ; mov x12, x6
+0b000010 @call_type               ; adr x11, call_type
+00000094 @required                ; bl required
+0b000010 @toolname                ; adr x11, toolname
+08108052                          ; mov w8, #0x80
+00000094 @unpack                  ; bl unpack
+0b000010 @function                ; adr x11, function
+00000094 @eq                      ; bl eq
+06000034 @bad                     ; cbz w6, bad
+0c000010 @tool_start              ; adr x12, tool_start
+00000094 @append                  ; bl append
+ec0309aa                          ; mov x12, x9
+0b000010 @id                      ; adr x11, id
+00000094 @required                ; bl required
+0b000090 @scratch                 ; adrp x11, scratch
+6b010091 @scratch                 ; add x11, x11, scratch
+08008252                          ; mov w8, #0x1000
+00000094 @unpack                  ; bl unpack
+00000094 @quote                   ; bl quote
+0c000010 @tool_content            ; adr x12, tool_content
+00000094 @append                  ; bl append
+ec0309aa                          ; mov x12, x9
+0b000010 @function                ; adr x11, function
+00000094 @required                ; bl required
+e90306aa                          ; mov x9, x6
+0b000010 @name                    ; adr x11, name
+00000094 @required                ; bl required
+0b000010 @toolname                ; adr x11, toolname
+08108052                          ; mov w8, #0x80
+00000094 @unpack                  ; bl unpack
+ec0309aa                          ; mov x12, x9
+0b000010 @arguments               ; adr x11, arguments
+00000094 @required                ; bl required
+0b000090 @scratch                 ; adrp x11, scratch
+6b010091 @scratch                 ; add x11, x11, scratch
+28008052                          ; mov w8, #1
+0804a072                          ; movk w8, #0x20, lsl #16
+00000094 @unpack                  ; bl unpack
+00000094 @validate                ; bl validate
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3fef0171                          ; cmp w25, #0x7b
+01000054 @bad                     ; b.ne bad
+eb030caa                          ; mov x11, x12
+0c000010 @toolname                ; adr x12, toolname
+00000094 @tools                   ; bl tools
+ec0306aa                          ; mov x12, x6
+00000094 @quote                   ; bl quote
+ac0f8052                          ; mov w12, #0x7d
+00000094 @putc                    ; bl putc
+00000014 @next_call               ; b next_call
+calls_done:
+16000035 @request                 ; cbnz w22, request
+ec0314aa                          ; mov x12, x20
+0b000010 @content                 ; adr x11, content
+00000094 @required                ; bl required
+0b000090 @scratch                 ; adrp x11, scratch
+6b010091 @scratch                 ; add x11, x11, scratch
+28008052                          ; mov w8, #1
+0804a072                          ; movk w8, #0x20, lsl #16
+00000094 @unpack                  ; bl unpack
+1b000010 @jsonmode                ; adr x27, jsonmode
+660340b8                          ; ldur w6, [x27]
+06000035 @answered                ; cbnz w6, answered
+00000094 @puts                    ; bl puts
+answered:
+178740f8                          ; ldr x23, [x24], #8
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+098740f8                          ; ldr x9, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+body:
+.buf 4194304
+body_end:
+.buf 4
+scratch:
+.buf 2097153
+lf:
+.str "\n"
+err_full:
+.str "pi-zero: 4 MiB history limit reached"
+err_json:
+.str "pi-zero: invalid completion or tool arguments"
+err_turns:
+.str "pi-zero: maximum turns reached"
+err_post:
+.str "pi-zero: request failed (transport, HTTP status or response size)"
+prompt:
+.str "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code. Read before editing. Use read for text (offset is 1-based), edit for one unique exact replacement, write for complete files and bash for commands. Verify changes and report concise results."
+prefix:
+.str "{\"model\":"
+user_start:
+.str ",{\"role\":\"user\",\"content\":"
+tool_start:
+.str ",{\"role\":\"tool\",\"tool_call_id\":"
+tool_content:
+.str ",\"content\":"
+choices:
+.str "choices"
+message:
+.str "message"
+calls:
+.str "tool_calls"
+id:
+.str "id"
+function:
+.str "function"
+name:
+.str "name"
+arguments:
+.str "arguments"
+content:
+.str "content"
+schema:
+.str ",\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"read\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"offset\":{\"type\":\"integer\",\"minimum\":1},\"limit\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"path\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"write\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"content\":{\"type\":\"string\"}},\"required\":[\"path\",\"content\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"edit\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"edits\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":1,\"items\":{\"type\":\"object\",\"properties\":{\"oldText\":{\"type\":\"string\"},\"newText\":{\"type\":\"string\"}},\"required\":[\"oldText\",\"newText\"]}}},\"required\":[\"path\",\"edits\"]}}},{\"type\":\"function\",\"function\":{\"name\":\"bash\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"},\"timeout\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"command\"]}}}],\"messages\":[{\"role\":\"system\",\"content\":"
+role:
+.str "role"
+assistant:
+.str "assistant"
+call_type:
+.str "type"

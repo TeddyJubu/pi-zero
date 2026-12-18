@@ -1,0 +1,340 @@
+; pi-zero | Darwin arm64 | cli
+start:
+; dyld argc/argv/envp; reserve private descending stack under the launch SP
+f8030091                          ; mov x24, sp
+ff1340d1                          ; sub sp, sp, #4, lsl #12
+e80302aa                          ; mov x8, x2
+f40301aa                          ; mov x20, x1
+1b000010 @envp                    ; adr x27, envp
+680300f8                          ; stur x8, [x27]
+06000010 @cli_default_model       ; adr x6, cli_default_model
+1b000010 @model                   ; adr x27, model
+660300f8                          ; stur x6, [x27]
+06000010 @cli_default_url         ; adr x6, cli_default_url
+1b000010 @url                     ; adr x27, url
+660300f8                          ; stur x6, [x27]
+06000010 @prompt                  ; adr x6, prompt
+1b000010 @system                  ; adr x27, system
+660300f8                          ; stur x6, [x27]
+06000010 @turns                   ; adr x6, turns
+59018052                          ; mov w25, #0xa
+d90000b8                          ; stur w25, [x6]
+e9031f2a                          ; mov w9, wzr
+f5031f2a                          ; mov w21, wzr
+f6031f2a                          ; mov w22, wzr
+000000b4 @cli_run                 ; cbz x0, cli_run
+cli_next:
+942200b1                          ; adds x20, x20, #8
+8c0240f8                          ; ldur x12, [x20]
+0c0000b4 @cli_run                 ; cbz x12, cli_run
+16000035 @cli_positional          ; cbnz w22, cli_positional
+99014038                          ; ldurb w25, [x12]
+3fb70071                          ; cmp w25, #0x2d
+01000054 @cli_positional          ; b.ne cli_positional
+99114038                          ; ldurb w25, [x12, #1]
+19000034 @cli_positional          ; cbz w25, cli_positional
+0b000010 @cli_flag_end            ; adr x11, cli_flag_end
+00000094 @eq                      ; bl eq
+06000035 @cli_end_options         ; cbnz w6, cli_end_options
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_print_short    ; adr x11, cli_flag_print_short
+00000094 @eq                      ; bl eq
+06000035 @cli_print_flag          ; cbnz w6, cli_print_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_print          ; adr x11, cli_flag_print
+00000094 @eq                      ; bl eq
+06000035 @cli_print_flag          ; cbnz w6, cli_print_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_json           ; adr x11, cli_flag_json
+00000094 @eq                      ; bl eq
+06000035 @cli_json_flag           ; cbnz w6, cli_json_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_model          ; adr x11, cli_flag_model
+00000094 @eq                      ; bl eq
+06000035 @cli_model_flag          ; cbnz w6, cli_model_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_url            ; adr x11, cli_flag_url
+00000094 @eq                      ; bl eq
+06000035 @cli_url_flag            ; cbnz w6, cli_url_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_system         ; adr x11, cli_flag_system
+00000094 @eq                      ; bl eq
+06000035 @cli_system_flag         ; cbnz w6, cli_system_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_turns          ; adr x11, cli_flag_turns
+00000094 @eq                      ; bl eq
+06000035 @cli_turns_flag          ; cbnz w6, cli_turns_flag
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_help           ; adr x11, cli_flag_help
+00000094 @eq                      ; bl eq
+06000035 @cli_help                ; cbnz w6, cli_help
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_help_short     ; adr x11, cli_flag_help_short
+00000094 @eq                      ; bl eq
+06000035 @cli_help                ; cbnz w6, cli_help
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_version        ; adr x11, cli_flag_version
+00000094 @eq                      ; bl eq
+06000035 @cli_version             ; cbnz w6, cli_version
+8c0240f8                          ; ldur x12, [x20]
+0b000010 @cli_flag_version_short  ; adr x11, cli_flag_version_short
+00000094 @eq                      ; bl eq
+06000035 @cli_version             ; cbnz w6, cli_version
+0c000010 @cli_err_flag            ; adr x12, cli_err_flag
+00000014 @fail                    ; b fail
+
+cli_end_options:
+36008052                          ; mov w22, #1
+00000014 @cli_next                ; b cli_next
+cli_positional:
+090000b5 @cli_extra_prompt        ; cbnz x9, cli_extra_prompt
+e9030caa                          ; mov x9, x12
+00000014 @cli_next                ; b cli_next
+cli_print_flag:
+35008052                          ; mov w21, #1
+00000014 @cli_next                ; b cli_next
+cli_json_flag:
+06000010 @jsonmode                ; adr x6, jsonmode
+39008052                          ; mov w25, #1
+d90000b8                          ; stur w25, [x6]
+00000014 @cli_next                ; b cli_next
+cli_model_flag:
+17000010 @model                   ; adr x23, model
+00000014 @cli_take_value          ; b cli_take_value
+cli_url_flag:
+17000010 @url                     ; adr x23, url
+00000014 @cli_take_value          ; b cli_take_value
+cli_system_flag:
+17000010 @system                  ; adr x23, system
+00000014 @cli_take_value          ; b cli_take_value
+cli_turns_flag:
+f7031f2a                          ; mov w23, wzr
+cli_take_value:
+942200b1                          ; adds x20, x20, #8
+8c0240f8                          ; ldur x12, [x20]
+0c0000b4 @cli_missing_value       ; cbz x12, cli_missing_value
+170000b4 @cli_parse_turns         ; cbz x23, cli_parse_turns
+99014038                          ; ldurb w25, [x12]
+3fb70071                          ; cmp w25, #0x2d
+00000054 @cli_missing_value       ; b.eq cli_missing_value
+99014038                          ; ldurb w25, [x12]
+19000035 @cli_store_value         ; cbnz w25, cli_store_value
+06000010 @system                  ; adr x6, system
+ff0206eb                          ; cmp x23, x6
+01000054 @cli_missing_value       ; b.ne cli_missing_value
+cli_store_value:
+ec0200f8                          ; stur x12, [x23]
+00000014 @cli_next                ; b cli_next
+
+; Strict positive decimal. Reject overflow both before and after adding a digit.
+cli_parse_turns:
+e6031f2a                          ; mov w6, wzr
+87014038                          ; ldurb w7, [x12]
+f91c0853                          ; lsl w25, w7, #0x18
+19000034 @cli_invalid_turns       ; cbz w25, cli_invalid_turns
+cli_turn_digit:
+e7c00071                          ; subs w7, w7, #0x30
+ff240071                          ; cmp w7, #9
+08000054 @cli_invalid_turns       ; b.hi cli_invalid_turns
+5a018052                          ; mov w26, #0xa
+c67cba9b                          ; umull x6, w6, w26
+fcff9fd2                          ; mov x28, #0xffff
+fcffaff2                          ; movk x28, #0x7fff, lsl #16
+df001ceb                          ; cmp x6, x28
+08000054 @cli_invalid_turns       ; b.hi cli_invalid_turns
+c600072b                          ; adds w6, w6, w7
+06000054 @cli_invalid_turns       ; b.vs cli_invalid_turns
+8c0500b1                          ; adds x12, x12, #1
+87014038                          ; ldurb w7, [x12]
+f91c0853                          ; lsl w25, w7, #0x18
+19000035 @cli_turn_digit          ; cbnz w25, cli_turn_digit
+06000034 @cli_invalid_turns       ; cbz w6, cli_invalid_turns
+1b000010 @turns                   ; adr x27, turns
+660300b8                          ; stur w6, [x27]
+00000014 @cli_next                ; b cli_next
+
+cli_help:
+0c000010 @cli_usage               ; adr x12, cli_usage
+00000094 @puts                    ; bl puts
+00000014 @cli_exit                ; b cli_exit
+cli_version:
+0c000010 @cli_version_text        ; adr x12, cli_version_text
+00000094 @puts                    ; bl puts
+00000014 @cli_exit                ; b cli_exit
+cli_extra_prompt:
+0c000010 @cli_err_extra           ; adr x12, cli_err_extra
+00000014 @fail                    ; b fail
+cli_missing_value:
+0c000010 @cli_err_value           ; adr x12, cli_err_value
+00000014 @fail                    ; b fail
+cli_invalid_turns:
+0c000010 @cli_err_turns           ; adr x12, cli_err_turns
+00000014 @fail                    ; b fail
+
+cli_run:
+090000b4 @cli_stdin               ; cbz x9, cli_stdin
+ec0309aa                          ; mov x12, x9
+00000094 @ask                     ; bl ask
+15000035 @cli_exit                ; cbnz w21, cli_exit
+cli_stdin:
+0a000010 @cli_input               ; adr x10, cli_input
+fcff9fd2                          ; mov x28, #0xffff
+49011c8b                          ; add x9, x10, x28
+f4030aaa                          ; mov x20, x10
+f6031f2a                          ; mov w22, wzr
+f7031f2a                          ; mov w23, wzr
+cli_read_next:
+df0217eb                          ; cmp x22, x23
+01000054 @cli_read_byte           ; b.ne cli_read_byte
+; Read 4096 bytes. REPL splits on LF; print mode retains embedded newlines.
+cli_read_chunk:
+e6031f2a                          ; mov w6, wzr
+ec031f2a                          ; mov w12, wzr
+0b000010 @cli_chunk               ; adr x11, cli_chunk
+08008252                          ; mov w8, #0x1000
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df1000b1                          ; cmn x6, #4
+00000054 @cli_read_chunk          ; b.eq cli_read_chunk
+df0000f1                          ; cmp x6, #0
+04000054 @cli_read_failed         ; b.mi cli_read_failed
+00000054 @cli_read_eof            ; b.eq cli_read_eof
+f6030baa                          ; mov x22, x11
+7701068b                          ; add x23, x11, x6
+cli_read_byte:
+c6024038                          ; ldurb w6, [x22]
+d60600b1                          ; adds x22, x22, #1
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @cli_read_nul            ; cbz w25, cli_read_nul
+15000035 @cli_append_byte         ; cbnz w21, cli_append_byte
+d91c0053                          ; uxtb w25, w6
+3f2b0071                          ; cmp w25, #0xa
+00000054 @cli_repl_line           ; b.eq cli_repl_line
+cli_append_byte:
+9f0209eb                          ; cmp x20, x9
+02000054 @cli_read_full           ; b.hs cli_read_full
+86020038                          ; sturb w6, [x20]
+940600b1                          ; adds x20, x20, #1
+00000014 @cli_read_next           ; b cli_read_next
+cli_repl_line:
+00000094 @cli_submit_line         ; bl cli_submit_line
+f4030aaa                          ; mov x20, x10
+00000014 @cli_read_next           ; b cli_read_next
+cli_read_eof:
+15000034 @cli_repl_eof            ; cbz w21, cli_repl_eof
+9f020aeb                          ; cmp x20, x10
+00000054 @cli_no_prompt           ; b.eq cli_no_prompt
+9f020038                          ; sturb wzr, [x20]
+ec030aaa                          ; mov x12, x10
+00000094 @ask                     ; bl ask
+00000014 @cli_exit                ; b cli_exit
+cli_repl_eof:
+00000094 @cli_submit_line         ; bl cli_submit_line
+cli_exit:
+ec031f2a                          ; mov w12, wzr
+e0030caa                          ; mov x0, x12
+300080d2                          ; mov x16, #1
+011000d4                          ; svc #0x80
+cli_submit_line:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+cli_submit_line_body:
+9f020aeb                          ; cmp x20, x10
+00000054 @cli_line_empty          ; b.eq cli_line_empty
+99f25f38                          ; ldurb w25, [x20, #-1]
+3f370071                          ; cmp w25, #0xd
+01000054 @cli_line_ready          ; b.ne cli_line_ready
+940600f1                          ; subs x20, x20, #1
+9f020aeb                          ; cmp x20, x10
+00000054 @cli_line_empty          ; b.eq cli_line_empty
+cli_line_ready:
+9f020038                          ; sturb wzr, [x20]
+ec030aaa                          ; mov x12, x10
+00000014 @ask_body                ; b ask_body
+cli_line_empty:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+cli_read_failed:
+0c000010 @cli_err_read            ; adr x12, cli_err_read
+00000014 @fail                    ; b fail
+cli_read_full:
+0c000010 @cli_err_full            ; adr x12, cli_err_full
+00000014 @fail                    ; b fail
+cli_read_nul:
+0c000010 @cli_err_nul             ; adr x12, cli_err_nul
+00000014 @fail                    ; b fail
+cli_no_prompt:
+0c000010 @cli_err_no_prompt       ; adr x12, cli_err_no_prompt
+00000014 @fail                    ; b fail
+
+envp:
+.buf 8
+model:
+.buf 8
+url:
+.buf 8
+system:
+.buf 8
+jsonmode:
+.buf 4
+turns:
+.buf 4
+cursor:
+.buf 8
+toolname:
+.buf 128
+cli_input:
+.buf 65536
+cli_chunk:
+.buf 4096
+cli_default_model:
+.str "gpt-4o-mini"
+cli_default_url:
+.str "https://api.openai.com/v1/chat/completions"
+cli_flag_end:
+.str "--"
+cli_flag_print_short:
+.str "-p"
+cli_flag_print:
+.str "--print"
+cli_flag_json:
+.str "--json"
+cli_flag_model:
+.str "--model"
+cli_flag_url:
+.str "--api-url"
+cli_flag_system:
+.str "--system"
+cli_flag_turns:
+.str "--max-turns"
+cli_flag_help:
+.str "--help"
+cli_flag_help_short:
+.str "-h"
+cli_flag_version:
+.str "--version"
+cli_flag_version_short:
+.str "-v"
+cli_version_text:
+.str "pi-zero 0.1.0"
+cli_usage:
+.str "Usage: pi-zero [options] [--] [prompt]\n  -p, --print  Ask once (prompt or stdin)\n  --model MODEL (gpt-4o-mini)\n  --api-url URL (full endpoint)\n  --system TEXT\n  --max-turns N (10)\n  --json  Assistant JSONL\n  -v, --version   -h, --help\nDefault: line REPL until EOF."
+cli_err_flag:
+.str "pi-zero: unknown option (see --help)"
+cli_err_extra:
+.str "pi-zero: expected at most one prompt argument"
+cli_err_value:
+.str "pi-zero: missing option value (see --help)"
+cli_err_turns:
+.str "pi-zero: --max-turns requires a positive integer no greater than 2147483647"
+cli_err_read:
+.str "pi-zero: could not read stdin"
+cli_err_full:
+.str "pi-zero: stdin prompt exceeds 65535 bytes"
+cli_err_nul:
+.str "pi-zero: stdin prompt contains a NUL byte"
+cli_err_no_prompt:
+.str "pi-zero: no prompt provided"

@@ -5,11 +5,12 @@
 <h1 align="center">pi-zero</h1>
 
 <p align="center">
-  <strong>An ultra-tiny, lowest-RAM native Linux x86-64 coding agent rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
+  <strong>An ultra-tiny, lowest-RAM native coding agent for Linux x86-64 (12 KiB) &amp; Apple Silicon macOS (16 KiB), rewritten from <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">Pi</a> in <a href="https://zerolang.ai">Zerolang</a> machine code.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/binary-12%2C150%20bytes-10B981?style=flat-square&logo=linux&logoColor=white" alt="Binary size: 12,150 bytes" />
+  <img src="https://img.shields.io/badge/linux%20x86__64-12%2C150%20B-10B981?style=flat-square&logo=linux&logoColor=white" alt="Linux x86_64: 12,150 bytes" />
+  <img src="https://img.shields.io/badge/macOS%20arm64-16%2C800%20B-38BDF8?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon: 16,800 bytes" />
   <img src="https://img.shields.io/badge/RAM-24%E2%80%9356%20KiB%20RSS-10B981?style=flat-square" alt="RAM: 24-56 KiB RSS" />
   <img src="https://img.shields.io/badge/startup-0.457%20ms-38BDF8?style=flat-square" alt="Startup: 0.457 ms" />
   <img src="https://img.shields.io/badge/deps-0%20(no%20libc)-0F172A?style=flat-square" alt="Zero dynamic dependencies" />
@@ -41,6 +42,19 @@ Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@
 | 3-turn read/edit session peak RSS (`VmHWM`) | **56 KiB** | 127,188 KiB | **2,271× less RAM** |
 | 3-turn session latency (median of 5) | **1.890 ms** | 390.723 ms | **207× faster** |
 
+### Native Apple Silicon macOS (`darwin-arm64`) benchmarks
+
+Measured natively on an M-series Mac (macOS 27.4, `arm64`) using the signed Mach-O ARM64 binary (`bin/pi-zero-darwin-arm64`) on the same 3-turn loopback read/edit workload:
+
+| Metric | `pi-zero` (macOS Apple Silicon) |
+|---|---:|
+| Signed Mach-O ARM64 binary | **16,800 bytes** (16.4 KiB; 16,448 B unsigned) |
+| `--version` startup (median of 5) | **4.602 ms** |
+| `--version` peak RSS (`ru_maxrss`, incl. `dyld`/`libSystem`) | **1,440 KiB** (1.41 MiB) |
+| 3-turn read/edit session peak RSS | **1,520 KiB** (1.48 MiB; +80 KiB over idle) |
+| 3-turn read/edit session latency (median of 5) | **11.787 ms** |
+| Native Apple Silicon integration tests | **17/17 PASS** (`tests/TEST_DARWIN_ARM64.log`) |
+
 > [!NOTE]
 > The measured native read/edit session uses direct Linux loopback sockets and launches **zero subprocesses**. Invoking the `bash` tool or remote HTTPS via `curl` adds the child process's memory while it runs.
 
@@ -49,13 +63,13 @@ Measured on Linux 6.8 x86-64 against published `@earendil-works/pi-coding-agent@
 ## Installation
 
 ### Requirements
-- **Runtime:** Linux `x86_64` kernel (no libc or dynamic loader needed for local loopback HTTP + file tools).
+- **Linux `x86_64`:** Static PIE ELF64 (`bin/pi-zero`, 12,150 B) — no libc or dynamic loader needed for local loopback HTTP + file tools.
+- **macOS Apple Silicon (`arm64` / M-series):** Native signed Mach-O 64-bit ARM64 (`bin/pi-zero-darwin-arm64`, 16,800 B) — links only `/usr/lib/libSystem.B.dylib` (for `dyld` loading) with direct XNU `svc #0x80` syscalls and zero external libraries.
 - **Optional runtime helpers:** `/bin/bash` + `/usr/bin/timeout` (for the `bash` tool) and `/usr/bin/curl` (for remote HTTPS / authenticated endpoints).
-- **On macOS or ARM64:** Run `bin/pi-zero` inside a Linux `x86_64` container (for example `docker run --rm -it --platform linux/amd64 -v "$PWD":/work -w /work alpine ./bin/pi-zero --version`).
 
-### Option 1: One-line installer (Linux x86-64)
+### Option 1: One-line installer (Linux x86-64 & Apple Silicon macOS)
 
-Downloads the prebuilt 12,150-byte binary, verifies its SHA-256 (`c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b`), and installs it to `~/.local/bin/pi-zero`:
+Auto-detects your OS/architecture, downloads the matching prebuilt binary, verifies its SHA-256 (Linux: `c80f5a16...`; macOS arm64: `95ab6b46...`), verifies the macOS code signature, and installs it to `~/.local/bin/pi-zero`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/TeddyJubu/pi-zero/main/install.sh | sh
@@ -86,10 +100,9 @@ ZEROLANG_VERSION=0.12.0 curl -fsSL https://zerolang.ai/install.sh | sh
 export PATH="$HOME/.zerolang/bin:$PATH"
 zero --version
 
-# 2. Rebuild from modular src/*.0 sources (requires Python 3.10+ stdlib only)
-make build
-make lint
-make test
+# 2. Rebuild from modular sources (requires Python 3.10+ stdlib only)
+make build && make test         # Linux x86-64
+make build-mac && make test-mac # Apple Silicon macOS (arm64)
 ```
 
 You can also pack `bin/pi-zero` directly from the resolved hex source **without Python**:
@@ -215,23 +228,25 @@ pi-zero/
 ├── Makefile                   # make build / lint / test / bench / rss / install
 ├── zero.graph                 # Ordered module graph manifest
 ├── assets/                    # README visuals (hero banner, benchmark & architecture SVGs)
+├── zero.darwin-arm64.graph    # Apple Silicon ARM64 module graph manifest
 ├── bin/
-│   ├── pi-zero                # Prebuilt 12,150-byte static Linux x86-64 PIE binary
-│   └── pi-zero.hex            # Complete resolved Zerolang hex source
+│   ├── pi-zero                # Prebuilt 12,150 B static Linux x86-64 PIE binary
+│   ├── pi-zero.hex            # Resolved Linux x86-64 Zerolang hex source
+│   ├── pi-zero-darwin-arm64   # Prebuilt 16,800 B signed Apple Silicon Mach-O ARM64 binary
+│   └── pi-zero-darwin-arm64.hex # Resolved ARM64 Mach-O hex source (2,921 instructions)
 ├── src/
-│   ├── cli.0                  # CLI & REPL
-│   ├── core.0                 # Agent loop & conversation history
-│   ├── json.0                 # Zero-DOM JSON engine
-│   ├── tools.0                # Native read / write / KMP edit
-│   ├── http.0                 # Native loopback TCP HTTP
-│   └── transport.0            # fork/execve bash & curl HTTPS adapters
+│   ├── {cli,core,json,tools,http,transport}.0            # Linux x86-64 machine-code modules
+│   └── darwin-arm64/{cli,core,json,tools,http,transport}.0 # Apple Silicon ARM64 modules
 ├── scripts/
-│   ├── link.py                # Relocatable hex linker (Python 3 stdlib only)
-│   ├── build.sh               # Reproducible build (link.py + zero pack)
-│   └── test.sh                # Clean rebuild + zero lint-offsets + 17 integration tests
+│   ├── link.py / link_darwin_arm64.py  # Relocatable ELF64 & Mach-O ARM64 linkers
+│   ├── build.sh / build_darwin_arm64.sh # Reproducible builds (+ codesign on macOS)
+│   ├── test.sh / test_darwin_arm64.sh   # Automated rebuild + 17 integration tests
+│   └── verify_arm64_emu.py    # Capstone disassembler + Unicorn ARM64 XNU test harness
 ├── tests/
-│   ├── test_integration.py    # 17 end-to-end integration tests
-│   └── TEST.log               # Verified Linux x86-64 test run output
+│   ├── test_integration.py    # 17 end-to-end integration tests (Linux + macOS arm64)
+│   ├── TEST.log               # Verified Linux x86-64 test output (17/17 OK)
+│   ├── TEST_DARWIN_ARM64.log  # Verified Apple Silicon macOS test output (17/17 OK)
+│   └── EMU_DARWIN_ARM64.log   # Unicorn ARM64 emulator verification log (17/17 OK)
 └── benchmarks/
     ├── BENCHMARK.md           # Full benchmark methodology and comparison
     ├── benchmark.py           # Timed startup & 3-turn session harness

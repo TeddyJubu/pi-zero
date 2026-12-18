@@ -1,0 +1,54 @@
+zero 0.12.0 (linux-x86_64)
+Capstone 5.0.7 Unicorn 2.1.4
+{
+  "ok": true,
+  "code": "offsets-match",
+  "message": "rulers and branch comments match the bytes",
+  "file": "bin/pi-zero-darwin-arm64.hex",
+  "problems": [],
+  "base": 0,
+  "base_pinned": false,
+  "lines": 3833,
+  "rulers": 3280,
+  "code_lines": 3833,
+  "data_lines": 0,
+  "labels": 528,
+  "branches": 212,
+  "targets_checked": 0
+}
+{
+  "ok": true,
+  "code": "packed",
+  "file": "bin/pi-zero-darwin-arm64.hex",
+  "out": "bin/pi-zero-darwin-arm64",
+  "bytes": 16448,
+  "gaps": 0,
+  "sha256": "sha256:c394abfd861457ca27caa60d32e42a31b587a0d4ae8a9845ea8970248d4e00ef",
+  "executable": true
+}
+Checked 1023 linked operands against source symbols: {'adr': 149, 'cbz': 98, 'cbnz': 56, 'b': 430, 'bl': 216, 'adrp': 37, 'add': 37}
+/workspace/pi-zero-mac/bin/pi-zero-darwin-arm64: valid ARM64 Mach-O (16,448 bytes, 12 load commands, 16 KiB pages)
+  __TEXT: 16,384 bytes; __bss: 14,758,229 bytes; __LINKEDIT: 64 bytes
+  Capstone: 2,921 instructions, 800 direct branches; no invalid instructions or bad direct branch targets
+test_bad_api_responses (pi_zero_integration.Integration.test_bad_api_responses) ... ok
+test_bad_cli_arguments (pi_zero_integration.Integration.test_bad_cli_arguments) ... ok
+test_bounded_file_and_edit_edges (pi_zero_integration.Integration.test_bounded_file_and_edit_edges) ... ok
+test_curl_adapter_and_auth_scope (pi_zero_integration.Integration.test_curl_adapter_and_auth_scope) ... ok
+test_empty_write_and_bounded_read (pi_zero_integration.Integration.test_empty_write_and_bounded_read) ... ok
+test_help_and_version (pi_zero_integration.Integration.test_help_and_version) ... ok
+test_max_turns_bounds_requests (pi_zero_integration.Integration.test_max_turns_bounds_requests) ... ok
+test_multi_call_multi_turn_all_tools (pi_zero_integration.Integration.test_multi_call_multi_turn_all_tools) ... ok
+test_pretty_json_and_raw_utf8 (pi_zero_integration.Integration.test_pretty_json_and_raw_utf8) ... ok
+test_print_jsonl (pi_zero_integration.Integration.test_print_jsonl) ... ok
+test_print_model_system_and_escaped_json (pi_zero_integration.Integration.test_print_model_system_and_escaped_json) ... ok
+test_read_edit_session (pi_zero_integration.Integration.test_read_edit_session) ... ok
+test_reject_invalid_json_and_roles (pi_zero_integration.Integration.test_reject_invalid_json_and_roles) ... ok
+test_repl_retains_history_and_exits_at_eof (pi_zero_integration.Integration.test_repl_retains_history_and_exits_at_eof) ... ok
+test_shell_timeout_truncation_and_nonzero (pi_zero_integration.Integration.test_shell_timeout_truncation_and_nonzero) ... ok
+test_stdin_print_and_invalid_options (pi_zero_integration.Integration.test_stdin_print_and_invalid_options) ... ok
+test_tool_failures_are_reported_and_loop_continues (pi_zero_integration.Integration.test_tool_failures_are_reported_and_loop_continues) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 13.245s
+
+OK

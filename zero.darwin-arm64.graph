@@ -1,0 +1,8 @@
+[
+  "src/darwin-arm64/cli.0",
+  "src/darwin-arm64/core.0",
+  "src/darwin-arm64/json.0",
+  "src/darwin-arm64/tools.0",
+  "src/darwin-arm64/http.0",
+  "src/darwin-arm64/transport.0"
+]

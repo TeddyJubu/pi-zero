@@ -1,0 +1,781 @@
+; pi-zero | Darwin arm64 | json
+skipws:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+skipws_body:
+0c0000b4 @j_ws_end                ; cbz x12, j_ws_end
+j_ws_loop:
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+3f830071                          ; cmp w25, #0x20
+00000054 @j_ws_next               ; b.eq j_ws_next
+39270071                          ; subs w25, w25, #9
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f130071                          ; cmp w25, #4
+09000054 @j_ws_range              ; b.ls j_ws_range
+e6030caa                          ; mov x6, x12
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_ws_range:
+d91c0053                          ; uxtb w25, w6
+3f0b0071                          ; cmp w25, #2
+00000054 @j_ws_end                ; b.eq j_ws_end
+3f0f0071                          ; cmp w25, #3
+00000054 @j_ws_end                ; b.eq j_ws_end
+j_ws_next:
+8c0500b1                          ; adds x12, x12, #1
+00000014 @j_ws_loop               ; b j_ws_loop
+j_ws_end:
+e6030caa                          ; mov x6, x12
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Decode one UTF-8 unit, advancing x12. w6 is packed little-endian; w7 is length, 0 or -1.
+j_next:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_next_body:
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+3f830071                          ; cmp w25, #0x20
+03000054 @j_sbad                  ; b.lo j_sbad
+8c0500b1                          ; adds x12, x12, #1
+d91c0053                          ; uxtb w25, w6
+3f8b0071                          ; cmp w25, #0x22
+00000054 @j_sclose                ; b.eq j_sclose
+3f730171                          ; cmp w25, #0x5c
+00000054 @j_escape                ; b.eq j_escape
+d91c0853                          ; lsl w25, w6, #0x18
+3f030071                          ; cmp w25, #0
+04000054 @j_utf8_body             ; b.mi j_utf8_body
+27008052                          ; mov w7, #1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_sclose:
+e7031f2a                          ; mov w7, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_escape:
+86014038                          ; ldurb w6, [x12]
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_sbad                  ; cbz w25, j_sbad
+8c0500b1                          ; adds x12, x12, #1
+d91c0053                          ; uxtb w25, w6
+3f8b0071                          ; cmp w25, #0x22
+00000054 @j_sone                  ; b.eq j_sone
+3f730171                          ; cmp w25, #0x5c
+00000054 @j_sone                  ; b.eq j_sone
+3fbf0071                          ; cmp w25, #0x2f
+00000054 @j_sone                  ; b.eq j_sone
+3fd70171                          ; cmp w25, #0x75
+00000054 @j_unicode               ; b.eq j_unicode
+3f8b0171                          ; cmp w25, #0x62
+00000054 @j_esc_b                 ; b.eq j_esc_b
+3f9b0171                          ; cmp w25, #0x66
+00000054 @j_esc_f                 ; b.eq j_esc_f
+3fbb0171                          ; cmp w25, #0x6e
+00000054 @j_esc_n                 ; b.eq j_esc_n
+3fcb0171                          ; cmp w25, #0x72
+00000054 @j_esc_r                 ; b.eq j_esc_r
+3fd30171                          ; cmp w25, #0x74
+01000054 @j_sbad                  ; b.ne j_sbad
+39018052                          ; mov w25, #9
+261f40b3                          ; bfxil x6, x25, #0, #8
+00000014 @j_sone                  ; b j_sone
+j_esc_b:
+19018052                          ; mov w25, #8
+261f40b3                          ; bfxil x6, x25, #0, #8
+00000014 @j_sone                  ; b j_sone
+j_esc_f:
+99018052                          ; mov w25, #0xc
+261f40b3                          ; bfxil x6, x25, #0, #8
+00000014 @j_sone                  ; b j_sone
+j_esc_n:
+59018052                          ; mov w25, #0xa
+261f40b3                          ; bfxil x6, x25, #0, #8
+00000014 @j_sone                  ; b j_sone
+j_esc_r:
+b9018052                          ; mov w25, #0xd
+261f40b3                          ; bfxil x6, x25, #0, #8
+j_sone:
+27008052                          ; mov w7, #1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Combine escaped surrogate pairs; reject lone surrogates.
+j_unicode:
+00000094 @j_hex4                  ; bl j_hex4
+df000071                          ; cmp w6, #0
+04000054 @j_sbad                  ; b.mi j_sbad
+1c009b52                          ; mov w28, #0xd800
+df001c6b                          ; cmp w6, w28
+03000054 @j_pack                  ; b.lo j_pack
+df384071                          ; cmp w6, #0xe, lsl #12
+02000054 @j_pack                  ; b.hs j_pack
+1c809b52                          ; mov w28, #0xdc00
+df001c6b                          ; cmp w6, w28
+02000054 @j_sbad                  ; b.hs j_sbad
+1c009b52                          ; mov w28, #0xd800
+ce001c4b                          ; sub w14, w6, w28
+99014038                          ; ldurb w25, [x12]
+3f730171                          ; cmp w25, #0x5c
+01000054 @j_sbad                  ; b.ne j_sbad
+99114038                          ; ldurb w25, [x12, #1]
+3fd70171                          ; cmp w25, #0x75
+01000054 @j_sbad                  ; b.ne j_sbad
+8c0900b1                          ; adds x12, x12, #2
+00000094 @j_hex4                  ; bl j_hex4
+1c809b52                          ; mov w28, #0xdc00
+c6001c6b                          ; subs w6, w6, w28
+dffc0f71                          ; cmp w6, #0x3ff
+08000054 @j_sbad                  ; b.hi j_sbad
+ce551653                          ; lsl w14, w14, #0xa
+c6000e0b                          ; add w6, w6, w14
+c6404011                          ; add w6, w6, #0x10, lsl #12
+
+j_pack:
+27008052                          ; mov w7, #1
+dffc0171                          ; cmp w6, #0x7f
+09000054 @j_pack_ret              ; b.ls j_pack_ret
+ed031faa                          ; mov x13, xzr
+4e008052                          ; mov w14, #2
+0f188052                          ; mov w15, #0xc0
+dffc1f71                          ; cmp w6, #0x7ff
+09000054 @j_pack_start            ; b.ls j_pack_start
+ce050031                          ; adds w14, w14, #1
+0f1c8052                          ; mov w15, #0xe0
+fcff9f52                          ; mov w28, #0xffff
+df001c6b                          ; cmp w6, w28
+09000054 @j_pack_start            ; b.ls j_pack_start
+ce050031                          ; adds w14, w14, #1
+0f1e8052                          ; mov w15, #0xf0
+j_pack_start:
+c7050051                          ; sub w7, w14, #1
+j_pack_loop:
+e803062a                          ; mov w8, w6
+fa078052                          ; mov w26, #0x3f
+08011a0a                          ; and w8, w8, w26
+1a108052                          ; mov w26, #0x80
+08011a2a                          ; orr w8, w8, w26
+ad5d1853                          ; lsl w13, w13, #8
+ad01082a                          ; orr w13, w13, w8
+c67c0653                          ; lsr w6, w6, #6
+e7040071                          ; subs w7, w7, #1
+01000054 @j_pack_loop             ; b.ne j_pack_loop
+c6000f2a                          ; orr w6, w6, w15
+ad5d1853                          ; lsl w13, w13, #8
+c6000d2a                          ; orr w6, w6, w13
+e7030e2a                          ; mov w7, w14
+j_pack_ret:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+j_hex4:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_hex4_body:
+e6031f2a                          ; mov w6, wzr
+87008052                          ; mov w7, #4
+j_hex_loop:
+88014038                          ; ldurb w8, [x12]
+08c10071                          ; subs w8, w8, #0x30
+1f250071                          ; cmp w8, #9
+09000054 @j_hex_add               ; b.ls j_hex_add
+08450071                          ; subs w8, w8, #0x11
+1f150071                          ; cmp w8, #5
+09000054 @j_hex_alpha             ; b.ls j_hex_alpha
+08810071                          ; subs w8, w8, #0x20
+1f150071                          ; cmp w8, #5
+08000054 @j_hex_bad               ; b.hi j_hex_bad
+j_hex_alpha:
+08290031                          ; adds w8, w8, #0xa
+j_hex_add:
+c66c1c53                          ; lsl w6, w6, #4
+c600082a                          ; orr w6, w6, w8
+8c0500b1                          ; adds x12, x12, #1
+e7040071                          ; subs w7, w7, #1
+01000054 @j_hex_loop              ; b.ne j_hex_loop
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_hex_bad:
+1a008012                          ; mov w26, #-1
+c6001a2a                          ; orr w6, w6, w26
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+j_utf8:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_utf8_body:
+d91c0053                          ; uxtb w25, w6
+3f0b0371                          ; cmp w25, #0xc2
+03000054 @j_sbad                  ; b.lo j_sbad
+3fd30371                          ; cmp w25, #0xf4
+08000054 @j_sbad                  ; b.hi j_sbad
+ee03062a                          ; mov w14, w6
+2d008052                          ; mov w13, #1
+d91c0053                          ; uxtb w25, w6
+3f830371                          ; cmp w25, #0xe0
+03000054 @j_utf_start             ; b.lo j_utf_start
+ad050031                          ; adds w13, w13, #1
+d91c0053                          ; uxtb w25, w6
+3fc30371                          ; cmp w25, #0xf0
+03000054 @j_utf_edge              ; b.lo j_utf_edge
+ad050031                          ; adds w13, w13, #1
+j_utf_edge:
+88014038                          ; ldurb w8, [x12]
+d91c0053                          ; uxtb w25, w6
+3f830371                          ; cmp w25, #0xe0
+01000054 @j_utf_ed                ; b.ne j_utf_ed
+191d0053                          ; uxtb w25, w8
+3f830271                          ; cmp w25, #0xa0
+03000054 @j_sbad                  ; b.lo j_sbad
+j_utf_ed:
+d91c0053                          ; uxtb w25, w6
+3fb70371                          ; cmp w25, #0xed
+01000054 @j_utf_f0                ; b.ne j_utf_f0
+191d0053                          ; uxtb w25, w8
+3f830271                          ; cmp w25, #0xa0
+02000054 @j_sbad                  ; b.hs j_sbad
+j_utf_f0:
+d91c0053                          ; uxtb w25, w6
+3fc30371                          ; cmp w25, #0xf0
+01000054 @j_utf_f4                ; b.ne j_utf_f4
+191d0053                          ; uxtb w25, w8
+3f430271                          ; cmp w25, #0x90
+03000054 @j_sbad                  ; b.lo j_sbad
+j_utf_f4:
+d91c0053                          ; uxtb w25, w6
+3fd30371                          ; cmp w25, #0xf4
+01000054 @j_utf_start             ; b.ne j_utf_start
+191d0053                          ; uxtb w25, w8
+3f430271                          ; cmp w25, #0x90
+02000054 @j_sbad                  ; b.hs j_sbad
+j_utf_start:
+07018052                          ; mov w7, #8
+j_utf_loop:
+88014038                          ; ldurb w8, [x12]
+191d0053                          ; uxtb w25, w8
+3f030271                          ; cmp w25, #0x80
+03000054 @j_sbad                  ; b.lo j_sbad
+3fff0271                          ; cmp w25, #0xbf
+08000054 @j_sbad                  ; b.hi j_sbad
+8c0500b1                          ; adds x12, x12, #1
+0821c71a                          ; lsl w8, w8, w7
+ce01082a                          ; orr w14, w14, w8
+e7200031                          ; adds w7, w7, #8
+ad050071                          ; subs w13, w13, #1
+01000054 @j_utf_loop              ; b.ne j_utf_loop
+e6030e2a                          ; mov w6, w14
+e77c0353                          ; lsr w7, w7, #3
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_sbad:
+1a008012                          ; mov w26, #-1
+e7001a2a                          ; orr w7, w7, w26
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; x12 raw string, x11 output, w8 capacity including NUL. Reject embedded NUL.
+decode:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+decode_body:
+08000034 @j_dec_zero              ; cbz w8, j_dec_zero
+0b0000b4 @j_dec_zero              ; cbz x11, j_dec_zero
+0b8f1ff8                          ; str x11, [x24, #-8]!
+f303082a                          ; mov w19, w8
+0c0000b4 @j_dec_bad               ; cbz x12, j_dec_bad
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3f8b0071                          ; cmp w25, #0x22
+01000054 @j_dec_bad               ; b.ne j_dec_bad
+8c0500b1                          ; adds x12, x12, #1
+j_dec_loop:
+00000094 @j_next                  ; bl j_next
+ff000071                          ; cmp w7, #0
+04000054 @j_dec_bad               ; b.mi j_dec_bad
+00000054 @j_dec_done              ; b.eq j_dec_done
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_dec_bad               ; cbz w25, j_dec_bad
+ff00136b                          ; cmp w7, w19
+02000054 @j_dec_bad               ; b.hs j_dec_bad
+7302076b                          ; subs w19, w19, w7
+j_dec_store:
+66010038                          ; sturb w6, [x11]
+6b0500b1                          ; adds x11, x11, #1
+c67c0853                          ; lsr w6, w6, #8
+e7040071                          ; subs w7, w7, #1
+01000054 @j_dec_store             ; b.ne j_dec_store
+00000014 @j_dec_loop              ; b j_dec_loop
+j_dec_done:
+00000094 @j_vdone                 ; bl j_vdone
+060000b4 @j_dec_bad               ; cbz x6, j_dec_bad
+7f010038                          ; sturb wzr, [x11]
+068740f8                          ; ldr x6, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_dec_bad:
+068740f8                          ; ldr x6, [x24], #8
+df000038                          ; sturb wzr, [x6]
+j_dec_zero:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Leading whitespace allowed; trailing whitespace is not consumed.
+endval:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+endval_body:
+0b088052                          ; mov w11, #0x40
+00000014 @j_val_body              ; b j_val_body
+j_val:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_val_body:
+0c0000b4 @j_vbad                  ; cbz x12, j_vbad
+00000094 @skipws                  ; bl skipws
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+3f8b0071                          ; cmp w25, #0x22
+00000054 @j_vstr                  ; b.eq j_vstr
+3fef0171                          ; cmp w25, #0x7b
+00000054 @j_container             ; b.eq j_container
+3f6f0171                          ; cmp w25, #0x5b
+00000054 @j_container             ; b.eq j_container
+3fd30171                          ; cmp w25, #0x74
+00000054 @j_true_lit              ; b.eq j_true_lit
+3f9b0171                          ; cmp w25, #0x66
+00000054 @j_false_lit             ; b.eq j_false_lit
+3fbb0171                          ; cmp w25, #0x6e
+00000054 @j_null_lit              ; b.eq j_null_lit
+00000014 @j_number                ; b j_number
+j_vstr:
+8c0500b1                          ; adds x12, x12, #1
+j_vstr_loop:
+00000094 @j_next                  ; bl j_next
+ff000071                          ; cmp w7, #0
+04000054 @j_vbad                  ; b.mi j_vbad
+01000054 @j_vstr_loop             ; b.ne j_vstr_loop
+00000014 @j_vdone_body            ; b j_vdone_body
+j_true_lit:
+08000010 @j_true_data             ; adr x8, j_true_data
+00000014 @j_literal               ; b j_literal
+j_false_lit:
+08000010 @j_false_data            ; adr x8, j_false_data
+00000014 @j_literal               ; b j_literal
+j_null_lit:
+08000010 @j_null_data             ; adr x8, j_null_data
+j_literal:
+19014038                          ; ldurb w25, [x8]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_vdone_body            ; cbz w25, j_vdone_body
+99014038                          ; ldurb w25, [x12]
+da1c0053                          ; uxtb w26, w6
+3f031a6b                          ; cmp w25, w26
+01000054 @j_vbad                  ; b.ne j_vbad
+080500b1                          ; adds x8, x8, #1
+8c0500b1                          ; adds x12, x12, #1
+00000014 @j_literal               ; b j_literal
+j_true_data:
+.str "true"
+j_false_data:
+.str "false"
+j_null_data:
+.str "null"
+
+j_number:
+d91c0053                          ; uxtb w25, w6
+3fb70071                          ; cmp w25, #0x2d
+01000054 @j_nwhole                ; b.ne j_nwhole
+8c0500b1                          ; adds x12, x12, #1
+99014038                          ; ldurb w25, [x12]
+261f40b3                          ; bfxil x6, x25, #0, #8
+j_nwhole:
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+08000054 @j_vbad                  ; b.hi j_vbad
+8c0500b1                          ; adds x12, x12, #1
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_nfrac                 ; cbz w25, j_nfrac
+j_ndigits:
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+08000054 @j_nfrac                 ; b.hi j_nfrac
+8c0500b1                          ; adds x12, x12, #1
+00000014 @j_ndigits               ; b j_ndigits
+j_nfrac:
+99014038                          ; ldurb w25, [x12]
+3fbb0071                          ; cmp w25, #0x2e
+01000054 @j_nexp                  ; b.ne j_nexp
+8c0500b1                          ; adds x12, x12, #1
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+08000054 @j_vbad                  ; b.hi j_vbad
+j_nfrdigits:
+8c0500b1                          ; adds x12, x12, #1
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+09000054 @j_nfrdigits             ; b.ls j_nfrdigits
+j_nexp:
+99014038                          ; ldurb w25, [x12]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+1a048052                          ; mov w26, #0x20
+39031a2a                          ; orr w25, w25, w26
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f970171                          ; cmp w25, #0x65
+01000054 @j_vdone_body            ; b.ne j_vdone_body
+8c0500b1                          ; adds x12, x12, #1
+99014038                          ; ldurb w25, [x12]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3faf0071                          ; cmp w25, #0x2b
+00000054 @j_exp_sign              ; b.eq j_exp_sign
+3fb70071                          ; cmp w25, #0x2d
+01000054 @j_exp_start             ; b.ne j_exp_start
+j_exp_sign:
+8c0500b1                          ; adds x12, x12, #1
+j_exp_start:
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+08000054 @j_vbad                  ; b.hi j_vbad
+j_exdigits:
+8c0500b1                          ; adds x12, x12, #1
+86014038                          ; ldurb w6, [x12]
+d91c0053                          ; uxtb w25, w6
+39c30071                          ; subs w25, w25, #0x30
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f270071                          ; cmp w25, #9
+09000054 @j_exdigits              ; b.ls j_exdigits
+00000014 @j_vdone_body            ; b j_vdone_body
+j_vdone:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_vdone_body:
+99014038                          ; ldurb w25, [x12]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_vgood                 ; cbz w25, j_vgood
+d91c0053                          ; uxtb w25, w6
+3f830071                          ; cmp w25, #0x20
+00000054 @j_vgood                 ; b.eq j_vgood
+3fb30071                          ; cmp w25, #0x2c
+00000054 @j_vgood                 ; b.eq j_vgood
+3f770171                          ; cmp w25, #0x5d
+00000054 @j_vgood                 ; b.eq j_vgood
+3ff70171                          ; cmp w25, #0x7d
+00000054 @j_vgood                 ; b.eq j_vgood
+3f270071                          ; cmp w25, #9
+00000054 @j_vgood                 ; b.eq j_vgood
+3f2b0071                          ; cmp w25, #0xa
+00000054 @j_vgood                 ; b.eq j_vgood
+3f370071                          ; cmp w25, #0xd
+01000054 @j_vbad                  ; b.ne j_vbad
+j_vgood:
+e6030caa                          ; mov x6, x12
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_vbad:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; w11 is remaining depth; preserve type and budget across recursive calls.
+j_container:
+0b000034 @j_vbad                  ; cbz w11, j_vbad
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+74050051                          ; sub w20, w11, #1
+b50b8052                          ; mov w21, #0x5d
+d91c0053                          ; uxtb w25, w6
+3f6f0171                          ; cmp w25, #0x5b
+00000054 @j_cont_first            ; b.eq j_cont_first
+b50f8052                          ; mov w21, #0x7d
+j_cont_first:
+8c0500b1                          ; adds x12, x12, #1
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+ba1e0053                          ; uxtb w26, w21
+3f031a6b                          ; cmp w25, w26
+00000054 @j_cont_close            ; b.eq j_cont_close
+j_cont_entry:
+b91e0053                          ; uxtb w25, w21
+3f770171                          ; cmp w25, #0x5d
+00000054 @j_cont_value            ; b.eq j_cont_value
+99014038                          ; ldurb w25, [x12]
+3f8b0071                          ; cmp w25, #0x22
+01000054 @j_cont_bad              ; b.ne j_cont_bad
+8c0500b1                          ; adds x12, x12, #1
+j_cont_key:
+00000094 @j_next                  ; bl j_next
+ff000071                          ; cmp w7, #0
+04000054 @j_cont_bad              ; b.mi j_cont_bad
+01000054 @j_cont_key              ; b.ne j_cont_key
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3feb0071                          ; cmp w25, #0x3a
+01000054 @j_cont_bad              ; b.ne j_cont_bad
+8c0500b1                          ; adds x12, x12, #1
+j_cont_value:
+eb03142a                          ; mov w11, w20
+00000094 @j_val                   ; bl j_val
+060000b4 @j_cont_bad              ; cbz x6, j_cont_bad
+ec0306aa                          ; mov x12, x6
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+ba1e0053                          ; uxtb w26, w21
+3f031a6b                          ; cmp w25, w26
+00000054 @j_cont_close            ; b.eq j_cont_close
+99014038                          ; ldurb w25, [x12]
+3fb30071                          ; cmp w25, #0x2c
+01000054 @j_cont_bad              ; b.ne j_cont_bad
+8c0500b1                          ; adds x12, x12, #1
+00000094 @skipws                  ; bl skipws
+00000014 @j_cont_entry            ; b j_cont_entry
+j_cont_close:
+8c0500b1                          ; adds x12, x12, #1
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+00000014 @j_vdone_body            ; b j_vdone_body
+j_cont_bad:
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Validate entire object before scanning decoded member names.
+get:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+get_body:
+0c0000b4 @j_vbad                  ; cbz x12, j_vbad
+0b0000b4 @j_vbad                  ; cbz x11, j_vbad
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+f4030baa                          ; mov x20, x11
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3fef0171                          ; cmp w25, #0x7b
+01000054 @j_get_bad               ; b.ne j_get_bad
+f5030caa                          ; mov x21, x12
+00000094 @endval                  ; bl endval
+060000b4 @j_get_bad               ; cbz x6, j_get_bad
+ec0315aa                          ; mov x12, x21
+j_get_next:
+8c0500b1                          ; adds x12, x12, #1
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3f8b0071                          ; cmp w25, #0x22
+01000054 @j_get_bad               ; b.ne j_get_bad
+8c0500b1                          ; adds x12, x12, #1
+eb0314aa                          ; mov x11, x20
+00000094 @j_key                   ; bl j_key
+f503062a                          ; mov w21, w6
+00000094 @skipws                  ; bl skipws
+8c0500b1                          ; adds x12, x12, #1
+00000094 @skipws                  ; bl skipws
+15000035 @j_get_ret               ; cbnz w21, j_get_ret
+00000094 @endval                  ; bl endval
+060000b4 @j_get_bad               ; cbz x6, j_get_bad
+ec0306aa                          ; mov x12, x6
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3fb30071                          ; cmp w25, #0x2c
+00000054 @j_get_next              ; b.eq j_get_next
+j_get_bad:
+e6031f2a                          ; mov w6, wzr
+j_get_ret:
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+j_key:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_key_body:
+33008052                          ; mov w19, #1
+j_key_next:
+00000094 @j_next                  ; bl j_next
+ff000071                          ; cmp w7, #0
+04000054 @j_key_nomatch           ; b.mi j_key_nomatch
+00000054 @j_key_end               ; b.eq j_key_end
+13000034 @j_key_next              ; cbz w19, j_key_next
+j_key_bytes:
+79014038                          ; ldurb w25, [x11]
+19000034 @j_key_different         ; cbz w25, j_key_different
+79014038                          ; ldurb w25, [x11]
+da1c0053                          ; uxtb w26, w6
+3f031a6b                          ; cmp w25, w26
+01000054 @j_key_different         ; b.ne j_key_different
+6b0500b1                          ; adds x11, x11, #1
+c67c0853                          ; lsr w6, w6, #8
+e7040071                          ; subs w7, w7, #1
+01000054 @j_key_bytes             ; b.ne j_key_bytes
+00000014 @j_key_next              ; b j_key_next
+j_key_different:
+f3031f2a                          ; mov w19, wzr
+00000014 @j_key_next              ; b j_key_next
+j_key_end:
+13000034 @j_key_nomatch           ; cbz w19, j_key_nomatch
+e6031f2a                          ; mov w6, wzr
+79014038                          ; ldurb w25, [x11]
+3f030071                          ; cmp w25, #0
+f9179f1a                          ; cset w25, eq
+261f40b3                          ; bfxil x6, x25, #0, #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+j_key_nomatch:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+item:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+item_body:
+0c0000b4 @j_vbad                  ; cbz x12, j_vbad
+7f010071                          ; cmp w11, #0
+04000054 @j_vbad                  ; b.mi j_vbad
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+f4030b2a                          ; mov w20, w11
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3f6f0171                          ; cmp w25, #0x5b
+01000054 @j_item_bad              ; b.ne j_item_bad
+f5030caa                          ; mov x21, x12
+00000094 @endval                  ; bl endval
+060000b4 @j_item_bad              ; cbz x6, j_item_bad
+ec0315aa                          ; mov x12, x21
+j_item_next:
+8c0500b1                          ; adds x12, x12, #1
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3f770171                          ; cmp w25, #0x5d
+00000054 @j_item_bad              ; b.eq j_item_bad
+14000034 @j_item_ret              ; cbz w20, j_item_ret
+94060071                          ; subs w20, w20, #1
+00000094 @endval                  ; bl endval
+060000b4 @j_item_bad              ; cbz x6, j_item_bad
+ec0306aa                          ; mov x12, x6
+00000094 @skipws                  ; bl skipws
+99014038                          ; ldurb w25, [x12]
+3fb30071                          ; cmp w25, #0x2c
+00000054 @j_item_next             ; b.eq j_item_next
+j_item_bad:
+e6031f2a                          ; mov w6, wzr
+j_item_ret:
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Append quoted UTF-8 to history. Escape controls, replace invalid sequences.
+quote:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+quote_body:
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+f4030caa                          ; mov x20, x12
+4c048052                          ; mov w12, #0x22
+00000094 @putc                    ; bl putc
+140000b4 @j_quote_end             ; cbz x20, j_quote_end
+j_quote_loop:
+86024038                          ; ldurb w6, [x20]
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @j_quote_end             ; cbz w25, j_quote_end
+940600b1                          ; adds x20, x20, #1
+d91c0053                          ; uxtb w25, w6
+3f830071                          ; cmp w25, #0x20
+03000054 @j_quote_control         ; b.lo j_quote_control
+3f8b0071                          ; cmp w25, #0x22
+00000054 @j_quote_slash           ; b.eq j_quote_slash
+3f730171                          ; cmp w25, #0x5c
+00000054 @j_quote_slash           ; b.eq j_quote_slash
+d91c0853                          ; lsl w25, w6, #0x18
+3f030071                          ; cmp w25, #0
+04000054 @j_quote_utf             ; b.mi j_quote_utf
+ec03062a                          ; mov w12, w6
+00000094 @putc                    ; bl putc
+00000014 @j_quote_loop            ; b j_quote_loop
+j_quote_slash:
+f503062a                          ; mov w21, w6
+8c0b8052                          ; mov w12, #0x5c
+00000094 @putc                    ; bl putc
+ec03152a                          ; mov w12, w21
+00000094 @putc                    ; bl putc
+00000014 @j_quote_loop            ; b j_quote_loop
+j_quote_utf:
+ec0314aa                          ; mov x12, x20
+00000094 @j_utf8                  ; bl j_utf8
+ff000071                          ; cmp w7, #0
+04000054 @j_quote_replacement     ; b.mi j_quote_replacement
+f4030caa                          ; mov x20, x12
+00000014 @j_quote_utf_emit        ; b j_quote_utf_emit
+j_quote_replacement:
+e6fd9752                          ; mov w6, #0xbfef
+a617a072                          ; movk w6, #0xbd, lsl #16
+67008052                          ; mov w7, #3
+j_quote_utf_emit:
+f503062a                          ; mov w21, w6
+f603072a                          ; mov w22, w7
+j_quote_utf_byte:
+b91e0053                          ; uxtb w25, w21
+ec03192a                          ; mov w12, w25
+00000094 @putc                    ; bl putc
+b57e0853                          ; lsr w21, w21, #8
+d6060071                          ; subs w22, w22, #1
+01000054 @j_quote_utf_byte        ; b.ne j_quote_utf_byte
+00000014 @j_quote_loop            ; b j_quote_loop
+j_quote_control:
+f503062a                          ; mov w21, w6
+8c0b8052                          ; mov w12, #0x5c
+00000094 @putc                    ; bl putc
+ac0e8052                          ; mov w12, #0x75
+00000094 @putc                    ; bl putc
+0c068052                          ; mov w12, #0x30
+00000094 @putc                    ; bl putc
+0c068052                          ; mov w12, #0x30
+00000094 @putc                    ; bl putc
+ec03152a                          ; mov w12, w21
+8c7d0453                          ; lsr w12, w12, #4
+00000094 @j_quote_hex             ; bl j_quote_hex
+ec03152a                          ; mov w12, w21
+fa018052                          ; mov w26, #0xf
+8c011a0a                          ; and w12, w12, w26
+00000094 @j_quote_hex             ; bl j_quote_hex
+00000014 @j_quote_loop            ; b j_quote_loop
+j_quote_hex:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+j_quote_hex_body:
+9f250071                          ; cmp w12, #9
+09000054 @j_quote_digit           ; b.ls j_quote_digit
+8c9d0031                          ; adds w12, w12, #0x27
+j_quote_digit:
+8cc10031                          ; adds w12, w12, #0x30
+00000014 @putc_body               ; b putc_body
+j_quote_end:
+4c048052                          ; mov w12, #0x22
+00000094 @putc                    ; bl putc
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret

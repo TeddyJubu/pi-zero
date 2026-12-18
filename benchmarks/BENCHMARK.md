@@ -43,3 +43,16 @@ python3 benchmarks/benchmark.py --target pi-zero --curl --runs 1
 - Fresh processes, new isolated home/config/work directories and disabled Node compile cache. Startup is spawn through exit, including harness launch/wait overhead. **Cold process, not cold disk**: filesystem caches were not cleared. The CLI’s version write was measured separately by flow-stopping a raw PTY, confirming the target executable and blocked write, reading `/proc/<pid>/status` `VmHWM`, and releasing it. This avoids counting the Python parent’s pre-exec RSS.
 - The same loopback mock asks both clients to read `bench.txt`, replace `before` with `after`, and print a final answer. The harness checks all three requests, tool IDs, read result, modified bytes and answer. Pi uses its actual streaming OpenAI provider (SSE); pi-zero uses non-streaming JSON and native sockets. Pi uses a temporary provider config, no saved session, and disables optional features such as extensions and skills. This compares the common task, not identical feature sets. No real model inference or internet latency.
 - Session VmHWM is sampled during each POST and at 5 ms intervals after the first POST. A peak during the final unsampled exit interval could be missed. The report gives the largest sample across all runs. Only the CLI process is counted, not the mock server or subprocesses. **The measured native read/edit session launches no subprocess.** Authenticated/remote curl and Bash workflows require additional memory; do not use these numbers as their combined footprint. The optional curl path also completed the three-turn workload locally. No live HTTPS provider was tested.
+
+## Apple Silicon macOS (`darwin-arm64`)
+
+Measured natively on Apple Silicon (`arm64-apple-darwin27.4.0`, macOS 27.4) against the signed 16,800-byte Mach-O 64-bit ARM64 binary (`bin/pi-zero-darwin-arm64`, `sha256: 95ab6b46695ffc8d175b537709d95ec117e030ee1ef8f2f66d2633bddc577096`, 16,448 bytes unsigned) via `os.wait4` `ru_maxrss` (bytes on Darwin) and wall-clock spawn-to-exit across 5 runs on the same 3-turn loopback read/edit workload:
+
+| Metric | `pi-zero-darwin-arm64` 0.1.0 |
+|---|---:|
+| Signed Mach-O ARM64 binary size | **16,800 bytes** (16.4 KiB; 16,448 B unsigned) |
+| `--version` startup (median of 5; runs 2–5 after initial AMFI scan) | **4.602 ms** (3.95–4.74 ms) |
+| `--version` peak RSS (`ru_maxrss`, incl. `dyld`/`libSystem`) | **1,440 KiB** (1.41 MiB) |
+| 3-turn read/edit session latency (median of 5) | **11.787 ms** |
+| 3-turn read/edit session peak RSS (`ru_maxrss`) | **1,520 KiB** (1.48 MiB; +80 KiB over idle) |
+| Native Apple Silicon integration suite (`tests/TEST_DARWIN_ARM64.log`) | **17/17 PASS** (2.369 s) |

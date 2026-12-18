@@ -1,5 +1,6 @@
 #!/bin/sh
-# Install the prebuilt pi-zero Linux x86-64 static PIE executable with SHA-256 verification.
+# Install the prebuilt pi-zero native executable with SHA-256 verification.
+# Supports Linux x86_64 (12,150 B static ELF64 PIE) and macOS Apple Silicon arm64 (16,800 B signed Mach-O).
 #
 #   curl -fsSL https://raw.githubusercontent.com/TeddyJubu/pi-zero/main/install.sh | sh
 #
@@ -11,7 +12,9 @@ set -eu
 REPO="${PI_ZERO_REPO:-TeddyJubu/pi-zero}"
 REF="${PI_ZERO_REF:-main}"
 PREFIX="${PI_ZERO_PREFIX:-${HOME:-}/.local}"
-EXPECTED_SHA256="c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b"
+
+SHA_LINUX_X64="c80f5a16b43bedf1ecef1dd4f496293a2a5a540307a22c5572f28f5e931cda9b"
+SHA_DARWIN_ARM64="95ab6b46695ffc8d175b537709d95ec117e030ee1ef8f2f66d2633bddc577096"
 
 fail() {
   printf 'pi-zero install: %s\n' "$1" >&2
@@ -20,9 +23,19 @@ fail() {
 
 os="$(uname -s)"
 arch="$(uname -m)"
-if [ "$os" != "Linux" ] || [ "$arch" != "x86_64" ]; then
-  fail "prebuilt binary targets Linux x86_64 (detected ${os} ${arch}). Run inside Linux x86_64 or Docker/VM."
-fi
+case "${os}:${arch}" in
+  Linux:x86_64)
+    asset="bin/pi-zero"
+    expected_sha="$SHA_LINUX_X64"
+    ;;
+  Darwin:arm64)
+    asset="bin/pi-zero-darwin-arm64"
+    expected_sha="$SHA_DARWIN_ARM64"
+    ;;
+  *)
+    fail "unsupported platform ${os} ${arch} (supported: Linux x86_64, macOS Apple Silicon arm64)"
+    ;;
+esac
 
 command -v curl >/dev/null 2>&1 || fail "missing required command: curl"
 
@@ -39,17 +52,21 @@ fi
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 
-url="https://raw.githubusercontent.com/${REPO}/${REF}/bin/pi-zero"
-printf 'Downloading pi-zero from %s ...\n' "$url"
+url="https://raw.githubusercontent.com/${REPO}/${REF}/${asset}"
+printf 'Downloading pi-zero (%s %s) from %s ...\n' "$os" "$arch" "$url"
 curl -fsSL "$url" -o "$tmpdir/pi-zero"
 
 actual_sha="$($sha_cmd "$tmpdir/pi-zero" | awk '{print $1}')"
-if [ "$REF" = "main" ] && [ "$actual_sha" != "$EXPECTED_SHA256" ]; then
-  fail "SHA-256 mismatch (expected ${EXPECTED_SHA256}, got ${actual_sha})"
+if [ "$REF" = "main" ] && [ "$actual_sha" != "$expected_sha" ]; then
+  fail "SHA-256 mismatch (expected ${expected_sha}, got ${actual_sha})"
 fi
 
 mkdir -p "$PREFIX/bin"
 install -m 755 "$tmpdir/pi-zero" "$PREFIX/bin/pi-zero"
+
+if [ "$os" = "Darwin" ]; then
+  codesign --verify --strict "$PREFIX/bin/pi-zero" 2>/dev/null || codesign -f -s - "$PREFIX/bin/pi-zero"
+fi
 
 printf 'Installed pi-zero (%s bytes) to %s/bin/pi-zero\n' "$(wc -c < "$PREFIX/bin/pi-zero" | tr -d ' ')" "$PREFIX"
 "$PREFIX/bin/pi-zero" --version

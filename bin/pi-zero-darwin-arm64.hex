@@ -1,0 +1,3836 @@
+; Generated from zero.darwin-arm64.graph by link_darwin_arm64.py
+0000: cf fa ed fe 0c 00 00 01 00 00 00 00 02 00 00 00 ; Mach-O 64-bit ARM64 executable
+0010: 0c 00 00 00 d0 02 00 00 85 00 20 00 00 00 00 00
+0020: 19 00 00 00 48 00 00 00 5f 5f 50 41 47 45 5a 45 ; LC_SEGMENT_64 __PAGEZERO
+0030: 52 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0040: 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0060: 00 00 00 00 00 00 00 00
+0068: 19 00 00 00 98 00 00 00 5f 5f 54 45 58 54 00 00 ; LC_SEGMENT_64 __TEXT
+0078: 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00
+0088: 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0098: 00 40 00 00 00 00 00 00 05 00 00 00 05 00 00 00
+00a8: 01 00 00 00 00 00 00 00 5f 5f 74 65 78 74 00 00
+00b8: 00 00 00 00 00 00 00 00 5f 5f 54 45 58 54 00 00
+00c8: 00 00 00 00 00 00 00 00 00 04 00 00 01 00 00 00
+00d8: a4 2d 00 00 00 00 00 00 00 04 00 00 02 00 00 00
+00e8: 00 00 00 00 00 00 00 00 00 04 00 80 00 00 00 00
+00f8: 00 00 00 00 00 00 00 00
+0100: 19 00 00 00 98 00 00 00 5f 5f 44 41 54 41 00 00 ; LC_SEGMENT_64 __DATA
+0110: 00 00 00 00 00 00 00 00 00 40 00 00 01 00 00 00
+0120: 00 40 e1 00 00 00 00 00 00 00 00 00 00 00 00 00
+0130: 00 00 00 00 00 00 00 00 03 00 00 00 03 00 00 00
+0140: 01 00 00 00 00 00 00 00 5f 5f 62 73 73 00 00 00
+0150: 00 00 00 00 00 00 00 00 5f 5f 44 41 54 41 00 00
+0160: 00 00 00 00 00 00 00 00 00 40 00 00 01 00 00 00
+0170: 55 31 e1 00 00 00 00 00 00 00 00 00 04 00 00 00
+0180: 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00
+0190: 00 00 00 00 00 00 00 00
+0198: 19 00 00 00 48 00 00 00 5f 5f 4c 49 4e 4b 45 44 ; LC_SEGMENT_64 __LINKEDIT
+01a8: 49 54 00 00 00 00 00 00 00 80 e1 00 01 00 00 00
+01b8: 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00 00
+01c8: 40 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00
+01d8: 00 00 00 00 00 00 00 00
+01e0: 34 00 00 80 10 00 00 00 00 40 00 00 38 00 00 00 ; LC_DYLD_CHAINED_FIXUPS
+01f0: 33 00 00 80 10 00 00 00 38 40 00 00 08 00 00 00 ; LC_DYLD_EXPORTS_TRIE
+0200: 0e 00 00 00 20 00 00 00 0c 00 00 00 2f 75 73 72 ; LC_LOAD_DYLINKER
+0210: 2f 6c 69 62 2f 64 79 6c 64 00 00 00 00 00 00 00
+0220: 0c 00 00 00 38 00 00 00 18 00 00 00 02 00 00 00 ; LC_LOAD_DYLIB
+0230: 00 00 4f 05 00 00 01 00 2f 75 73 72 2f 6c 69 62
+0240: 2f 6c 69 62 53 79 73 74 65 6d 2e 42 2e 64 79 6c
+0250: 69 62 00 00 00 00 00 00
+0258: 32 00 00 00 18 00 00 00 01 00 00 00 00 00 0e 00 ; LC_BUILD_VERSION
+0268: 00 00 0e 00 00 00 00 00
+0270: 28 00 00 80 18 00 00 00 00 04 00 00 00 00 00 00 ; LC_MAIN
+0280: 00 00 00 00 00 00 00 00
+0288: 02 00 00 00 18 00 00 00 40 40 00 00 00 00 00 00 ; LC_SYMTAB
+0298: 40 40 00 00 00 00 00 00
+02a0: 0b 00 00 00 50 00 00 00 00 00 00 00 00 00 00 00 ; LC_DYSYMTAB
+02b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+02f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ; Padding to __text
+0300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0310: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0320: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0330: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0340: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0350: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0360: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0370: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0390: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+03f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+; .text
+; start: (vaddr 0x100000400)
+0400: f8 03 00 91 ; src/darwin-arm64/cli.0:4
+0404: ff 13 40 d1 ; src/darwin-arm64/cli.0:5
+0408: e8 03 02 aa ; src/darwin-arm64/cli.0:6
+040c: f4 03 01 aa ; src/darwin-arm64/cli.0:7
+0410: 9b df 01 10 ; src/darwin-arm64/cli.0:8 @envp
+0414: 68 03 00 f8 ; src/darwin-arm64/cli.0:9
+0418: 66 6c 01 10 ; src/darwin-arm64/cli.0:10 @cli_default_model
+041c: 7b df 01 10 ; src/darwin-arm64/cli.0:11 @model
+0420: 66 03 00 f8 ; src/darwin-arm64/cli.0:12
+0424: 66 6c 01 10 ; src/darwin-arm64/cli.0:13 @cli_default_url
+0428: 5b df 01 10 ; src/darwin-arm64/cli.0:14 @url
+042c: 66 03 00 f8 ; src/darwin-arm64/cli.0:15
+0430: 06 89 01 70 ; src/darwin-arm64/cli.0:16 @prompt
+0434: 3b df 01 10 ; src/darwin-arm64/cli.0:17 @system
+0438: 66 03 00 f8 ; src/darwin-arm64/cli.0:18
+043c: 46 df 01 10 ; src/darwin-arm64/cli.0:19 @turns
+0440: 59 01 80 52 ; src/darwin-arm64/cli.0:20
+0444: d9 00 00 b8 ; src/darwin-arm64/cli.0:21
+0448: e9 03 1f 2a ; src/darwin-arm64/cli.0:22
+044c: f5 03 1f 2a ; src/darwin-arm64/cli.0:23
+0450: f6 03 1f 2a ; src/darwin-arm64/cli.0:24
+0454: c0 0f 00 b4 ; src/darwin-arm64/cli.0:25 @cli_run
+; cli_next: (vaddr 0x100000458)
+0458: 94 22 00 b1 ; src/darwin-arm64/cli.0:27
+045c: 8c 02 40 f8 ; src/darwin-arm64/cli.0:28
+0460: 6c 0f 00 b4 ; src/darwin-arm64/cli.0:29 @cli_run
+0464: 36 07 00 35 ; src/darwin-arm64/cli.0:30 @cli_positional
+0468: 99 01 40 38 ; src/darwin-arm64/cli.0:31
+046c: 3f b7 00 71 ; src/darwin-arm64/cli.0:32
+0470: c1 06 00 54 ; src/darwin-arm64/cli.0:33 @cli_positional
+0474: 99 11 40 38 ; src/darwin-arm64/cli.0:34
+0478: 99 06 00 34 ; src/darwin-arm64/cli.0:35 @cli_positional
+047c: eb 6a 01 70 ; src/darwin-arm64/cli.0:36 @cli_flag_end
+0480: c8 00 00 94 ; src/darwin-arm64/cli.0:37 @eq
+0484: e6 05 00 35 ; src/darwin-arm64/cli.0:38 @cli_end_options
+0488: 8c 02 40 f8 ; src/darwin-arm64/cli.0:39
+048c: 8b 6a 01 50 ; src/darwin-arm64/cli.0:40 @cli_flag_print_short
+0490: c4 00 00 94 ; src/darwin-arm64/cli.0:41 @eq
+0494: 06 06 00 35 ; src/darwin-arm64/cli.0:42 @cli_print_flag
+0498: 8c 02 40 f8 ; src/darwin-arm64/cli.0:43
+049c: 2b 6a 01 30 ; src/darwin-arm64/cli.0:44 @cli_flag_print
+04a0: c0 00 00 94 ; src/darwin-arm64/cli.0:45 @eq
+04a4: 86 05 00 35 ; src/darwin-arm64/cli.0:46 @cli_print_flag
+04a8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:47
+04ac: eb 69 01 30 ; src/darwin-arm64/cli.0:48 @cli_flag_json
+04b0: bc 00 00 94 ; src/darwin-arm64/cli.0:49 @eq
+04b4: 46 05 00 35 ; src/darwin-arm64/cli.0:50 @cli_json_flag
+04b8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:51
+04bc: ab 69 01 10 ; src/darwin-arm64/cli.0:52 @cli_flag_model
+04c0: b8 00 00 94 ; src/darwin-arm64/cli.0:53 @eq
+04c4: 46 05 00 35 ; src/darwin-arm64/cli.0:54 @cli_model_flag
+04c8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:55
+04cc: 6b 69 01 10 ; src/darwin-arm64/cli.0:56 @cli_flag_url
+04d0: b4 00 00 94 ; src/darwin-arm64/cli.0:57 @eq
+04d4: 06 05 00 35 ; src/darwin-arm64/cli.0:58 @cli_url_flag
+04d8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:59
+04dc: 2b 69 01 50 ; src/darwin-arm64/cli.0:60 @cli_flag_system
+04e0: b0 00 00 94 ; src/darwin-arm64/cli.0:61 @eq
+04e4: c6 04 00 35 ; src/darwin-arm64/cli.0:62 @cli_system_flag
+04e8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:63
+04ec: eb 68 01 70 ; src/darwin-arm64/cli.0:64 @cli_flag_turns
+04f0: ac 00 00 94 ; src/darwin-arm64/cli.0:65 @eq
+04f4: 86 04 00 35 ; src/darwin-arm64/cli.0:66 @cli_turns_flag
+04f8: 8c 02 40 f8 ; src/darwin-arm64/cli.0:67
+04fc: cb 68 01 70 ; src/darwin-arm64/cli.0:68 @cli_flag_help
+0500: a8 00 00 94 ; src/darwin-arm64/cli.0:69 @eq
+0504: c6 08 00 35 ; src/darwin-arm64/cli.0:70 @cli_help
+0508: 8c 02 40 f8 ; src/darwin-arm64/cli.0:71
+050c: 8b 68 01 50 ; src/darwin-arm64/cli.0:72 @cli_flag_help_short
+0510: a4 00 00 94 ; src/darwin-arm64/cli.0:73 @eq
+0514: 46 08 00 35 ; src/darwin-arm64/cli.0:74 @cli_help
+0518: 8c 02 40 f8 ; src/darwin-arm64/cli.0:75
+051c: 2b 68 01 30 ; src/darwin-arm64/cli.0:76 @cli_flag_version
+0520: a0 00 00 94 ; src/darwin-arm64/cli.0:77 @eq
+0524: 26 08 00 35 ; src/darwin-arm64/cli.0:78 @cli_version
+0528: 8c 02 40 f8 ; src/darwin-arm64/cli.0:79
+052c: eb 67 01 70 ; src/darwin-arm64/cli.0:80 @cli_flag_version_short
+0530: 9c 00 00 94 ; src/darwin-arm64/cli.0:81 @eq
+0534: a6 07 00 35 ; src/darwin-arm64/cli.0:82 @cli_version
+0538: 6c 70 01 30 ; src/darwin-arm64/cli.0:83 @cli_err_flag
+053c: bf 00 00 14 ; src/darwin-arm64/cli.0:84 @fail
+; cli_end_options: (vaddr 0x100000540)
+0540: 36 00 80 52 ; src/darwin-arm64/cli.0:87
+0544: c5 ff ff 17 ; src/darwin-arm64/cli.0:88 @cli_next
+; cli_positional: (vaddr 0x100000548)
+0548: 69 07 00 b5 ; src/darwin-arm64/cli.0:90 @cli_extra_prompt
+054c: e9 03 0c aa ; src/darwin-arm64/cli.0:91
+0550: c2 ff ff 17 ; src/darwin-arm64/cli.0:92 @cli_next
+; cli_print_flag: (vaddr 0x100000554)
+0554: 35 00 80 52 ; src/darwin-arm64/cli.0:94
+0558: c0 ff ff 17 ; src/darwin-arm64/cli.0:95 @cli_next
+; cli_json_flag: (vaddr 0x10000055c)
+055c: 26 d6 01 10 ; src/darwin-arm64/cli.0:97 @jsonmode
+0560: 39 00 80 52 ; src/darwin-arm64/cli.0:98
+0564: d9 00 00 b8 ; src/darwin-arm64/cli.0:99
+0568: bc ff ff 17 ; src/darwin-arm64/cli.0:100 @cli_next
+; cli_model_flag: (vaddr 0x10000056c)
+056c: f7 d4 01 10 ; src/darwin-arm64/cli.0:102 @model
+0570: 06 00 00 14 ; src/darwin-arm64/cli.0:103 @cli_take_value
+; cli_url_flag: (vaddr 0x100000574)
+0574: f7 d4 01 10 ; src/darwin-arm64/cli.0:105 @url
+0578: 04 00 00 14 ; src/darwin-arm64/cli.0:106 @cli_take_value
+; cli_system_flag: (vaddr 0x10000057c)
+057c: f7 d4 01 10 ; src/darwin-arm64/cli.0:108 @system
+0580: 02 00 00 14 ; src/darwin-arm64/cli.0:109 @cli_take_value
+; cli_turns_flag: (vaddr 0x100000584)
+0584: f7 03 1f 2a ; src/darwin-arm64/cli.0:111
+; cli_take_value: (vaddr 0x100000588)
+0588: 94 22 00 b1 ; src/darwin-arm64/cli.0:113
+058c: 8c 02 40 f8 ; src/darwin-arm64/cli.0:114
+0590: 6c 05 00 b4 ; src/darwin-arm64/cli.0:115 @cli_missing_value
+0594: 77 01 00 b4 ; src/darwin-arm64/cli.0:116 @cli_parse_turns
+0598: 99 01 40 38 ; src/darwin-arm64/cli.0:117
+059c: 3f b7 00 71 ; src/darwin-arm64/cli.0:118
+05a0: e0 04 00 54 ; src/darwin-arm64/cli.0:119 @cli_missing_value
+05a4: 99 01 40 38 ; src/darwin-arm64/cli.0:120
+05a8: 99 00 00 35 ; src/darwin-arm64/cli.0:121 @cli_store_value
+05ac: 66 d3 01 10 ; src/darwin-arm64/cli.0:122 @system
+05b0: ff 02 06 eb ; src/darwin-arm64/cli.0:123
+05b4: 41 04 00 54 ; src/darwin-arm64/cli.0:124 @cli_missing_value
+; cli_store_value: (vaddr 0x1000005b8)
+05b8: ec 02 00 f8 ; src/darwin-arm64/cli.0:126
+05bc: a7 ff ff 17 ; src/darwin-arm64/cli.0:127 @cli_next
+; cli_parse_turns: (vaddr 0x1000005c0)
+05c0: e6 03 1f 2a ; src/darwin-arm64/cli.0:131
+05c4: 87 01 40 38 ; src/darwin-arm64/cli.0:132
+05c8: f9 1c 08 53 ; src/darwin-arm64/cli.0:133
+05cc: d9 03 00 34 ; src/darwin-arm64/cli.0:134 @cli_invalid_turns
+; cli_turn_digit: (vaddr 0x1000005d0)
+05d0: e7 c0 00 71 ; src/darwin-arm64/cli.0:136
+05d4: ff 24 00 71 ; src/darwin-arm64/cli.0:137
+05d8: 68 03 00 54 ; src/darwin-arm64/cli.0:138 @cli_invalid_turns
+05dc: 5a 01 80 52 ; src/darwin-arm64/cli.0:139
+05e0: c6 7c ba 9b ; src/darwin-arm64/cli.0:140
+05e4: fc ff 9f d2 ; src/darwin-arm64/cli.0:141
+05e8: fc ff af f2 ; src/darwin-arm64/cli.0:142
+05ec: df 00 1c eb ; src/darwin-arm64/cli.0:143
+05f0: a8 02 00 54 ; src/darwin-arm64/cli.0:144 @cli_invalid_turns
+05f4: c6 00 07 2b ; src/darwin-arm64/cli.0:145
+05f8: 66 02 00 54 ; src/darwin-arm64/cli.0:146 @cli_invalid_turns
+05fc: 8c 05 00 b1 ; src/darwin-arm64/cli.0:147
+0600: 87 01 40 38 ; src/darwin-arm64/cli.0:148
+0604: f9 1c 08 53 ; src/darwin-arm64/cli.0:149
+0608: 59 fe ff 35 ; src/darwin-arm64/cli.0:150 @cli_turn_digit
+060c: c6 01 00 34 ; src/darwin-arm64/cli.0:151 @cli_invalid_turns
+0610: bb d0 01 10 ; src/darwin-arm64/cli.0:152 @turns
+0614: 66 03 00 b8 ; src/darwin-arm64/cli.0:153
+0618: 90 ff ff 17 ; src/darwin-arm64/cli.0:154 @cli_next
+; cli_help: (vaddr 0x10000061c)
+061c: 0c 61 01 10 ; src/darwin-arm64/cli.0:157 @cli_usage
+0620: 83 00 00 94 ; src/darwin-arm64/cli.0:158 @puts
+0624: 3f 00 00 14 ; src/darwin-arm64/cli.0:159 @cli_exit
+; cli_version: (vaddr 0x100000628)
+0628: 2c 60 01 50 ; src/darwin-arm64/cli.0:161 @cli_version_text
+062c: 80 00 00 94 ; src/darwin-arm64/cli.0:162 @puts
+0630: 3c 00 00 14 ; src/darwin-arm64/cli.0:163 @cli_exit
+; cli_extra_prompt: (vaddr 0x100000634)
+0634: ac 69 01 50 ; src/darwin-arm64/cli.0:165 @cli_err_extra
+0638: 80 00 00 14 ; src/darwin-arm64/cli.0:166 @fail
+; cli_missing_value: (vaddr 0x10000063c)
+063c: ec 6a 01 10 ; src/darwin-arm64/cli.0:168 @cli_err_value
+0640: 7e 00 00 14 ; src/darwin-arm64/cli.0:169 @fail
+; cli_invalid_turns: (vaddr 0x100000644)
+0644: ec 6b 01 70 ; src/darwin-arm64/cli.0:171 @cli_err_turns
+0648: 7c 00 00 14 ; src/darwin-arm64/cli.0:172 @fail
+; cli_run: (vaddr 0x10000064c)
+064c: 89 00 00 b4 ; src/darwin-arm64/cli.0:175 @cli_stdin
+0650: ec 03 09 aa ; src/darwin-arm64/cli.0:176
+0654: ca 00 00 94 ; src/darwin-arm64/cli.0:177 @ask
+0658: 55 06 00 35 ; src/darwin-arm64/cli.0:178 @cli_exit
+; cli_stdin: (vaddr 0x10000065c)
+065c: aa d2 01 10 ; src/darwin-arm64/cli.0:180 @cli_input
+0660: fc ff 9f d2 ; src/darwin-arm64/cli.0:181
+0664: 49 01 1c 8b ; src/darwin-arm64/cli.0:182
+0668: f4 03 0a aa ; src/darwin-arm64/cli.0:183
+066c: f6 03 1f 2a ; src/darwin-arm64/cli.0:184
+0670: f7 03 1f 2a ; src/darwin-arm64/cli.0:185
+; cli_read_next: (vaddr 0x100000674)
+0674: df 02 17 eb ; src/darwin-arm64/cli.0:187
+0678: 41 02 00 54 ; src/darwin-arm64/cli.0:188 @cli_read_byte
+; cli_read_chunk: (vaddr 0x10000067c)
+067c: e6 03 1f 2a ; src/darwin-arm64/cli.0:191
+0680: ec 03 1f 2a ; src/darwin-arm64/cli.0:192
+0684: 6b d1 09 10 ; src/darwin-arm64/cli.0:193 @cli_chunk
+0688: 08 00 82 52 ; src/darwin-arm64/cli.0:194
+068c: e0 03 0c aa ; src/darwin-arm64/cli.0:195
+0690: e1 03 0b aa ; src/darwin-arm64/cli.0:196
+0694: e2 03 08 aa ; src/darwin-arm64/cli.0:197
+0698: 70 00 80 d2 ; src/darwin-arm64/cli.0:198
+069c: 01 10 00 d4 ; src/darwin-arm64/cli.0:199
+06a0: 06 34 80 da ; src/darwin-arm64/cli.0:200
+06a4: df 10 00 b1 ; src/darwin-arm64/cli.0:201
+06a8: a0 fe ff 54 ; src/darwin-arm64/cli.0:202 @cli_read_chunk
+06ac: df 00 00 f1 ; src/darwin-arm64/cli.0:203
+06b0: c4 05 00 54 ; src/darwin-arm64/cli.0:204 @cli_read_failed
+06b4: 60 02 00 54 ; src/darwin-arm64/cli.0:205 @cli_read_eof
+06b8: f6 03 0b aa ; src/darwin-arm64/cli.0:206
+06bc: 77 01 06 8b ; src/darwin-arm64/cli.0:207
+; cli_read_byte: (vaddr 0x1000006c0)
+06c0: c6 02 40 38 ; src/darwin-arm64/cli.0:209
+06c4: d6 06 00 b1 ; src/darwin-arm64/cli.0:210
+06c8: d9 1c 08 53 ; src/darwin-arm64/cli.0:211
+06cc: 79 05 00 34 ; src/darwin-arm64/cli.0:212 @cli_read_nul
+06d0: 95 00 00 35 ; src/darwin-arm64/cli.0:213 @cli_append_byte
+06d4: d9 1c 00 53 ; src/darwin-arm64/cli.0:214
+06d8: 3f 2b 00 71 ; src/darwin-arm64/cli.0:215
+06dc: c0 00 00 54 ; src/darwin-arm64/cli.0:216 @cli_repl_line
+; cli_append_byte: (vaddr 0x1000006e0)
+06e0: 9f 02 09 eb ; src/darwin-arm64/cli.0:218
+06e4: 62 04 00 54 ; src/darwin-arm64/cli.0:219 @cli_read_full
+06e8: 86 02 00 38 ; src/darwin-arm64/cli.0:220
+06ec: 94 06 00 b1 ; src/darwin-arm64/cli.0:221
+06f0: e1 ff ff 17 ; src/darwin-arm64/cli.0:222 @cli_read_next
+; cli_repl_line: (vaddr 0x1000006f4)
+06f4: 0f 00 00 94 ; src/darwin-arm64/cli.0:224 @cli_submit_line
+06f8: f4 03 0a aa ; src/darwin-arm64/cli.0:225
+06fc: de ff ff 17 ; src/darwin-arm64/cli.0:226 @cli_read_next
+; cli_read_eof: (vaddr 0x100000700)
+0700: f5 00 00 34 ; src/darwin-arm64/cli.0:228 @cli_repl_eof
+0704: 9f 02 0a eb ; src/darwin-arm64/cli.0:229
+0708: c0 03 00 54 ; src/darwin-arm64/cli.0:230 @cli_no_prompt
+070c: 9f 02 00 38 ; src/darwin-arm64/cli.0:231
+0710: ec 03 0a aa ; src/darwin-arm64/cli.0:232
+0714: 9a 00 00 94 ; src/darwin-arm64/cli.0:233 @ask
+0718: 02 00 00 14 ; src/darwin-arm64/cli.0:234 @cli_exit
+; cli_repl_eof: (vaddr 0x10000071c)
+071c: 05 00 00 94 ; src/darwin-arm64/cli.0:236 @cli_submit_line
+; cli_exit: (vaddr 0x100000720)
+0720: ec 03 1f 2a ; src/darwin-arm64/cli.0:238
+0724: e0 03 0c aa ; src/darwin-arm64/cli.0:239
+0728: 30 00 80 d2 ; src/darwin-arm64/cli.0:240
+072c: 01 10 00 d4 ; src/darwin-arm64/cli.0:241
+; cli_submit_line: (vaddr 0x100000730)
+0730: 1e 8f 1f f8 ; src/darwin-arm64/cli.0:243
+; cli_submit_line_body: (vaddr 0x100000734)
+0734: 9f 02 0a eb ; src/darwin-arm64/cli.0:245
+0738: 40 01 00 54 ; src/darwin-arm64/cli.0:246 @cli_line_empty
+073c: 99 f2 5f 38 ; src/darwin-arm64/cli.0:247
+0740: 3f 37 00 71 ; src/darwin-arm64/cli.0:248
+0744: 81 00 00 54 ; src/darwin-arm64/cli.0:249 @cli_line_ready
+0748: 94 06 00 f1 ; src/darwin-arm64/cli.0:250
+074c: 9f 02 0a eb ; src/darwin-arm64/cli.0:251
+0750: 80 00 00 54 ; src/darwin-arm64/cli.0:252 @cli_line_empty
+; cli_line_ready: (vaddr 0x100000754)
+0754: 9f 02 00 38 ; src/darwin-arm64/cli.0:254
+0758: ec 03 0a aa ; src/darwin-arm64/cli.0:255
+075c: 89 00 00 14 ; src/darwin-arm64/cli.0:256 @ask_body
+; cli_line_empty: (vaddr 0x100000760)
+0760: 1e 87 40 f8 ; src/darwin-arm64/cli.0:258
+0764: c0 03 5f d6 ; src/darwin-arm64/cli.0:259
+; cli_read_failed: (vaddr 0x100000768)
+0768: 2c 65 01 70 ; src/darwin-arm64/cli.0:261 @cli_err_read
+076c: 33 00 00 14 ; src/darwin-arm64/cli.0:262 @fail
+; cli_read_full: (vaddr 0x100000770)
+0770: ec 65 01 30 ; src/darwin-arm64/cli.0:264 @cli_err_full
+0774: 31 00 00 14 ; src/darwin-arm64/cli.0:265 @fail
+; cli_read_nul: (vaddr 0x100000778)
+0778: ec 66 01 70 ; src/darwin-arm64/cli.0:267 @cli_err_nul
+077c: 2f 00 00 14 ; src/darwin-arm64/cli.0:268 @fail
+; cli_no_prompt: (vaddr 0x100000780)
+0780: 0c 68 01 30 ; src/darwin-arm64/cli.0:270 @cli_err_no_prompt
+0784: 2d 00 00 14 ; src/darwin-arm64/cli.0:271 @fail
+; strlen: (vaddr 0x100000788)
+0788: 06 00 80 d2 ; src/darwin-arm64/core.0:4
+; sl_more: (vaddr 0x10000078c)
+078c: 99 69 66 38 ; src/darwin-arm64/core.0:6
+0790: 79 00 00 34 ; src/darwin-arm64/core.0:7 @sl_done
+0794: c6 04 00 91 ; src/darwin-arm64/core.0:8
+0798: fd ff ff 17 ; src/darwin-arm64/core.0:9 @sl_more
+; sl_done: (vaddr 0x10000079c)
+079c: c0 03 5f d6 ; src/darwin-arm64/core.0:11
+; eq: (vaddr 0x1000007a0)
+07a0: 06 00 80 d2 ; src/darwin-arm64/core.0:13
+; eq_more: (vaddr 0x1000007a4)
+07a4: 99 15 40 38 ; src/darwin-arm64/core.0:15
+07a8: 7a 15 40 38 ; src/darwin-arm64/core.0:16
+07ac: 3f 03 1a 6b ; src/darwin-arm64/core.0:17
+07b0: 61 00 00 54 ; src/darwin-arm64/core.0:18 @eq_done
+07b4: 99 ff ff 35 ; src/darwin-arm64/core.0:19 @eq_more
+07b8: 26 00 80 d2 ; src/darwin-arm64/core.0:20
+; eq_done: (vaddr 0x1000007bc)
+07bc: c0 03 5f d6 ; src/darwin-arm64/core.0:22
+; copy: (vaddr 0x1000007c0)
+07c0: e7 03 08 aa ; src/darwin-arm64/core.0:26
+07c4: a7 00 00 b4 ; src/darwin-arm64/core.0:27 @core_copy_done
+; core_copy_next: (vaddr 0x1000007c8)
+07c8: 79 15 40 38 ; src/darwin-arm64/core.0:29
+07cc: 99 15 00 38 ; src/darwin-arm64/core.0:30
+07d0: e7 04 00 f1 ; src/darwin-arm64/core.0:31
+07d4: a1 ff ff 54 ; src/darwin-arm64/core.0:32 @core_copy_next
+; core_copy_done: (vaddr 0x1000007d8)
+07d8: e6 03 0c aa ; src/darwin-arm64/core.0:34
+07dc: c0 03 5f d6 ; src/darwin-arm64/core.0:35
+; atoi: (vaddr 0x1000007e0)
+07e0: 1e 8f 1f f8 ; src/darwin-arm64/core.0:38
+; atoi_body: (vaddr 0x1000007e4)
+07e4: e6 03 1f 2a ; src/darwin-arm64/core.0:40
+; at_digit: (vaddr 0x1000007e8)
+07e8: 87 01 40 38 ; src/darwin-arm64/core.0:42
+07ec: e7 c0 00 71 ; src/darwin-arm64/core.0:43
+07f0: ff 24 00 71 ; src/darwin-arm64/core.0:44
+07f4: 88 01 00 54 ; src/darwin-arm64/core.0:45 @at_done
+07f8: 5a 01 80 52 ; src/darwin-arm64/core.0:46
+07fc: c6 7c ba 9b ; src/darwin-arm64/core.0:47
+0800: fc ff 9f d2 ; src/darwin-arm64/core.0:48
+0804: fc ff af f2 ; src/darwin-arm64/core.0:49
+0808: df 00 1c eb ; src/darwin-arm64/core.0:50
+080c: a8 00 00 54 ; src/darwin-arm64/core.0:51 @at_bad
+0810: c6 00 07 2b ; src/darwin-arm64/core.0:52
+0814: 66 00 00 54 ; src/darwin-arm64/core.0:53 @at_bad
+0818: 8c 05 00 b1 ; src/darwin-arm64/core.0:54
+081c: f3 ff ff 17 ; src/darwin-arm64/core.0:55 @at_digit
+; at_bad: (vaddr 0x100000820)
+0820: e6 03 1f 2a ; src/darwin-arm64/core.0:57
+; at_done: (vaddr 0x100000824)
+0824: 1e 87 40 f8 ; src/darwin-arm64/core.0:59
+0828: c0 03 5f d6 ; src/darwin-arm64/core.0:60
+; puts: (vaddr 0x10000082c)
+082c: 1e 8f 1f f8 ; src/darwin-arm64/core.0:62
+; puts_body: (vaddr 0x100000830)
+0830: 2b 00 80 52 ; src/darwin-arm64/core.0:64
+0834: 08 00 00 14 ; src/darwin-arm64/core.0:65 @line_body
+; fail: (vaddr 0x100000838)
+0838: 4b 00 80 52 ; src/darwin-arm64/core.0:67
+083c: 05 00 00 94 ; src/darwin-arm64/core.0:68 @line
+; io_bad: (vaddr 0x100000840)
+0840: 2c 00 80 52 ; src/darwin-arm64/core.0:70
+0844: e0 03 0c aa ; src/darwin-arm64/core.0:71
+0848: 30 00 80 d2 ; src/darwin-arm64/core.0:72
+084c: 01 10 00 d4 ; src/darwin-arm64/core.0:73
+; line: (vaddr 0x100000850)
+0850: 1e 8f 1f f8 ; src/darwin-arm64/core.0:75
+; line_body: (vaddr 0x100000854)
+0854: cd ff ff 97 ; src/darwin-arm64/core.0:77 @strlen
+0858: e8 03 06 aa ; src/darwin-arm64/core.0:78
+085c: f9 03 0b aa ; src/darwin-arm64/core.0:79
+0860: eb 03 0c aa ; src/darwin-arm64/core.0:80
+0864: ec 03 19 aa ; src/darwin-arm64/core.0:81
+0868: 04 00 00 94 ; src/darwin-arm64/core.0:82 @out
+086c: 8b 61 01 30 ; src/darwin-arm64/core.0:83 @lf
+0870: 28 00 80 52 ; src/darwin-arm64/core.0:84
+0874: 02 00 00 14 ; src/darwin-arm64/core.0:85 @out_body
+; out: (vaddr 0x100000878)
+0878: 1e 8f 1f f8 ; src/darwin-arm64/core.0:87
+; out_body: (vaddr 0x10000087c)
+087c: c8 01 00 b4 ; src/darwin-arm64/core.0:89 @out_done
+0880: e0 03 0c aa ; src/darwin-arm64/core.0:90
+0884: e1 03 0b aa ; src/darwin-arm64/core.0:91
+0888: e2 03 08 aa ; src/darwin-arm64/core.0:92
+088c: 90 00 80 d2 ; src/darwin-arm64/core.0:93
+0890: 01 10 00 d4 ; src/darwin-arm64/core.0:94
+0894: 06 34 80 da ; src/darwin-arm64/core.0:95
+0898: df 10 00 b1 ; src/darwin-arm64/core.0:96
+089c: 00 ff ff 54 ; src/darwin-arm64/core.0:97 @out_body
+08a0: df 00 00 f1 ; src/darwin-arm64/core.0:98
+08a4: ed fc ff 54 ; src/darwin-arm64/core.0:99 @io_bad
+08a8: 6b 01 06 ab ; src/darwin-arm64/core.0:100
+08ac: 08 01 06 eb ; src/darwin-arm64/core.0:101
+08b0: f3 ff ff 17 ; src/darwin-arm64/core.0:102 @out_body
+; out_done: (vaddr 0x1000008b4)
+08b4: 1e 87 40 f8 ; src/darwin-arm64/core.0:104
+08b8: c0 03 5f d6 ; src/darwin-arm64/core.0:105
+; putc: (vaddr 0x1000008bc)
+08bc: 1e 8f 1f f8 ; src/darwin-arm64/core.0:108
+; putc_body: (vaddr 0x1000008c0)
+08c0: 5b bb 01 10 ; src/darwin-arm64/core.0:110 @cursor
+08c4: 66 03 40 f8 ; src/darwin-arm64/core.0:111
+08c8: a8 20 00 b0 ; src/darwin-arm64/core.0:112 @body_end
+08cc: 08 c1 02 91 ; src/darwin-arm64/core.0:113 @body_end
+08d0: df 00 08 eb ; src/darwin-arm64/core.0:114
+08d4: e2 01 00 54 ; src/darwin-arm64/core.0:115 @full
+08d8: cc 14 00 38 ; src/darwin-arm64/core.0:116
+08dc: 66 03 00 f8 ; src/darwin-arm64/core.0:117
+08e0: 1e 87 40 f8 ; src/darwin-arm64/core.0:118
+08e4: c0 03 5f d6 ; src/darwin-arm64/core.0:119
+; append: (vaddr 0x1000008e8)
+08e8: 1e 8f 1f f8 ; src/darwin-arm64/core.0:121
+; append_body: (vaddr 0x1000008ec)
+08ec: eb 03 0c aa ; src/darwin-arm64/core.0:123
+; ap_next: (vaddr 0x1000008f0)
+08f0: 6c 01 40 38 ; src/darwin-arm64/core.0:125
+08f4: 99 1d 08 53 ; src/darwin-arm64/core.0:126
+08f8: 99 00 00 34 ; src/darwin-arm64/core.0:127 @ap_done
+08fc: f0 ff ff 97 ; src/darwin-arm64/core.0:128 @putc
+0900: 6b 05 00 b1 ; src/darwin-arm64/core.0:129
+0904: fb ff ff 17 ; src/darwin-arm64/core.0:130 @ap_next
+; ap_done: (vaddr 0x100000908)
+0908: 1e 87 40 f8 ; src/darwin-arm64/core.0:132
+090c: c0 03 5f d6 ; src/darwin-arm64/core.0:133
+; full: (vaddr 0x100000910)
+0910: 6c 5c 01 70 ; src/darwin-arm64/core.0:135 @err_full
+0914: c9 ff ff 17 ; src/darwin-arm64/core.0:136 @fail
+; bad: (vaddr 0x100000918)
+0918: 6c 5d 01 10 ; src/darwin-arm64/core.0:138 @err_json
+091c: c7 ff ff 17 ; src/darwin-arm64/core.0:139 @fail
+; validate: (vaddr 0x100000920)
+0920: 1e 8f 1f f8 ; src/darwin-arm64/core.0:141
+; validate_body: (vaddr 0x100000924)
+0924: 0c 8f 1f f8 ; src/darwin-arm64/core.0:143
+0928: d8 01 00 94 ; src/darwin-arm64/core.0:144 @endval
+092c: 66 ff ff b4 ; src/darwin-arm64/core.0:145 @bad
+0930: ec 03 06 aa ; src/darwin-arm64/core.0:146
+0934: c9 00 00 94 ; src/darwin-arm64/core.0:147 @skipws
+0938: d9 00 40 38 ; src/darwin-arm64/core.0:148
+093c: f9 fe ff 35 ; src/darwin-arm64/core.0:149 @bad
+0940: 0c 87 40 f8 ; src/darwin-arm64/core.0:150
+0944: 1e 87 40 f8 ; src/darwin-arm64/core.0:151
+0948: c0 03 5f d6 ; src/darwin-arm64/core.0:152
+; required: (vaddr 0x10000094c)
+094c: 1e 8f 1f f8 ; src/darwin-arm64/core.0:154
+; required_body: (vaddr 0x100000950)
+0950: 97 02 00 94 ; src/darwin-arm64/core.0:156 @get
+0954: 26 fe ff b4 ; src/darwin-arm64/core.0:157 @bad
+0958: ec 03 06 aa ; src/darwin-arm64/core.0:158
+095c: 1e 87 40 f8 ; src/darwin-arm64/core.0:159
+0960: c0 03 5f d6 ; src/darwin-arm64/core.0:160
+; unpack: (vaddr 0x100000964)
+0964: 1e 8f 1f f8 ; src/darwin-arm64/core.0:162
+; unpack_body: (vaddr 0x100000968)
+0968: a3 01 00 94 ; src/darwin-arm64/core.0:164 @decode
+096c: 66 fd ff b4 ; src/darwin-arm64/core.0:165 @bad
+0970: ec 03 06 aa ; src/darwin-arm64/core.0:166
+0974: 1e 87 40 f8 ; src/darwin-arm64/core.0:167
+0978: c0 03 5f d6 ; src/darwin-arm64/core.0:168
+; ask: (vaddr 0x10000097c)
+097c: 1e 8f 1f f8 ; src/darwin-arm64/core.0:171
+; ask_body: (vaddr 0x100000980)
+0980: 09 8f 1f f8 ; src/darwin-arm64/core.0:173
+0984: 0a 8f 1f f8 ; src/darwin-arm64/core.0:174
+0988: 14 8f 1f f8 ; src/darwin-arm64/core.0:175
+098c: 15 8f 1f f8 ; src/darwin-arm64/core.0:176
+0990: 16 8f 1f f8 ; src/darwin-arm64/core.0:177
+0994: 17 8f 1f f8 ; src/darwin-arm64/core.0:178
+0998: e9 03 0c aa ; src/darwin-arm64/core.0:179
+099c: 7b b4 01 10 ; src/darwin-arm64/core.0:180 @cursor
+09a0: 66 03 40 f8 ; src/darwin-arm64/core.0:181
+09a4: 06 02 00 b5 ; src/darwin-arm64/core.0:182 @user
+09a8: 46 38 0a 10 ; src/darwin-arm64/core.0:183 @body
+09ac: fb b3 01 10 ; src/darwin-arm64/core.0:184 @cursor
+09b0: 66 03 00 f8 ; src/darwin-arm64/core.0:185
+09b4: ec 66 01 10 ; src/darwin-arm64/core.0:186 @prefix
+09b8: cc ff ff 97 ; src/darwin-arm64/core.0:187 @append
+09bc: 7b b2 01 10 ; src/darwin-arm64/core.0:188 @model
+09c0: 6c 03 40 f8 ; src/darwin-arm64/core.0:189
+09c4: e2 02 00 94 ; src/darwin-arm64/core.0:190 @quote
+09c8: ac 6a 01 70 ; src/darwin-arm64/core.0:191 @schema
+09cc: c7 ff ff 97 ; src/darwin-arm64/core.0:192 @append
+09d0: 5b b2 01 10 ; src/darwin-arm64/core.0:193 @system
+09d4: 6c 03 40 f8 ; src/darwin-arm64/core.0:194
+09d8: dd 02 00 94 ; src/darwin-arm64/core.0:195 @quote
+09dc: ac 0f 80 52 ; src/darwin-arm64/core.0:196
+09e0: b7 ff ff 97 ; src/darwin-arm64/core.0:197 @putc
+; user: (vaddr 0x1000009e4)
+09e4: ac 65 01 50 ; src/darwin-arm64/core.0:199 @user_start
+09e8: c0 ff ff 97 ; src/darwin-arm64/core.0:200 @append
+09ec: ec 03 09 aa ; src/darwin-arm64/core.0:201
+09f0: d7 02 00 94 ; src/darwin-arm64/core.0:202 @quote
+09f4: ac 0f 80 52 ; src/darwin-arm64/core.0:203
+09f8: b1 ff ff 97 ; src/darwin-arm64/core.0:204 @putc
+09fc: 5b b1 01 10 ; src/darwin-arm64/core.0:205 @turns
+0a00: 77 03 40 b8 ; src/darwin-arm64/core.0:206
+; request: (vaddr 0x100000a04)
+0a04: 77 00 00 35 ; src/darwin-arm64/core.0:209 @send
+0a08: 4c 57 01 50 ; src/darwin-arm64/core.0:210 @err_turns
+0a0c: 8b ff ff 17 ; src/darwin-arm64/core.0:211 @fail
+; send: (vaddr 0x100000a10)
+0a10: f7 06 00 71 ; src/darwin-arm64/core.0:213
+0a14: bb b0 01 10 ; src/darwin-arm64/core.0:214 @cursor
+0a18: 66 03 40 f8 ; src/darwin-arm64/core.0:215
+0a1c: b9 ab 8f 52 ; src/darwin-arm64/core.0:216
+0a20: d9 00 00 b8 ; src/darwin-arm64/core.0:217
+0a24: 7b af 01 10 ; src/darwin-arm64/core.0:218 @url
+0a28: 6c 03 40 f8 ; src/darwin-arm64/core.0:219
+0a2c: 2b 34 0a 10 ; src/darwin-arm64/core.0:220 @body
+0a30: 04 05 00 94 ; src/darwin-arm64/core.0:221 @sendrequest
+0a34: 66 00 00 b5 ; src/darwin-arm64/core.0:222 @received
+0a38: cc 56 01 30 ; src/darwin-arm64/core.0:223 @err_post
+0a3c: 7f ff ff 17 ; src/darwin-arm64/core.0:224 @fail
+; received: (vaddr 0x100000a40)
+0a40: ec 03 06 aa ; src/darwin-arm64/core.0:226
+0a44: b7 ff ff 97 ; src/darwin-arm64/core.0:227 @validate
+0a48: cb 64 01 30 ; src/darwin-arm64/core.0:228 @choices
+0a4c: c0 ff ff 97 ; src/darwin-arm64/core.0:229 @required
+0a50: eb 03 1f 2a ; src/darwin-arm64/core.0:230
+0a54: 9c 02 00 94 ; src/darwin-arm64/core.0:231 @item
+0a58: ec 03 06 aa ; src/darwin-arm64/core.0:232
+0a5c: 6b 64 01 30 ; src/darwin-arm64/core.0:233 @message
+0a60: bb ff ff 97 ; src/darwin-arm64/core.0:234 @required
+0a64: e9 03 0c aa ; src/darwin-arm64/core.0:235
+0a68: ab 83 01 10 ; src/darwin-arm64/core.0:236 @role
+0a6c: b8 ff ff 97 ; src/darwin-arm64/core.0:237 @required
+0a70: 0b ae 01 10 ; src/darwin-arm64/core.0:238 @toolname
+0a74: 08 10 80 52 ; src/darwin-arm64/core.0:239
+0a78: bb ff ff 97 ; src/darwin-arm64/core.0:240 @unpack
+0a7c: 2b 83 01 30 ; src/darwin-arm64/core.0:241 @assistant
+0a80: 48 ff ff 97 ; src/darwin-arm64/core.0:242 @eq
+0a84: a6 f4 ff 34 ; src/darwin-arm64/core.0:243 @bad
+0a88: ec 03 09 aa ; src/darwin-arm64/core.0:244
+0a8c: 7f 01 00 94 ; src/darwin-arm64/core.0:245 @endval
+0a90: ea 03 06 aa ; src/darwin-arm64/core.0:246
+0a94: 8c 05 80 52 ; src/darwin-arm64/core.0:247
+0a98: 89 ff ff 97 ; src/darwin-arm64/core.0:248 @putc
+0a9c: 7b ac 01 10 ; src/darwin-arm64/core.0:249 @cursor
+0aa0: 74 03 40 f8 ; src/darwin-arm64/core.0:250
+; msg_copy: (vaddr 0x100000aa4)
+0aa4: 3f 01 0a eb ; src/darwin-arm64/core.0:253
+0aa8: 00 01 00 54 ; src/darwin-arm64/core.0:254 @msg_copied
+0aac: 2c 01 40 38 ; src/darwin-arm64/core.0:255
+0ab0: 29 05 00 b1 ; src/darwin-arm64/core.0:256
+0ab4: 9f 81 00 71 ; src/darwin-arm64/core.0:257
+0ab8: 42 00 00 54 ; src/darwin-arm64/core.0:258 @msg_char
+0abc: 0c 04 80 52 ; src/darwin-arm64/core.0:259
+; msg_char: (vaddr 0x100000ac0)
+0ac0: 7f ff ff 97 ; src/darwin-arm64/core.0:261 @putc
+0ac4: f8 ff ff 17 ; src/darwin-arm64/core.0:262 @msg_copy
+; msg_copied: (vaddr 0x100000ac8)
+0ac8: 1b ab 01 10 ; src/darwin-arm64/core.0:264 @cursor
+0acc: 66 03 40 f8 ; src/darwin-arm64/core.0:265
+0ad0: df 00 00 38 ; src/darwin-arm64/core.0:266
+0ad4: 7b aa 01 10 ; src/darwin-arm64/core.0:267 @jsonmode
+0ad8: 66 03 40 b8 ; src/darwin-arm64/core.0:268
+0adc: 66 00 00 34 ; src/darwin-arm64/core.0:269 @no_event
+0ae0: ec 03 14 aa ; src/darwin-arm64/core.0:270
+0ae4: 52 ff ff 97 ; src/darwin-arm64/core.0:271 @puts
+; no_event: (vaddr 0x100000ae8)
+0ae8: ec 03 14 aa ; src/darwin-arm64/core.0:273
+0aec: 2b 60 01 30 ; src/darwin-arm64/core.0:274 @calls
+0af0: 2f 02 00 94 ; src/darwin-arm64/core.0:275 @get
+0af4: f5 03 06 aa ; src/darwin-arm64/core.0:276
+0af8: e6 00 00 b4 ; src/darwin-arm64/core.0:277 @no_calls
+0afc: d9 00 40 38 ; src/darwin-arm64/core.0:278
+0b00: 3f 6f 01 71 ; src/darwin-arm64/core.0:279
+0b04: 80 00 00 54 ; src/darwin-arm64/core.0:280 @no_calls
+0b08: d9 00 40 38 ; src/darwin-arm64/core.0:281
+0b0c: 3f bb 01 71 ; src/darwin-arm64/core.0:282
+0b10: 41 f0 ff 54 ; src/darwin-arm64/core.0:283 @bad
+; no_calls: (vaddr 0x100000b14)
+0b14: f6 03 1f 2a ; src/darwin-arm64/core.0:285
+; next_call: (vaddr 0x100000b18)
+0b18: ec 03 15 aa ; src/darwin-arm64/core.0:288
+0b1c: eb 03 16 2a ; src/darwin-arm64/core.0:289
+0b20: 69 02 00 94 ; src/darwin-arm64/core.0:290 @item
+0b24: 06 07 00 b4 ; src/darwin-arm64/core.0:291 @calls_done
+0b28: df 02 01 71 ; src/darwin-arm64/core.0:292
+0b2c: 62 ef ff 54 ; src/darwin-arm64/core.0:293 @bad
+0b30: d6 06 00 31 ; src/darwin-arm64/core.0:294
+0b34: e9 03 06 aa ; src/darwin-arm64/core.0:295
+0b38: ec 03 06 aa ; src/darwin-arm64/core.0:296
+0b3c: 6b 7d 01 70 ; src/darwin-arm64/core.0:297 @call_type
+0b40: 83 ff ff 97 ; src/darwin-arm64/core.0:298 @required
+0b44: 6b a7 01 10 ; src/darwin-arm64/core.0:299 @toolname
+0b48: 08 10 80 52 ; src/darwin-arm64/core.0:300
+0b4c: 86 ff ff 97 ; src/darwin-arm64/core.0:301 @unpack
+0b50: 6b 5d 01 70 ; src/darwin-arm64/core.0:302 @function
+0b54: 13 ff ff 97 ; src/darwin-arm64/core.0:303 @eq
+0b58: 06 ee ff 34 ; src/darwin-arm64/core.0:304 @bad
+0b5c: cc 5a 01 30 ; src/darwin-arm64/core.0:305 @tool_start
+0b60: 62 ff ff 97 ; src/darwin-arm64/core.0:306 @append
+0b64: ec 03 09 aa ; src/darwin-arm64/core.0:307
+0b68: ab 5c 01 10 ; src/darwin-arm64/core.0:308 @id
+0b6c: 78 ff ff 97 ; src/darwin-arm64/core.0:309 @required
+0b70: ab 20 00 b0 ; src/darwin-arm64/core.0:310 @scratch
+0b74: 6b d1 02 91 ; src/darwin-arm64/core.0:311 @scratch
+0b78: 08 00 82 52 ; src/darwin-arm64/core.0:312
+0b7c: 7a ff ff 97 ; src/darwin-arm64/core.0:313 @unpack
+0b80: 73 02 00 94 ; src/darwin-arm64/core.0:314 @quote
+0b84: 8c 5a 01 30 ; src/darwin-arm64/core.0:315 @tool_content
+0b88: 58 ff ff 97 ; src/darwin-arm64/core.0:316 @append
+0b8c: ec 03 09 aa ; src/darwin-arm64/core.0:317
+0b90: 6b 5b 01 70 ; src/darwin-arm64/core.0:318 @function
+0b94: 6e ff ff 97 ; src/darwin-arm64/core.0:319 @required
+0b98: e9 03 06 aa ; src/darwin-arm64/core.0:320
+0b9c: 6b 5b 01 10 ; src/darwin-arm64/core.0:321 @name
+0ba0: 6b ff ff 97 ; src/darwin-arm64/core.0:322 @required
+0ba4: 6b a4 01 10 ; src/darwin-arm64/core.0:323 @toolname
+0ba8: 08 10 80 52 ; src/darwin-arm64/core.0:324
+0bac: 6e ff ff 97 ; src/darwin-arm64/core.0:325 @unpack
+0bb0: ec 03 09 aa ; src/darwin-arm64/core.0:326
+0bb4: cb 5a 01 30 ; src/darwin-arm64/core.0:327 @arguments
+0bb8: 65 ff ff 97 ; src/darwin-arm64/core.0:328 @required
+0bbc: ab 20 00 b0 ; src/darwin-arm64/core.0:329 @scratch
+0bc0: 6b d1 02 91 ; src/darwin-arm64/core.0:330 @scratch
+0bc4: 28 00 80 52 ; src/darwin-arm64/core.0:331
+0bc8: 08 04 a0 72 ; src/darwin-arm64/core.0:332
+0bcc: 66 ff ff 97 ; src/darwin-arm64/core.0:333 @unpack
+0bd0: 54 ff ff 97 ; src/darwin-arm64/core.0:334 @validate
+0bd4: 21 00 00 94 ; src/darwin-arm64/core.0:335 @skipws
+0bd8: 99 01 40 38 ; src/darwin-arm64/core.0:336
+0bdc: 3f ef 01 71 ; src/darwin-arm64/core.0:337
+0be0: c1 e9 ff 54 ; src/darwin-arm64/core.0:338 @bad
+0be4: eb 03 0c aa ; src/darwin-arm64/core.0:339
+0be8: 4c a2 01 10 ; src/darwin-arm64/core.0:340 @toolname
+0bec: a7 02 00 94 ; src/darwin-arm64/core.0:341 @tools
+0bf0: ec 03 06 aa ; src/darwin-arm64/core.0:342
+0bf4: 56 02 00 94 ; src/darwin-arm64/core.0:343 @quote
+0bf8: ac 0f 80 52 ; src/darwin-arm64/core.0:344
+0bfc: 30 ff ff 97 ; src/darwin-arm64/core.0:345 @putc
+0c00: c6 ff ff 17 ; src/darwin-arm64/core.0:346 @next_call
+; calls_done: (vaddr 0x100000c04)
+0c04: 16 f0 ff 35 ; src/darwin-arm64/core.0:348 @request
+0c08: ec 03 14 aa ; src/darwin-arm64/core.0:349
+0c0c: 4b 58 01 70 ; src/darwin-arm64/core.0:350 @content
+0c10: 4f ff ff 97 ; src/darwin-arm64/core.0:351 @required
+0c14: ab 20 00 b0 ; src/darwin-arm64/core.0:352 @scratch
+0c18: 6b d1 02 91 ; src/darwin-arm64/core.0:353 @scratch
+0c1c: 28 00 80 52 ; src/darwin-arm64/core.0:354
+0c20: 08 04 a0 72 ; src/darwin-arm64/core.0:355
+0c24: 50 ff ff 97 ; src/darwin-arm64/core.0:356 @unpack
+0c28: db 9f 01 10 ; src/darwin-arm64/core.0:357 @jsonmode
+0c2c: 66 03 40 b8 ; src/darwin-arm64/core.0:358
+0c30: 46 00 00 35 ; src/darwin-arm64/core.0:359 @answered
+0c34: fe fe ff 97 ; src/darwin-arm64/core.0:360 @puts
+; answered: (vaddr 0x100000c38)
+0c38: 17 87 40 f8 ; src/darwin-arm64/core.0:362
+0c3c: 16 87 40 f8 ; src/darwin-arm64/core.0:363
+0c40: 15 87 40 f8 ; src/darwin-arm64/core.0:364
+0c44: 14 87 40 f8 ; src/darwin-arm64/core.0:365
+0c48: 0a 87 40 f8 ; src/darwin-arm64/core.0:366
+0c4c: 09 87 40 f8 ; src/darwin-arm64/core.0:367
+0c50: 1e 87 40 f8 ; src/darwin-arm64/core.0:368
+0c54: c0 03 5f d6 ; src/darwin-arm64/core.0:369
+; skipws: (vaddr 0x100000c58)
+0c58: 1e 8f 1f f8 ; src/darwin-arm64/json.0:3
+; skipws_body: (vaddr 0x100000c5c)
+0c5c: 8c 02 00 b4 ; src/darwin-arm64/json.0:5 @j_ws_end
+; j_ws_loop: (vaddr 0x100000c60)
+0c60: 86 01 40 38 ; src/darwin-arm64/json.0:7
+0c64: d9 1c 00 53 ; src/darwin-arm64/json.0:8
+0c68: 3f 83 00 71 ; src/darwin-arm64/json.0:9
+0c6c: c0 01 00 54 ; src/darwin-arm64/json.0:10 @j_ws_next
+0c70: 39 27 00 71 ; src/darwin-arm64/json.0:11
+0c74: 26 1f 40 b3 ; src/darwin-arm64/json.0:12
+0c78: d9 1c 00 53 ; src/darwin-arm64/json.0:13
+0c7c: 3f 13 00 71 ; src/darwin-arm64/json.0:14
+0c80: 89 00 00 54 ; src/darwin-arm64/json.0:15 @j_ws_range
+0c84: e6 03 0c aa ; src/darwin-arm64/json.0:16
+0c88: 1e 87 40 f8 ; src/darwin-arm64/json.0:17
+0c8c: c0 03 5f d6 ; src/darwin-arm64/json.0:18
+; j_ws_range: (vaddr 0x100000c90)
+0c90: d9 1c 00 53 ; src/darwin-arm64/json.0:20
+0c94: 3f 0b 00 71 ; src/darwin-arm64/json.0:21
+0c98: a0 00 00 54 ; src/darwin-arm64/json.0:22 @j_ws_end
+0c9c: 3f 0f 00 71 ; src/darwin-arm64/json.0:23
+0ca0: 60 00 00 54 ; src/darwin-arm64/json.0:24 @j_ws_end
+; j_ws_next: (vaddr 0x100000ca4)
+0ca4: 8c 05 00 b1 ; src/darwin-arm64/json.0:26
+0ca8: ee ff ff 17 ; src/darwin-arm64/json.0:27 @j_ws_loop
+; j_ws_end: (vaddr 0x100000cac)
+0cac: e6 03 0c aa ; src/darwin-arm64/json.0:29
+0cb0: 1e 87 40 f8 ; src/darwin-arm64/json.0:30
+0cb4: c0 03 5f d6 ; src/darwin-arm64/json.0:31
+; j_next: (vaddr 0x100000cb8)
+0cb8: 1e 8f 1f f8 ; src/darwin-arm64/json.0:35
+; j_next_body: (vaddr 0x100000cbc)
+0cbc: 86 01 40 38 ; src/darwin-arm64/json.0:37
+0cc0: d9 1c 00 53 ; src/darwin-arm64/json.0:38
+0cc4: 3f 83 00 71 ; src/darwin-arm64/json.0:39
+0cc8: e3 18 00 54 ; src/darwin-arm64/json.0:40 @j_sbad
+0ccc: 8c 05 00 b1 ; src/darwin-arm64/json.0:41
+0cd0: d9 1c 00 53 ; src/darwin-arm64/json.0:42
+0cd4: 3f 8b 00 71 ; src/darwin-arm64/json.0:43
+0cd8: 20 01 00 54 ; src/darwin-arm64/json.0:44 @j_sclose
+0cdc: 3f 73 01 71 ; src/darwin-arm64/json.0:45
+0ce0: 40 01 00 54 ; src/darwin-arm64/json.0:46 @j_escape
+0ce4: d9 1c 08 53 ; src/darwin-arm64/json.0:47
+0ce8: 3f 03 00 71 ; src/darwin-arm64/json.0:48
+0cec: a4 10 00 54 ; src/darwin-arm64/json.0:49 @j_utf8_body
+0cf0: 27 00 80 52 ; src/darwin-arm64/json.0:50
+0cf4: 1e 87 40 f8 ; src/darwin-arm64/json.0:51
+0cf8: c0 03 5f d6 ; src/darwin-arm64/json.0:52
+; j_sclose: (vaddr 0x100000cfc)
+0cfc: e7 03 1f 2a ; src/darwin-arm64/json.0:54
+0d00: 1e 87 40 f8 ; src/darwin-arm64/json.0:55
+0d04: c0 03 5f d6 ; src/darwin-arm64/json.0:56
+; j_escape: (vaddr 0x100000d08)
+0d08: 86 01 40 38 ; src/darwin-arm64/json.0:58
+0d0c: d9 1c 08 53 ; src/darwin-arm64/json.0:59
+0d10: b9 16 00 34 ; src/darwin-arm64/json.0:60 @j_sbad
+0d14: 8c 05 00 b1 ; src/darwin-arm64/json.0:61
+0d18: d9 1c 00 53 ; src/darwin-arm64/json.0:62
+0d1c: 3f 8b 00 71 ; src/darwin-arm64/json.0:63
+0d20: e0 03 00 54 ; src/darwin-arm64/json.0:64 @j_sone
+0d24: 3f 73 01 71 ; src/darwin-arm64/json.0:65
+0d28: a0 03 00 54 ; src/darwin-arm64/json.0:66 @j_sone
+0d2c: 3f bf 00 71 ; src/darwin-arm64/json.0:67
+0d30: 60 03 00 54 ; src/darwin-arm64/json.0:68 @j_sone
+0d34: 3f d7 01 71 ; src/darwin-arm64/json.0:69
+0d38: 80 03 00 54 ; src/darwin-arm64/json.0:70 @j_unicode
+0d3c: 3f 8b 01 71 ; src/darwin-arm64/json.0:71
+0d40: 80 01 00 54 ; src/darwin-arm64/json.0:72 @j_esc_b
+0d44: 3f 9b 01 71 ; src/darwin-arm64/json.0:73
+0d48: a0 01 00 54 ; src/darwin-arm64/json.0:74 @j_esc_f
+0d4c: 3f bb 01 71 ; src/darwin-arm64/json.0:75
+0d50: c0 01 00 54 ; src/darwin-arm64/json.0:76 @j_esc_n
+0d54: 3f cb 01 71 ; src/darwin-arm64/json.0:77
+0d58: e0 01 00 54 ; src/darwin-arm64/json.0:78 @j_esc_r
+0d5c: 3f d3 01 71 ; src/darwin-arm64/json.0:79
+0d60: 21 14 00 54 ; src/darwin-arm64/json.0:80 @j_sbad
+0d64: 39 01 80 52 ; src/darwin-arm64/json.0:81
+0d68: 26 1f 40 b3 ; src/darwin-arm64/json.0:82
+0d6c: 0c 00 00 14 ; src/darwin-arm64/json.0:83 @j_sone
+; j_esc_b: (vaddr 0x100000d70)
+0d70: 19 01 80 52 ; src/darwin-arm64/json.0:85
+0d74: 26 1f 40 b3 ; src/darwin-arm64/json.0:86
+0d78: 09 00 00 14 ; src/darwin-arm64/json.0:87 @j_sone
+; j_esc_f: (vaddr 0x100000d7c)
+0d7c: 99 01 80 52 ; src/darwin-arm64/json.0:89
+0d80: 26 1f 40 b3 ; src/darwin-arm64/json.0:90
+0d84: 06 00 00 14 ; src/darwin-arm64/json.0:91 @j_sone
+; j_esc_n: (vaddr 0x100000d88)
+0d88: 59 01 80 52 ; src/darwin-arm64/json.0:93
+0d8c: 26 1f 40 b3 ; src/darwin-arm64/json.0:94
+0d90: 03 00 00 14 ; src/darwin-arm64/json.0:95 @j_sone
+; j_esc_r: (vaddr 0x100000d94)
+0d94: b9 01 80 52 ; src/darwin-arm64/json.0:97
+0d98: 26 1f 40 b3 ; src/darwin-arm64/json.0:98
+; j_sone: (vaddr 0x100000d9c)
+0d9c: 27 00 80 52 ; src/darwin-arm64/json.0:100
+0da0: 1e 87 40 f8 ; src/darwin-arm64/json.0:101
+0da4: c0 03 5f d6 ; src/darwin-arm64/json.0:102
+; j_unicode: (vaddr 0x100000da8)
+0da8: 3c 00 00 94 ; src/darwin-arm64/json.0:106 @j_hex4
+0dac: df 00 00 71 ; src/darwin-arm64/json.0:107
+0db0: a4 11 00 54 ; src/darwin-arm64/json.0:108 @j_sbad
+0db4: 1c 00 9b 52 ; src/darwin-arm64/json.0:109
+0db8: df 00 1c 6b ; src/darwin-arm64/json.0:110
+0dbc: e3 02 00 54 ; src/darwin-arm64/json.0:111 @j_pack
+0dc0: df 38 40 71 ; src/darwin-arm64/json.0:112
+0dc4: a2 02 00 54 ; src/darwin-arm64/json.0:113 @j_pack
+0dc8: 1c 80 9b 52 ; src/darwin-arm64/json.0:114
+0dcc: df 00 1c 6b ; src/darwin-arm64/json.0:115
+0dd0: a2 10 00 54 ; src/darwin-arm64/json.0:116 @j_sbad
+0dd4: 1c 00 9b 52 ; src/darwin-arm64/json.0:117
+0dd8: ce 00 1c 4b ; src/darwin-arm64/json.0:118
+0ddc: 99 01 40 38 ; src/darwin-arm64/json.0:119
+0de0: 3f 73 01 71 ; src/darwin-arm64/json.0:120
+0de4: 01 10 00 54 ; src/darwin-arm64/json.0:121 @j_sbad
+0de8: 99 11 40 38 ; src/darwin-arm64/json.0:122
+0dec: 3f d7 01 71 ; src/darwin-arm64/json.0:123
+0df0: a1 0f 00 54 ; src/darwin-arm64/json.0:124 @j_sbad
+0df4: 8c 09 00 b1 ; src/darwin-arm64/json.0:125
+0df8: 28 00 00 94 ; src/darwin-arm64/json.0:126 @j_hex4
+0dfc: 1c 80 9b 52 ; src/darwin-arm64/json.0:127
+0e00: c6 00 1c 6b ; src/darwin-arm64/json.0:128
+0e04: df fc 0f 71 ; src/darwin-arm64/json.0:129
+0e08: e8 0e 00 54 ; src/darwin-arm64/json.0:130 @j_sbad
+0e0c: ce 55 16 53 ; src/darwin-arm64/json.0:131
+0e10: c6 00 0e 0b ; src/darwin-arm64/json.0:132
+0e14: c6 40 40 11 ; src/darwin-arm64/json.0:133
+; j_pack: (vaddr 0x100000e18)
+0e18: 27 00 80 52 ; src/darwin-arm64/json.0:136
+0e1c: df fc 01 71 ; src/darwin-arm64/json.0:137
+0e20: 89 03 00 54 ; src/darwin-arm64/json.0:138 @j_pack_ret
+0e24: ed 03 1f aa ; src/darwin-arm64/json.0:139
+0e28: 4e 00 80 52 ; src/darwin-arm64/json.0:140
+0e2c: 0f 18 80 52 ; src/darwin-arm64/json.0:141
+0e30: df fc 1f 71 ; src/darwin-arm64/json.0:142
+0e34: 09 01 00 54 ; src/darwin-arm64/json.0:143 @j_pack_start
+0e38: ce 05 00 31 ; src/darwin-arm64/json.0:144
+0e3c: 0f 1c 80 52 ; src/darwin-arm64/json.0:145
+0e40: fc ff 9f 52 ; src/darwin-arm64/json.0:146
+0e44: df 00 1c 6b ; src/darwin-arm64/json.0:147
+0e48: 69 00 00 54 ; src/darwin-arm64/json.0:148 @j_pack_start
+0e4c: ce 05 00 31 ; src/darwin-arm64/json.0:149
+0e50: 0f 1e 80 52 ; src/darwin-arm64/json.0:150
+; j_pack_start: (vaddr 0x100000e54)
+0e54: c7 05 00 51 ; src/darwin-arm64/json.0:152
+; j_pack_loop: (vaddr 0x100000e58)
+0e58: e8 03 06 2a ; src/darwin-arm64/json.0:154
+0e5c: fa 07 80 52 ; src/darwin-arm64/json.0:155
+0e60: 08 01 1a 0a ; src/darwin-arm64/json.0:156
+0e64: 1a 10 80 52 ; src/darwin-arm64/json.0:157
+0e68: 08 01 1a 2a ; src/darwin-arm64/json.0:158
+0e6c: ad 5d 18 53 ; src/darwin-arm64/json.0:159
+0e70: ad 01 08 2a ; src/darwin-arm64/json.0:160
+0e74: c6 7c 06 53 ; src/darwin-arm64/json.0:161
+0e78: e7 04 00 71 ; src/darwin-arm64/json.0:162
+0e7c: e1 fe ff 54 ; src/darwin-arm64/json.0:163 @j_pack_loop
+0e80: c6 00 0f 2a ; src/darwin-arm64/json.0:164
+0e84: ad 5d 18 53 ; src/darwin-arm64/json.0:165
+0e88: c6 00 0d 2a ; src/darwin-arm64/json.0:166
+0e8c: e7 03 0e 2a ; src/darwin-arm64/json.0:167
+; j_pack_ret: (vaddr 0x100000e90)
+0e90: 1e 87 40 f8 ; src/darwin-arm64/json.0:169
+0e94: c0 03 5f d6 ; src/darwin-arm64/json.0:170
+; j_hex4: (vaddr 0x100000e98)
+0e98: 1e 8f 1f f8 ; src/darwin-arm64/json.0:173
+; j_hex4_body: (vaddr 0x100000e9c)
+0e9c: e6 03 1f 2a ; src/darwin-arm64/json.0:175
+0ea0: 87 00 80 52 ; src/darwin-arm64/json.0:176
+; j_hex_loop: (vaddr 0x100000ea4)
+0ea4: 88 01 40 38 ; src/darwin-arm64/json.0:178
+0ea8: 08 c1 00 71 ; src/darwin-arm64/json.0:179
+0eac: 1f 25 00 71 ; src/darwin-arm64/json.0:180
+0eb0: 09 01 00 54 ; src/darwin-arm64/json.0:181 @j_hex_add
+0eb4: 08 45 00 71 ; src/darwin-arm64/json.0:182
+0eb8: 1f 15 00 71 ; src/darwin-arm64/json.0:183
+0ebc: 89 00 00 54 ; src/darwin-arm64/json.0:184 @j_hex_alpha
+0ec0: 08 81 00 71 ; src/darwin-arm64/json.0:185
+0ec4: 1f 15 00 71 ; src/darwin-arm64/json.0:186
+0ec8: 28 01 00 54 ; src/darwin-arm64/json.0:187 @j_hex_bad
+; j_hex_alpha: (vaddr 0x100000ecc)
+0ecc: 08 29 00 31 ; src/darwin-arm64/json.0:189
+; j_hex_add: (vaddr 0x100000ed0)
+0ed0: c6 6c 1c 53 ; src/darwin-arm64/json.0:191
+0ed4: c6 00 08 2a ; src/darwin-arm64/json.0:192
+0ed8: 8c 05 00 b1 ; src/darwin-arm64/json.0:193
+0edc: e7 04 00 71 ; src/darwin-arm64/json.0:194
+0ee0: 21 fe ff 54 ; src/darwin-arm64/json.0:195 @j_hex_loop
+0ee4: 1e 87 40 f8 ; src/darwin-arm64/json.0:196
+0ee8: c0 03 5f d6 ; src/darwin-arm64/json.0:197
+; j_hex_bad: (vaddr 0x100000eec)
+0eec: 1a 00 80 12 ; src/darwin-arm64/json.0:199
+0ef0: c6 00 1a 2a ; src/darwin-arm64/json.0:200
+0ef4: 1e 87 40 f8 ; src/darwin-arm64/json.0:201
+0ef8: c0 03 5f d6 ; src/darwin-arm64/json.0:202
+; j_utf8: (vaddr 0x100000efc)
+0efc: 1e 8f 1f f8 ; src/darwin-arm64/json.0:205
+; j_utf8_body: (vaddr 0x100000f00)
+0f00: d9 1c 00 53 ; src/darwin-arm64/json.0:207
+0f04: 3f 0b 03 71 ; src/darwin-arm64/json.0:208
+0f08: e3 06 00 54 ; src/darwin-arm64/json.0:209 @j_sbad
+0f0c: 3f d3 03 71 ; src/darwin-arm64/json.0:210
+0f10: a8 06 00 54 ; src/darwin-arm64/json.0:211 @j_sbad
+0f14: ee 03 06 2a ; src/darwin-arm64/json.0:212
+0f18: 2d 00 80 52 ; src/darwin-arm64/json.0:213
+0f1c: d9 1c 00 53 ; src/darwin-arm64/json.0:214
+0f20: 3f 83 03 71 ; src/darwin-arm64/json.0:215
+0f24: e3 03 00 54 ; src/darwin-arm64/json.0:216 @j_utf_start
+0f28: ad 05 00 31 ; src/darwin-arm64/json.0:217
+0f2c: d9 1c 00 53 ; src/darwin-arm64/json.0:218
+0f30: 3f c3 03 71 ; src/darwin-arm64/json.0:219
+0f34: 43 00 00 54 ; src/darwin-arm64/json.0:220 @j_utf_edge
+0f38: ad 05 00 31 ; src/darwin-arm64/json.0:221
+; j_utf_edge: (vaddr 0x100000f3c)
+0f3c: 88 01 40 38 ; src/darwin-arm64/json.0:223
+0f40: d9 1c 00 53 ; src/darwin-arm64/json.0:224
+0f44: 3f 83 03 71 ; src/darwin-arm64/json.0:225
+0f48: 81 00 00 54 ; src/darwin-arm64/json.0:226 @j_utf_ed
+0f4c: 19 1d 00 53 ; src/darwin-arm64/json.0:227
+0f50: 3f 83 02 71 ; src/darwin-arm64/json.0:228
+0f54: 83 04 00 54 ; src/darwin-arm64/json.0:229 @j_sbad
+; j_utf_ed: (vaddr 0x100000f58)
+0f58: d9 1c 00 53 ; src/darwin-arm64/json.0:231
+0f5c: 3f b7 03 71 ; src/darwin-arm64/json.0:232
+0f60: 81 00 00 54 ; src/darwin-arm64/json.0:233 @j_utf_f0
+0f64: 19 1d 00 53 ; src/darwin-arm64/json.0:234
+0f68: 3f 83 02 71 ; src/darwin-arm64/json.0:235
+0f6c: c2 03 00 54 ; src/darwin-arm64/json.0:236 @j_sbad
+; j_utf_f0: (vaddr 0x100000f70)
+0f70: d9 1c 00 53 ; src/darwin-arm64/json.0:238
+0f74: 3f c3 03 71 ; src/darwin-arm64/json.0:239
+0f78: 81 00 00 54 ; src/darwin-arm64/json.0:240 @j_utf_f4
+0f7c: 19 1d 00 53 ; src/darwin-arm64/json.0:241
+0f80: 3f 43 02 71 ; src/darwin-arm64/json.0:242
+0f84: 03 03 00 54 ; src/darwin-arm64/json.0:243 @j_sbad
+; j_utf_f4: (vaddr 0x100000f88)
+0f88: d9 1c 00 53 ; src/darwin-arm64/json.0:245
+0f8c: 3f d3 03 71 ; src/darwin-arm64/json.0:246
+0f90: 81 00 00 54 ; src/darwin-arm64/json.0:247 @j_utf_start
+0f94: 19 1d 00 53 ; src/darwin-arm64/json.0:248
+0f98: 3f 43 02 71 ; src/darwin-arm64/json.0:249
+0f9c: 42 02 00 54 ; src/darwin-arm64/json.0:250 @j_sbad
+; j_utf_start: (vaddr 0x100000fa0)
+0fa0: 07 01 80 52 ; src/darwin-arm64/json.0:252
+; j_utf_loop: (vaddr 0x100000fa4)
+0fa4: 88 01 40 38 ; src/darwin-arm64/json.0:254
+0fa8: 19 1d 00 53 ; src/darwin-arm64/json.0:255
+0fac: 3f 03 02 71 ; src/darwin-arm64/json.0:256
+0fb0: a3 01 00 54 ; src/darwin-arm64/json.0:257 @j_sbad
+0fb4: 3f ff 02 71 ; src/darwin-arm64/json.0:258
+0fb8: 68 01 00 54 ; src/darwin-arm64/json.0:259 @j_sbad
+0fbc: 8c 05 00 b1 ; src/darwin-arm64/json.0:260
+0fc0: 08 21 c7 1a ; src/darwin-arm64/json.0:261
+0fc4: ce 01 08 2a ; src/darwin-arm64/json.0:262
+0fc8: e7 20 00 31 ; src/darwin-arm64/json.0:263
+0fcc: ad 05 00 71 ; src/darwin-arm64/json.0:264
+0fd0: a1 fe ff 54 ; src/darwin-arm64/json.0:265 @j_utf_loop
+0fd4: e6 03 0e 2a ; src/darwin-arm64/json.0:266
+0fd8: e7 7c 03 53 ; src/darwin-arm64/json.0:267
+0fdc: 1e 87 40 f8 ; src/darwin-arm64/json.0:268
+0fe0: c0 03 5f d6 ; src/darwin-arm64/json.0:269
+; j_sbad: (vaddr 0x100000fe4)
+0fe4: 1a 00 80 12 ; src/darwin-arm64/json.0:271
+0fe8: e7 00 1a 2a ; src/darwin-arm64/json.0:272
+0fec: 1e 87 40 f8 ; src/darwin-arm64/json.0:273
+0ff0: c0 03 5f d6 ; src/darwin-arm64/json.0:274
+; decode: (vaddr 0x100000ff4)
+0ff4: 1e 8f 1f f8 ; src/darwin-arm64/json.0:278
+; decode_body: (vaddr 0x100000ff8)
+0ff8: 28 04 00 34 ; src/darwin-arm64/json.0:280 @j_dec_zero
+0ffc: 0b 04 00 b4 ; src/darwin-arm64/json.0:281 @j_dec_zero
+1000: 0b 8f 1f f8 ; src/darwin-arm64/json.0:282
+1004: f3 03 08 2a ; src/darwin-arm64/json.0:283
+1008: 6c 03 00 b4 ; src/darwin-arm64/json.0:284 @j_dec_bad
+100c: 13 ff ff 97 ; src/darwin-arm64/json.0:285 @skipws
+1010: 99 01 40 38 ; src/darwin-arm64/json.0:286
+1014: 3f 8b 00 71 ; src/darwin-arm64/json.0:287
+1018: e1 02 00 54 ; src/darwin-arm64/json.0:288 @j_dec_bad
+101c: 8c 05 00 b1 ; src/darwin-arm64/json.0:289
+; j_dec_loop: (vaddr 0x100001020)
+1020: 26 ff ff 97 ; src/darwin-arm64/json.0:291 @j_next
+1024: ff 00 00 71 ; src/darwin-arm64/json.0:292
+1028: 64 02 00 54 ; src/darwin-arm64/json.0:293 @j_dec_bad
+102c: 80 01 00 54 ; src/darwin-arm64/json.0:294 @j_dec_done
+1030: d9 1c 08 53 ; src/darwin-arm64/json.0:295
+1034: 19 02 00 34 ; src/darwin-arm64/json.0:296 @j_dec_bad
+1038: ff 00 13 6b ; src/darwin-arm64/json.0:297
+103c: c2 01 00 54 ; src/darwin-arm64/json.0:298 @j_dec_bad
+1040: 73 02 07 6b ; src/darwin-arm64/json.0:299
+; j_dec_store: (vaddr 0x100001044)
+1044: 66 01 00 38 ; src/darwin-arm64/json.0:301
+1048: 6b 05 00 b1 ; src/darwin-arm64/json.0:302
+104c: c6 7c 08 53 ; src/darwin-arm64/json.0:303
+1050: e7 04 00 71 ; src/darwin-arm64/json.0:304
+1054: 81 ff ff 54 ; src/darwin-arm64/json.0:305 @j_dec_store
+1058: f2 ff ff 17 ; src/darwin-arm64/json.0:306 @j_dec_loop
+; j_dec_done: (vaddr 0x10000105c)
+105c: 83 00 00 94 ; src/darwin-arm64/json.0:308 @j_vdone
+1060: a6 00 00 b4 ; src/darwin-arm64/json.0:309 @j_dec_bad
+1064: 7f 01 00 38 ; src/darwin-arm64/json.0:310
+1068: 06 87 40 f8 ; src/darwin-arm64/json.0:311
+106c: 1e 87 40 f8 ; src/darwin-arm64/json.0:312
+1070: c0 03 5f d6 ; src/darwin-arm64/json.0:313
+; j_dec_bad: (vaddr 0x100001074)
+1074: 06 87 40 f8 ; src/darwin-arm64/json.0:315
+1078: df 00 00 38 ; src/darwin-arm64/json.0:316
+; j_dec_zero: (vaddr 0x10000107c)
+107c: e6 03 1f 2a ; src/darwin-arm64/json.0:318
+1080: 1e 87 40 f8 ; src/darwin-arm64/json.0:319
+1084: c0 03 5f d6 ; src/darwin-arm64/json.0:320
+; endval: (vaddr 0x100001088)
+1088: 1e 8f 1f f8 ; src/darwin-arm64/json.0:324
+; endval_body: (vaddr 0x10000108c)
+108c: 0b 08 80 52 ; src/darwin-arm64/json.0:326
+1090: 02 00 00 14 ; src/darwin-arm64/json.0:327 @j_val_body
+; j_val: (vaddr 0x100001094)
+1094: 1e 8f 1f f8 ; src/darwin-arm64/json.0:329
+; j_val_body: (vaddr 0x100001098)
+1098: 6c 11 00 b4 ; src/darwin-arm64/json.0:331 @j_vbad
+109c: ef fe ff 97 ; src/darwin-arm64/json.0:332 @skipws
+10a0: 86 01 40 38 ; src/darwin-arm64/json.0:333
+10a4: d9 1c 00 53 ; src/darwin-arm64/json.0:334
+10a8: 3f 8b 00 71 ; src/darwin-arm64/json.0:335
+10ac: 80 01 00 54 ; src/darwin-arm64/json.0:336 @j_vstr
+10b0: 3f ef 01 71 ; src/darwin-arm64/json.0:337
+10b4: e0 10 00 54 ; src/darwin-arm64/json.0:338 @j_container
+10b8: 3f 6f 01 71 ; src/darwin-arm64/json.0:339
+10bc: a0 10 00 54 ; src/darwin-arm64/json.0:340 @j_container
+10c0: 3f d3 01 71 ; src/darwin-arm64/json.0:341
+10c4: 80 01 00 54 ; src/darwin-arm64/json.0:342 @j_true_lit
+10c8: 3f 9b 01 71 ; src/darwin-arm64/json.0:343
+10cc: 80 01 00 54 ; src/darwin-arm64/json.0:344 @j_false_lit
+10d0: 3f bb 01 71 ; src/darwin-arm64/json.0:345
+10d4: 80 01 00 54 ; src/darwin-arm64/json.0:346 @j_null_lit
+10d8: 17 00 00 14 ; src/darwin-arm64/json.0:347 @j_number
+; j_vstr: (vaddr 0x1000010dc)
+10dc: 8c 05 00 b1 ; src/darwin-arm64/json.0:349
+; j_vstr_loop: (vaddr 0x1000010e0)
+10e0: f6 fe ff 97 ; src/darwin-arm64/json.0:351 @j_next
+10e4: ff 00 00 71 ; src/darwin-arm64/json.0:352
+10e8: e4 0e 00 54 ; src/darwin-arm64/json.0:353 @j_vbad
+10ec: a1 ff ff 54 ; src/darwin-arm64/json.0:354 @j_vstr_loop
+10f0: 5f 00 00 14 ; src/darwin-arm64/json.0:355 @j_vdone_body
+; j_true_lit: (vaddr 0x1000010f4)
+10f4: e8 4f 01 10 ; src/darwin-arm64/json.0:357 @j_true_data
+10f8: 04 00 00 14 ; src/darwin-arm64/json.0:358 @j_literal
+; j_false_lit: (vaddr 0x1000010fc)
+10fc: c8 4f 01 30 ; src/darwin-arm64/json.0:360 @j_false_data
+1100: 02 00 00 14 ; src/darwin-arm64/json.0:361 @j_literal
+; j_null_lit: (vaddr 0x100001104)
+1104: a8 4f 01 70 ; src/darwin-arm64/json.0:363 @j_null_data
+; j_literal: (vaddr 0x100001108)
+1108: 19 01 40 38 ; src/darwin-arm64/json.0:365
+110c: 26 1f 40 b3 ; src/darwin-arm64/json.0:366
+1110: d9 1c 08 53 ; src/darwin-arm64/json.0:367
+1114: d9 0a 00 34 ; src/darwin-arm64/json.0:368 @j_vdone_body
+1118: 99 01 40 38 ; src/darwin-arm64/json.0:369
+111c: da 1c 00 53 ; src/darwin-arm64/json.0:370
+1120: 3f 03 1a 6b ; src/darwin-arm64/json.0:371
+1124: 01 0d 00 54 ; src/darwin-arm64/json.0:372 @j_vbad
+1128: 08 05 00 b1 ; src/darwin-arm64/json.0:373
+112c: 8c 05 00 b1 ; src/darwin-arm64/json.0:374
+1130: f6 ff ff 17 ; src/darwin-arm64/json.0:375 @j_literal
+; j_number: (vaddr 0x100001134)
+1134: d9 1c 00 53 ; src/darwin-arm64/json.0:384
+1138: 3f b7 00 71 ; src/darwin-arm64/json.0:385
+113c: 81 00 00 54 ; src/darwin-arm64/json.0:386 @j_nwhole
+1140: 8c 05 00 b1 ; src/darwin-arm64/json.0:387
+1144: 99 01 40 38 ; src/darwin-arm64/json.0:388
+1148: 26 1f 40 b3 ; src/darwin-arm64/json.0:389
+; j_nwhole: (vaddr 0x10000114c)
+114c: d9 1c 00 53 ; src/darwin-arm64/json.0:391
+1150: 39 c3 00 71 ; src/darwin-arm64/json.0:392
+1154: 26 1f 40 b3 ; src/darwin-arm64/json.0:393
+1158: d9 1c 00 53 ; src/darwin-arm64/json.0:394
+115c: 3f 27 00 71 ; src/darwin-arm64/json.0:395
+1160: 28 0b 00 54 ; src/darwin-arm64/json.0:396 @j_vbad
+1164: 8c 05 00 b1 ; src/darwin-arm64/json.0:397
+1168: d9 1c 08 53 ; src/darwin-arm64/json.0:398
+116c: 59 01 00 34 ; src/darwin-arm64/json.0:399 @j_nfrac
+; j_ndigits: (vaddr 0x100001170)
+1170: 86 01 40 38 ; src/darwin-arm64/json.0:401
+1174: d9 1c 00 53 ; src/darwin-arm64/json.0:402
+1178: 39 c3 00 71 ; src/darwin-arm64/json.0:403
+117c: 26 1f 40 b3 ; src/darwin-arm64/json.0:404
+1180: d9 1c 00 53 ; src/darwin-arm64/json.0:405
+1184: 3f 27 00 71 ; src/darwin-arm64/json.0:406
+1188: 68 00 00 54 ; src/darwin-arm64/json.0:407 @j_nfrac
+118c: 8c 05 00 b1 ; src/darwin-arm64/json.0:408
+1190: f8 ff ff 17 ; src/darwin-arm64/json.0:409 @j_ndigits
+; j_nfrac: (vaddr 0x100001194)
+1194: 99 01 40 38 ; src/darwin-arm64/json.0:411
+1198: 3f bb 00 71 ; src/darwin-arm64/json.0:412
+119c: 21 02 00 54 ; src/darwin-arm64/json.0:413 @j_nexp
+11a0: 8c 05 00 b1 ; src/darwin-arm64/json.0:414
+11a4: 86 01 40 38 ; src/darwin-arm64/json.0:415
+11a8: d9 1c 00 53 ; src/darwin-arm64/json.0:416
+11ac: 39 c3 00 71 ; src/darwin-arm64/json.0:417
+11b0: 26 1f 40 b3 ; src/darwin-arm64/json.0:418
+11b4: d9 1c 00 53 ; src/darwin-arm64/json.0:419
+11b8: 3f 27 00 71 ; src/darwin-arm64/json.0:420
+11bc: 48 08 00 54 ; src/darwin-arm64/json.0:421 @j_vbad
+; j_nfrdigits: (vaddr 0x1000011c0)
+11c0: 8c 05 00 b1 ; src/darwin-arm64/json.0:423
+11c4: 86 01 40 38 ; src/darwin-arm64/json.0:424
+11c8: d9 1c 00 53 ; src/darwin-arm64/json.0:425
+11cc: 39 c3 00 71 ; src/darwin-arm64/json.0:426
+11d0: 26 1f 40 b3 ; src/darwin-arm64/json.0:427
+11d4: d9 1c 00 53 ; src/darwin-arm64/json.0:428
+11d8: 3f 27 00 71 ; src/darwin-arm64/json.0:429
+11dc: 29 ff ff 54 ; src/darwin-arm64/json.0:430 @j_nfrdigits
+; j_nexp: (vaddr 0x1000011e0)
+11e0: 99 01 40 38 ; src/darwin-arm64/json.0:432
+11e4: 26 1f 40 b3 ; src/darwin-arm64/json.0:433
+11e8: d9 1c 00 53 ; src/darwin-arm64/json.0:434
+11ec: 1a 04 80 52 ; src/darwin-arm64/json.0:435
+11f0: 39 03 1a 2a ; src/darwin-arm64/json.0:436
+11f4: 26 1f 40 b3 ; src/darwin-arm64/json.0:437
+11f8: d9 1c 00 53 ; src/darwin-arm64/json.0:438
+11fc: 3f 97 01 71 ; src/darwin-arm64/json.0:439
+1200: 61 03 00 54 ; src/darwin-arm64/json.0:440 @j_vdone_body
+1204: 8c 05 00 b1 ; src/darwin-arm64/json.0:441
+1208: 99 01 40 38 ; src/darwin-arm64/json.0:442
+120c: 26 1f 40 b3 ; src/darwin-arm64/json.0:443
+1210: d9 1c 00 53 ; src/darwin-arm64/json.0:444
+1214: 3f af 00 71 ; src/darwin-arm64/json.0:445
+1218: 60 00 00 54 ; src/darwin-arm64/json.0:446 @j_exp_sign
+121c: 3f b7 00 71 ; src/darwin-arm64/json.0:447
+1220: 41 00 00 54 ; src/darwin-arm64/json.0:448 @j_exp_start
+; j_exp_sign: (vaddr 0x100001224)
+1224: 8c 05 00 b1 ; src/darwin-arm64/json.0:450
+; j_exp_start: (vaddr 0x100001228)
+1228: 86 01 40 38 ; src/darwin-arm64/json.0:452
+122c: d9 1c 00 53 ; src/darwin-arm64/json.0:453
+1230: 39 c3 00 71 ; src/darwin-arm64/json.0:454
+1234: 26 1f 40 b3 ; src/darwin-arm64/json.0:455
+1238: d9 1c 00 53 ; src/darwin-arm64/json.0:456
+123c: 3f 27 00 71 ; src/darwin-arm64/json.0:457
+1240: 28 04 00 54 ; src/darwin-arm64/json.0:458 @j_vbad
+; j_exdigits: (vaddr 0x100001244)
+1244: 8c 05 00 b1 ; src/darwin-arm64/json.0:460
+1248: 86 01 40 38 ; src/darwin-arm64/json.0:461
+124c: d9 1c 00 53 ; src/darwin-arm64/json.0:462
+1250: 39 c3 00 71 ; src/darwin-arm64/json.0:463
+1254: 26 1f 40 b3 ; src/darwin-arm64/json.0:464
+1258: d9 1c 00 53 ; src/darwin-arm64/json.0:465
+125c: 3f 27 00 71 ; src/darwin-arm64/json.0:466
+1260: 29 ff ff 54 ; src/darwin-arm64/json.0:467 @j_exdigits
+1264: 02 00 00 14 ; src/darwin-arm64/json.0:468 @j_vdone_body
+; j_vdone: (vaddr 0x100001268)
+1268: 1e 8f 1f f8 ; src/darwin-arm64/json.0:470
+; j_vdone_body: (vaddr 0x10000126c)
+126c: 99 01 40 38 ; src/darwin-arm64/json.0:472
+1270: 26 1f 40 b3 ; src/darwin-arm64/json.0:473
+1274: d9 1c 08 53 ; src/darwin-arm64/json.0:474
+1278: 19 02 00 34 ; src/darwin-arm64/json.0:475 @j_vgood
+127c: d9 1c 00 53 ; src/darwin-arm64/json.0:476
+1280: 3f 83 00 71 ; src/darwin-arm64/json.0:477
+1284: a0 01 00 54 ; src/darwin-arm64/json.0:478 @j_vgood
+1288: 3f b3 00 71 ; src/darwin-arm64/json.0:479
+128c: 60 01 00 54 ; src/darwin-arm64/json.0:480 @j_vgood
+1290: 3f 77 01 71 ; src/darwin-arm64/json.0:481
+1294: 20 01 00 54 ; src/darwin-arm64/json.0:482 @j_vgood
+1298: 3f f7 01 71 ; src/darwin-arm64/json.0:483
+129c: e0 00 00 54 ; src/darwin-arm64/json.0:484 @j_vgood
+12a0: 3f 27 00 71 ; src/darwin-arm64/json.0:485
+12a4: a0 00 00 54 ; src/darwin-arm64/json.0:486 @j_vgood
+12a8: 3f 2b 00 71 ; src/darwin-arm64/json.0:487
+12ac: 60 00 00 54 ; src/darwin-arm64/json.0:488 @j_vgood
+12b0: 3f 37 00 71 ; src/darwin-arm64/json.0:489
+12b4: 81 00 00 54 ; src/darwin-arm64/json.0:490 @j_vbad
+; j_vgood: (vaddr 0x1000012b8)
+12b8: e6 03 0c aa ; src/darwin-arm64/json.0:492
+12bc: 1e 87 40 f8 ; src/darwin-arm64/json.0:493
+12c0: c0 03 5f d6 ; src/darwin-arm64/json.0:494
+; j_vbad: (vaddr 0x1000012c4)
+12c4: e6 03 1f 2a ; src/darwin-arm64/json.0:496
+12c8: 1e 87 40 f8 ; src/darwin-arm64/json.0:497
+12cc: c0 03 5f d6 ; src/darwin-arm64/json.0:498
+; j_container: (vaddr 0x1000012d0)
+12d0: ab ff ff 34 ; src/darwin-arm64/json.0:502 @j_vbad
+12d4: 14 8f 1f f8 ; src/darwin-arm64/json.0:503
+12d8: 15 8f 1f f8 ; src/darwin-arm64/json.0:504
+12dc: 74 05 00 51 ; src/darwin-arm64/json.0:505
+12e0: b5 0b 80 52 ; src/darwin-arm64/json.0:506
+12e4: d9 1c 00 53 ; src/darwin-arm64/json.0:507
+12e8: 3f 6f 01 71 ; src/darwin-arm64/json.0:508
+12ec: 40 00 00 54 ; src/darwin-arm64/json.0:509 @j_cont_first
+12f0: b5 0f 80 52 ; src/darwin-arm64/json.0:510
+; j_cont_first: (vaddr 0x1000012f4)
+12f4: 8c 05 00 b1 ; src/darwin-arm64/json.0:512
+12f8: 58 fe ff 97 ; src/darwin-arm64/json.0:513 @skipws
+12fc: 99 01 40 38 ; src/darwin-arm64/json.0:514
+1300: ba 1e 00 53 ; src/darwin-arm64/json.0:515
+1304: 3f 03 1a 6b ; src/darwin-arm64/json.0:516
+1308: 00 04 00 54 ; src/darwin-arm64/json.0:517 @j_cont_close
+; j_cont_entry: (vaddr 0x10000130c)
+130c: b9 1e 00 53 ; src/darwin-arm64/json.0:519
+1310: 3f 77 01 71 ; src/darwin-arm64/json.0:520
+1314: c0 01 00 54 ; src/darwin-arm64/json.0:521 @j_cont_value
+1318: 99 01 40 38 ; src/darwin-arm64/json.0:522
+131c: 3f 8b 00 71 ; src/darwin-arm64/json.0:523
+1320: c1 03 00 54 ; src/darwin-arm64/json.0:524 @j_cont_bad
+1324: 8c 05 00 b1 ; src/darwin-arm64/json.0:525
+; j_cont_key: (vaddr 0x100001328)
+1328: 64 fe ff 97 ; src/darwin-arm64/json.0:527 @j_next
+132c: ff 00 00 71 ; src/darwin-arm64/json.0:528
+1330: 44 03 00 54 ; src/darwin-arm64/json.0:529 @j_cont_bad
+1334: a1 ff ff 54 ; src/darwin-arm64/json.0:530 @j_cont_key
+1338: 48 fe ff 97 ; src/darwin-arm64/json.0:531 @skipws
+133c: 99 01 40 38 ; src/darwin-arm64/json.0:532
+1340: 3f eb 00 71 ; src/darwin-arm64/json.0:533
+1344: a1 02 00 54 ; src/darwin-arm64/json.0:534 @j_cont_bad
+1348: 8c 05 00 b1 ; src/darwin-arm64/json.0:535
+; j_cont_value: (vaddr 0x10000134c)
+134c: eb 03 14 2a ; src/darwin-arm64/json.0:537
+1350: 51 ff ff 97 ; src/darwin-arm64/json.0:538 @j_val
+1354: 26 02 00 b4 ; src/darwin-arm64/json.0:539 @j_cont_bad
+1358: ec 03 06 aa ; src/darwin-arm64/json.0:540
+135c: 3f fe ff 97 ; src/darwin-arm64/json.0:541 @skipws
+1360: 99 01 40 38 ; src/darwin-arm64/json.0:542
+1364: ba 1e 00 53 ; src/darwin-arm64/json.0:543
+1368: 3f 03 1a 6b ; src/darwin-arm64/json.0:544
+136c: e0 00 00 54 ; src/darwin-arm64/json.0:545 @j_cont_close
+1370: 99 01 40 38 ; src/darwin-arm64/json.0:546
+1374: 3f b3 00 71 ; src/darwin-arm64/json.0:547
+1378: 01 01 00 54 ; src/darwin-arm64/json.0:548 @j_cont_bad
+137c: 8c 05 00 b1 ; src/darwin-arm64/json.0:549
+1380: 36 fe ff 97 ; src/darwin-arm64/json.0:550 @skipws
+1384: e2 ff ff 17 ; src/darwin-arm64/json.0:551 @j_cont_entry
+; j_cont_close: (vaddr 0x100001388)
+1388: 8c 05 00 b1 ; src/darwin-arm64/json.0:553
+138c: 15 87 40 f8 ; src/darwin-arm64/json.0:554
+1390: 14 87 40 f8 ; src/darwin-arm64/json.0:555
+1394: b6 ff ff 17 ; src/darwin-arm64/json.0:556 @j_vdone_body
+; j_cont_bad: (vaddr 0x100001398)
+1398: 15 87 40 f8 ; src/darwin-arm64/json.0:558
+139c: 14 87 40 f8 ; src/darwin-arm64/json.0:559
+13a0: e6 03 1f 2a ; src/darwin-arm64/json.0:560
+13a4: 1e 87 40 f8 ; src/darwin-arm64/json.0:561
+13a8: c0 03 5f d6 ; src/darwin-arm64/json.0:562
+; get: (vaddr 0x1000013ac)
+13ac: 1e 8f 1f f8 ; src/darwin-arm64/json.0:566
+; get_body: (vaddr 0x1000013b0)
+13b0: ac f8 ff b4 ; src/darwin-arm64/json.0:568 @j_vbad
+13b4: 8b f8 ff b4 ; src/darwin-arm64/json.0:569 @j_vbad
+13b8: 14 8f 1f f8 ; src/darwin-arm64/json.0:570
+13bc: 15 8f 1f f8 ; src/darwin-arm64/json.0:571
+13c0: f4 03 0b aa ; src/darwin-arm64/json.0:572
+13c4: 25 fe ff 97 ; src/darwin-arm64/json.0:573 @skipws
+13c8: 99 01 40 38 ; src/darwin-arm64/json.0:574
+13cc: 3f ef 01 71 ; src/darwin-arm64/json.0:575
+13d0: 21 03 00 54 ; src/darwin-arm64/json.0:576 @j_get_bad
+13d4: f5 03 0c aa ; src/darwin-arm64/json.0:577
+13d8: 2c ff ff 97 ; src/darwin-arm64/json.0:578 @endval
+13dc: c6 02 00 b4 ; src/darwin-arm64/json.0:579 @j_get_bad
+13e0: ec 03 15 aa ; src/darwin-arm64/json.0:580
+; j_get_next: (vaddr 0x1000013e4)
+13e4: 8c 05 00 b1 ; src/darwin-arm64/json.0:582
+13e8: 1c fe ff 97 ; src/darwin-arm64/json.0:583 @skipws
+13ec: 99 01 40 38 ; src/darwin-arm64/json.0:584
+13f0: 3f 8b 00 71 ; src/darwin-arm64/json.0:585
+13f4: 01 02 00 54 ; src/darwin-arm64/json.0:586 @j_get_bad
+13f8: 8c 05 00 b1 ; src/darwin-arm64/json.0:587
+13fc: eb 03 14 aa ; src/darwin-arm64/json.0:588
+1400: 12 00 00 94 ; src/darwin-arm64/json.0:589 @j_key
+1404: f5 03 06 2a ; src/darwin-arm64/json.0:590
+1408: 14 fe ff 97 ; src/darwin-arm64/json.0:591 @skipws
+140c: 8c 05 00 b1 ; src/darwin-arm64/json.0:592
+1410: 12 fe ff 97 ; src/darwin-arm64/json.0:593 @skipws
+1414: 35 01 00 35 ; src/darwin-arm64/json.0:594 @j_get_ret
+1418: 1c ff ff 97 ; src/darwin-arm64/json.0:595 @endval
+141c: c6 00 00 b4 ; src/darwin-arm64/json.0:596 @j_get_bad
+1420: ec 03 06 aa ; src/darwin-arm64/json.0:597
+1424: 0d fe ff 97 ; src/darwin-arm64/json.0:598 @skipws
+1428: 99 01 40 38 ; src/darwin-arm64/json.0:599
+142c: 3f b3 00 71 ; src/darwin-arm64/json.0:600
+1430: a0 fd ff 54 ; src/darwin-arm64/json.0:601 @j_get_next
+; j_get_bad: (vaddr 0x100001434)
+1434: e6 03 1f 2a ; src/darwin-arm64/json.0:603
+; j_get_ret: (vaddr 0x100001438)
+1438: 15 87 40 f8 ; src/darwin-arm64/json.0:605
+143c: 14 87 40 f8 ; src/darwin-arm64/json.0:606
+1440: 1e 87 40 f8 ; src/darwin-arm64/json.0:607
+1444: c0 03 5f d6 ; src/darwin-arm64/json.0:608
+; j_key: (vaddr 0x100001448)
+1448: 1e 8f 1f f8 ; src/darwin-arm64/json.0:611
+; j_key_body: (vaddr 0x10000144c)
+144c: 33 00 80 52 ; src/darwin-arm64/json.0:613
+; j_key_next: (vaddr 0x100001450)
+1450: 1a fe ff 97 ; src/darwin-arm64/json.0:615 @j_next
+1454: ff 00 00 71 ; src/darwin-arm64/json.0:616
+1458: 04 03 00 54 ; src/darwin-arm64/json.0:617 @j_key_nomatch
+145c: e0 01 00 54 ; src/darwin-arm64/json.0:618 @j_key_end
+1460: 93 ff ff 34 ; src/darwin-arm64/json.0:619 @j_key_next
+; j_key_bytes: (vaddr 0x100001464)
+1464: 79 01 40 38 ; src/darwin-arm64/json.0:621
+1468: 59 01 00 34 ; src/darwin-arm64/json.0:622 @j_key_different
+146c: 79 01 40 38 ; src/darwin-arm64/json.0:623
+1470: da 1c 00 53 ; src/darwin-arm64/json.0:624
+1474: 3f 03 1a 6b ; src/darwin-arm64/json.0:625
+1478: c1 00 00 54 ; src/darwin-arm64/json.0:626 @j_key_different
+147c: 6b 05 00 b1 ; src/darwin-arm64/json.0:627
+1480: c6 7c 08 53 ; src/darwin-arm64/json.0:628
+1484: e7 04 00 71 ; src/darwin-arm64/json.0:629
+1488: e1 fe ff 54 ; src/darwin-arm64/json.0:630 @j_key_bytes
+148c: f1 ff ff 17 ; src/darwin-arm64/json.0:631 @j_key_next
+; j_key_different: (vaddr 0x100001490)
+1490: f3 03 1f 2a ; src/darwin-arm64/json.0:633
+1494: ef ff ff 17 ; src/darwin-arm64/json.0:634 @j_key_next
+; j_key_end: (vaddr 0x100001498)
+1498: 13 01 00 34 ; src/darwin-arm64/json.0:636 @j_key_nomatch
+149c: e6 03 1f 2a ; src/darwin-arm64/json.0:637
+14a0: 79 01 40 38 ; src/darwin-arm64/json.0:638
+14a4: 3f 03 00 71 ; src/darwin-arm64/json.0:639
+14a8: f9 17 9f 1a ; src/darwin-arm64/json.0:640
+14ac: 26 1f 40 b3 ; src/darwin-arm64/json.0:641
+14b0: 1e 87 40 f8 ; src/darwin-arm64/json.0:642
+14b4: c0 03 5f d6 ; src/darwin-arm64/json.0:643
+; j_key_nomatch: (vaddr 0x1000014b8)
+14b8: e6 03 1f 2a ; src/darwin-arm64/json.0:645
+14bc: 1e 87 40 f8 ; src/darwin-arm64/json.0:646
+14c0: c0 03 5f d6 ; src/darwin-arm64/json.0:647
+; item: (vaddr 0x1000014c4)
+14c4: 1e 8f 1f f8 ; src/darwin-arm64/json.0:650
+; item_body: (vaddr 0x1000014c8)
+14c8: ec ef ff b4 ; src/darwin-arm64/json.0:652 @j_vbad
+14cc: 7f 01 00 71 ; src/darwin-arm64/json.0:653
+14d0: a4 ef ff 54 ; src/darwin-arm64/json.0:654 @j_vbad
+14d4: 14 8f 1f f8 ; src/darwin-arm64/json.0:655
+14d8: 15 8f 1f f8 ; src/darwin-arm64/json.0:656
+14dc: f4 03 0b 2a ; src/darwin-arm64/json.0:657
+14e0: de fd ff 97 ; src/darwin-arm64/json.0:658 @skipws
+14e4: 99 01 40 38 ; src/darwin-arm64/json.0:659
+14e8: 3f 6f 01 71 ; src/darwin-arm64/json.0:660
+14ec: 61 02 00 54 ; src/darwin-arm64/json.0:661 @j_item_bad
+14f0: f5 03 0c aa ; src/darwin-arm64/json.0:662
+14f4: e5 fe ff 97 ; src/darwin-arm64/json.0:663 @endval
+14f8: 06 02 00 b4 ; src/darwin-arm64/json.0:664 @j_item_bad
+14fc: ec 03 15 aa ; src/darwin-arm64/json.0:665
+; j_item_next: (vaddr 0x100001500)
+1500: 8c 05 00 b1 ; src/darwin-arm64/json.0:667
+1504: d5 fd ff 97 ; src/darwin-arm64/json.0:668 @skipws
+1508: 99 01 40 38 ; src/darwin-arm64/json.0:669
+150c: 3f 77 01 71 ; src/darwin-arm64/json.0:670
+1510: 40 01 00 54 ; src/darwin-arm64/json.0:671 @j_item_bad
+1514: 54 01 00 34 ; src/darwin-arm64/json.0:672 @j_item_ret
+1518: 94 06 00 71 ; src/darwin-arm64/json.0:673
+151c: db fe ff 97 ; src/darwin-arm64/json.0:674 @endval
+1520: c6 00 00 b4 ; src/darwin-arm64/json.0:675 @j_item_bad
+1524: ec 03 06 aa ; src/darwin-arm64/json.0:676
+1528: cc fd ff 97 ; src/darwin-arm64/json.0:677 @skipws
+152c: 99 01 40 38 ; src/darwin-arm64/json.0:678
+1530: 3f b3 00 71 ; src/darwin-arm64/json.0:679
+1534: 60 fe ff 54 ; src/darwin-arm64/json.0:680 @j_item_next
+; j_item_bad: (vaddr 0x100001538)
+1538: e6 03 1f 2a ; src/darwin-arm64/json.0:682
+; j_item_ret: (vaddr 0x10000153c)
+153c: 15 87 40 f8 ; src/darwin-arm64/json.0:684
+1540: 14 87 40 f8 ; src/darwin-arm64/json.0:685
+1544: 1e 87 40 f8 ; src/darwin-arm64/json.0:686
+1548: c0 03 5f d6 ; src/darwin-arm64/json.0:687
+; quote: (vaddr 0x10000154c)
+154c: 1e 8f 1f f8 ; src/darwin-arm64/json.0:691
+; quote_body: (vaddr 0x100001550)
+1550: 14 8f 1f f8 ; src/darwin-arm64/json.0:693
+1554: 15 8f 1f f8 ; src/darwin-arm64/json.0:694
+1558: 16 8f 1f f8 ; src/darwin-arm64/json.0:695
+155c: f4 03 0c aa ; src/darwin-arm64/json.0:696
+1560: 4c 04 80 52 ; src/darwin-arm64/json.0:697
+1564: d6 fc ff 97 ; src/darwin-arm64/json.0:698 @putc
+1568: 34 08 00 b4 ; src/darwin-arm64/json.0:699 @j_quote_end
+; j_quote_loop: (vaddr 0x10000156c)
+156c: 86 02 40 38 ; src/darwin-arm64/json.0:701
+1570: d9 1c 08 53 ; src/darwin-arm64/json.0:702
+1574: d9 07 00 34 ; src/darwin-arm64/json.0:703 @j_quote_end
+1578: 94 06 00 b1 ; src/darwin-arm64/json.0:704
+157c: d9 1c 00 53 ; src/darwin-arm64/json.0:705
+1580: 3f 83 00 71 ; src/darwin-arm64/json.0:706
+1584: 63 04 00 54 ; src/darwin-arm64/json.0:707 @j_quote_control
+1588: 3f 8b 00 71 ; src/darwin-arm64/json.0:708
+158c: 20 01 00 54 ; src/darwin-arm64/json.0:709 @j_quote_slash
+1590: 3f 73 01 71 ; src/darwin-arm64/json.0:710
+1594: e0 00 00 54 ; src/darwin-arm64/json.0:711 @j_quote_slash
+1598: d9 1c 08 53 ; src/darwin-arm64/json.0:712
+159c: 3f 03 00 71 ; src/darwin-arm64/json.0:713
+15a0: 44 01 00 54 ; src/darwin-arm64/json.0:714 @j_quote_utf
+15a4: ec 03 06 2a ; src/darwin-arm64/json.0:715
+15a8: c5 fc ff 97 ; src/darwin-arm64/json.0:716 @putc
+15ac: f0 ff ff 17 ; src/darwin-arm64/json.0:717 @j_quote_loop
+; j_quote_slash: (vaddr 0x1000015b0)
+15b0: f5 03 06 2a ; src/darwin-arm64/json.0:719
+15b4: 8c 0b 80 52 ; src/darwin-arm64/json.0:720
+15b8: c1 fc ff 97 ; src/darwin-arm64/json.0:721 @putc
+15bc: ec 03 15 2a ; src/darwin-arm64/json.0:722
+15c0: bf fc ff 97 ; src/darwin-arm64/json.0:723 @putc
+15c4: ea ff ff 17 ; src/darwin-arm64/json.0:724 @j_quote_loop
+; j_quote_utf: (vaddr 0x1000015c8)
+15c8: ec 03 14 aa ; src/darwin-arm64/json.0:726
+15cc: 4c fe ff 97 ; src/darwin-arm64/json.0:727 @j_utf8
+15d0: ff 00 00 71 ; src/darwin-arm64/json.0:728
+15d4: 64 00 00 54 ; src/darwin-arm64/json.0:729 @j_quote_replacement
+15d8: f4 03 0c aa ; src/darwin-arm64/json.0:730
+15dc: 04 00 00 14 ; src/darwin-arm64/json.0:731 @j_quote_utf_emit
+; j_quote_replacement: (vaddr 0x1000015e0)
+15e0: e6 fd 97 52 ; src/darwin-arm64/json.0:733
+15e4: a6 17 a0 72 ; src/darwin-arm64/json.0:734
+15e8: 67 00 80 52 ; src/darwin-arm64/json.0:735
+; j_quote_utf_emit: (vaddr 0x1000015ec)
+15ec: f5 03 06 2a ; src/darwin-arm64/json.0:737
+15f0: f6 03 07 2a ; src/darwin-arm64/json.0:738
+; j_quote_utf_byte: (vaddr 0x1000015f4)
+15f4: b9 1e 00 53 ; src/darwin-arm64/json.0:740
+15f8: ec 03 19 2a ; src/darwin-arm64/json.0:741
+15fc: b0 fc ff 97 ; src/darwin-arm64/json.0:742 @putc
+1600: b5 7e 08 53 ; src/darwin-arm64/json.0:743
+1604: d6 06 00 71 ; src/darwin-arm64/json.0:744
+1608: 61 ff ff 54 ; src/darwin-arm64/json.0:745 @j_quote_utf_byte
+160c: d8 ff ff 17 ; src/darwin-arm64/json.0:746 @j_quote_loop
+; j_quote_control: (vaddr 0x100001610)
+1610: f5 03 06 2a ; src/darwin-arm64/json.0:748
+1614: 8c 0b 80 52 ; src/darwin-arm64/json.0:749
+1618: a9 fc ff 97 ; src/darwin-arm64/json.0:750 @putc
+161c: ac 0e 80 52 ; src/darwin-arm64/json.0:751
+1620: a7 fc ff 97 ; src/darwin-arm64/json.0:752 @putc
+1624: 0c 06 80 52 ; src/darwin-arm64/json.0:753
+1628: a5 fc ff 97 ; src/darwin-arm64/json.0:754 @putc
+162c: 0c 06 80 52 ; src/darwin-arm64/json.0:755
+1630: a3 fc ff 97 ; src/darwin-arm64/json.0:756 @putc
+1634: ec 03 15 2a ; src/darwin-arm64/json.0:757
+1638: 8c 7d 04 53 ; src/darwin-arm64/json.0:758
+163c: 06 00 00 94 ; src/darwin-arm64/json.0:759 @j_quote_hex
+1640: ec 03 15 2a ; src/darwin-arm64/json.0:760
+1644: fa 01 80 52 ; src/darwin-arm64/json.0:761
+1648: 8c 01 1a 0a ; src/darwin-arm64/json.0:762
+164c: 02 00 00 94 ; src/darwin-arm64/json.0:763 @j_quote_hex
+1650: c7 ff ff 17 ; src/darwin-arm64/json.0:764 @j_quote_loop
+; j_quote_hex: (vaddr 0x100001654)
+1654: 1e 8f 1f f8 ; src/darwin-arm64/json.0:766
+; j_quote_hex_body: (vaddr 0x100001658)
+1658: 9f 25 00 71 ; src/darwin-arm64/json.0:768
+165c: 49 00 00 54 ; src/darwin-arm64/json.0:769 @j_quote_digit
+1660: 8c 9d 00 31 ; src/darwin-arm64/json.0:770
+; j_quote_digit: (vaddr 0x100001664)
+1664: 8c c1 00 31 ; src/darwin-arm64/json.0:772
+1668: 96 fc ff 17 ; src/darwin-arm64/json.0:773 @putc_body
+; j_quote_end: (vaddr 0x10000166c)
+166c: 4c 04 80 52 ; src/darwin-arm64/json.0:775
+1670: 93 fc ff 97 ; src/darwin-arm64/json.0:776 @putc
+1674: 16 87 40 f8 ; src/darwin-arm64/json.0:777
+1678: 15 87 40 f8 ; src/darwin-arm64/json.0:778
+167c: 14 87 40 f8 ; src/darwin-arm64/json.0:779
+1680: 1e 87 40 f8 ; src/darwin-arm64/json.0:780
+1684: c0 03 5f d6 ; src/darwin-arm64/json.0:781
+; tools: (vaddr 0x100001688)
+1688: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:4
+; tools_body: (vaddr 0x10000168c)
+168c: 09 8f 1f f8 ; src/darwin-arm64/tools.0:6
+1690: 0a 8f 1f f8 ; src/darwin-arm64/tools.0:7
+1694: 14 8f 1f f8 ; src/darwin-arm64/tools.0:8
+1698: 15 8f 1f f8 ; src/darwin-arm64/tools.0:9
+169c: 16 8f 1f f8 ; src/darwin-arm64/tools.0:10
+16a0: 17 8f 1f f8 ; src/darwin-arm64/tools.0:11
+16a4: e9 03 0c aa ; src/darwin-arm64/tools.0:12
+16a8: ea 03 0b aa ; src/darwin-arm64/tools.0:13
+16ac: ab 22 01 10 ; src/darwin-arm64/tools.0:14 @tl_name_read
+16b0: 3c fc ff 97 ; src/darwin-arm64/tools.0:15 @eq
+16b4: e6 04 00 35 ; src/darwin-arm64/tools.0:16 @tl_read
+16b8: ec 03 09 aa ; src/darwin-arm64/tools.0:17
+16bc: 4b 22 01 30 ; src/darwin-arm64/tools.0:18 @tl_name_write
+16c0: 38 fc ff 97 ; src/darwin-arm64/tools.0:19 @eq
+16c4: 86 0f 00 35 ; src/darwin-arm64/tools.0:20 @tl_write
+16c8: ec 03 09 aa ; src/darwin-arm64/tools.0:21
+16cc: eb 21 01 70 ; src/darwin-arm64/tools.0:22 @tl_name_edit
+16d0: 34 fc ff 97 ; src/darwin-arm64/tools.0:23 @eq
+16d4: 66 12 00 35 ; src/darwin-arm64/tools.0:24 @tl_edit
+16d8: ec 03 09 aa ; src/darwin-arm64/tools.0:25
+16dc: ab 21 01 10 ; src/darwin-arm64/tools.0:26 @tl_name_bash
+16e0: 30 fc ff 97 ; src/darwin-arm64/tools.0:27 @eq
+16e4: 66 00 00 35 ; src/darwin-arm64/tools.0:28 @tl_bash
+16e8: 26 24 01 30 ; src/darwin-arm64/tools.0:29 @tl_err_tool
+16ec: 2c 01 00 14 ; src/darwin-arm64/tools.0:30 @tl_return
+; tl_bash: (vaddr 0x1000016f0)
+16f0: ec 03 0a aa ; src/darwin-arm64/tools.0:33
+16f4: 8b 22 01 30 ; src/darwin-arm64/tools.0:34 @tl_key_command
+16f8: 2d ff ff 97 ; src/darwin-arm64/tools.0:35 @get
+16fc: a6 23 00 b4 ; src/darwin-arm64/tools.0:36 @tl_bad_args
+1700: ec 03 06 aa ; src/darwin-arm64/tools.0:37
+1704: ab 30 00 b0 ; src/darwin-arm64/tools.0:38 @tl_content
+1708: 6b d5 02 91 ; src/darwin-arm64/tools.0:39 @tl_content
+170c: 08 02 a0 52 ; src/darwin-arm64/tools.0:40
+1710: 39 fe ff 97 ; src/darwin-arm64/tools.0:41 @decode
+1714: e6 22 00 b4 ; src/darwin-arm64/tools.0:42 @tl_bad_args
+1718: ec 03 0a aa ; src/darwin-arm64/tools.0:43
+171c: 8b 21 01 30 ; src/darwin-arm64/tools.0:44 @tl_key_timeout
+1720: 23 ff ff 97 ; src/darwin-arm64/tools.0:45 @get
+1724: eb 03 1f 2a ; src/darwin-arm64/tools.0:46
+1728: 86 00 00 b4 ; src/darwin-arm64/tools.0:47 @tl_bash_run
+172c: ec 03 06 aa ; src/darwin-arm64/tools.0:48
+1730: 2c fc ff 97 ; src/darwin-arm64/tools.0:49 @atoi
+1734: eb 03 06 2a ; src/darwin-arm64/tools.0:50
+; tl_bash_run: (vaddr 0x100001738)
+1738: ac 30 00 b0 ; src/darwin-arm64/tools.0:52 @tl_content
+173c: 8c d5 02 91 ; src/darwin-arm64/tools.0:53 @tl_content
+1740: 37 04 00 94 ; src/darwin-arm64/tools.0:54 @shell
+1744: c6 22 00 b5 ; src/darwin-arm64/tools.0:55 @tl_return
+1748: 66 2b 01 50 ; src/darwin-arm64/tools.0:56 @tl_err_shell
+174c: 14 01 00 14 ; src/darwin-arm64/tools.0:57 @tl_return
+; tl_read: (vaddr 0x100001750)
+1750: 1b 01 00 94 ; src/darwin-arm64/tools.0:60 @tl_parse_path
+1754: e6 20 00 34 ; src/darwin-arm64/tools.0:61 @tl_bad_args
+1758: f5 03 1f 2a ; src/darwin-arm64/tools.0:62
+175c: ec 03 0a aa ; src/darwin-arm64/tools.0:63
+1760: cb 1d 01 50 ; src/darwin-arm64/tools.0:64 @tl_key_offset
+1764: 12 ff ff 97 ; src/darwin-arm64/tools.0:65 @get
+1768: a6 00 00 b4 ; src/darwin-arm64/tools.0:66 @tl_read_limit
+176c: ec 03 06 aa ; src/darwin-arm64/tools.0:67
+1770: 1c fc ff 97 ; src/darwin-arm64/tools.0:68 @atoi
+1774: 46 00 00 34 ; src/darwin-arm64/tools.0:69 @tl_read_limit
+1778: d5 04 00 51 ; src/darwin-arm64/tools.0:70
+; tl_read_limit: (vaddr 0x10000177c)
+177c: 16 00 80 12 ; src/darwin-arm64/tools.0:72
+1780: ec 03 0a aa ; src/darwin-arm64/tools.0:73
+1784: eb 1c 01 30 ; src/darwin-arm64/tools.0:74 @tl_key_limit
+1788: 09 ff ff 97 ; src/darwin-arm64/tools.0:75 @get
+178c: a6 00 00 b4 ; src/darwin-arm64/tools.0:76 @tl_read_open
+1790: ec 03 06 aa ; src/darwin-arm64/tools.0:77
+1794: 13 fc ff 97 ; src/darwin-arm64/tools.0:78 @atoi
+1798: 46 00 00 34 ; src/darwin-arm64/tools.0:79 @tl_read_open
+179c: f6 03 06 2a ; src/darwin-arm64/tools.0:80
+; tl_read_open: (vaddr 0x1000017a0)
+17a0: eb 03 1f 2a ; src/darwin-arm64/tools.0:82
+17a4: e8 03 1f 2a ; src/darwin-arm64/tools.0:83
+17a8: 18 01 00 94 ; src/darwin-arm64/tools.0:84 @tl_open
+17ac: df 00 00 f1 ; src/darwin-arm64/tools.0:85
+17b0: 44 1e 00 54 ; src/darwin-arm64/tools.0:86 @tl_open_error
+17b4: f4 03 06 2a ; src/darwin-arm64/tools.0:87
+17b8: f7 03 1f 2a ; src/darwin-arm64/tools.0:88
+17bc: aa 38 00 b0 ; src/darwin-arm64/tools.0:89 @tl_result
+17c0: 4a d5 02 91 ; src/darwin-arm64/tools.0:90 @tl_result
+; tl_read_block: (vaddr 0x1000017c4)
+17c4: e6 03 1f 2a ; src/darwin-arm64/tools.0:93
+17c8: ec 03 14 2a ; src/darwin-arm64/tools.0:94
+17cc: ab 30 00 b0 ; src/darwin-arm64/tools.0:95 @tl_block
+17d0: 6b d5 02 91 ; src/darwin-arm64/tools.0:96 @tl_block
+17d4: 08 00 84 52 ; src/darwin-arm64/tools.0:97
+17d8: e0 03 0c aa ; src/darwin-arm64/tools.0:98
+17dc: e1 03 0b aa ; src/darwin-arm64/tools.0:99
+17e0: e2 03 08 aa ; src/darwin-arm64/tools.0:100
+17e4: 70 00 80 d2 ; src/darwin-arm64/tools.0:101
+17e8: 01 10 00 d4 ; src/darwin-arm64/tools.0:102
+17ec: 06 34 80 da ; src/darwin-arm64/tools.0:103
+17f0: df 10 00 31 ; src/darwin-arm64/tools.0:104
+17f4: 80 fe ff 54 ; src/darwin-arm64/tools.0:105 @tl_read_block
+17f8: df 00 00 f1 ; src/darwin-arm64/tools.0:106
+17fc: 24 1c 00 54 ; src/darwin-arm64/tools.0:107 @tl_read_error_close
+1800: e0 04 00 54 ; src/darwin-arm64/tools.0:108 @tl_read_finish
+1804: 6d 01 06 8b ; src/darwin-arm64/tools.0:109
+1808: ae 38 00 b0 ; src/darwin-arm64/tools.0:110 @tl_result
+180c: ce d5 02 91 ; src/darwin-arm64/tools.0:111 @tl_result
+1810: 1c 00 99 d2 ; src/darwin-arm64/tools.0:112
+1814: ce 01 1c ab ; src/darwin-arm64/tools.0:113
+; tl_read_byte: (vaddr 0x100001818)
+1818: 7f 01 0d eb ; src/darwin-arm64/tools.0:115
+181c: 42 fd ff 54 ; src/darwin-arm64/tools.0:116 @tl_read_block
+1820: 79 01 40 38 ; src/darwin-arm64/tools.0:117
+1824: 26 1f 40 b3 ; src/darwin-arm64/tools.0:118
+1828: 6b 05 00 b1 ; src/darwin-arm64/tools.0:119
+182c: d5 00 00 34 ; src/darwin-arm64/tools.0:120 @tl_read_keep
+1830: d9 1c 00 53 ; src/darwin-arm64/tools.0:121
+1834: 3f 2b 00 71 ; src/darwin-arm64/tools.0:122
+1838: 01 ff ff 54 ; src/darwin-arm64/tools.0:123 @tl_read_byte
+183c: b5 06 00 71 ; src/darwin-arm64/tools.0:124
+1840: f6 ff ff 17 ; src/darwin-arm64/tools.0:125 @tl_read_byte
+; tl_read_keep: (vaddr 0x100001844)
+1844: 5f 01 0e eb ; src/darwin-arm64/tools.0:127
+1848: 02 02 00 54 ; src/darwin-arm64/tools.0:128 @tl_read_trunc
+184c: ff 42 1f 71 ; src/darwin-arm64/tools.0:129
+1850: c2 01 00 54 ; src/darwin-arm64/tools.0:130 @tl_read_trunc
+1854: d9 1c 08 53 ; src/darwin-arm64/tools.0:131
+1858: 79 00 00 35 ; src/darwin-arm64/tools.0:132 @tl_store_byte
+185c: f9 07 80 52 ; src/darwin-arm64/tools.0:133
+1860: 26 1f 40 b3 ; src/darwin-arm64/tools.0:134
+; tl_store_byte: (vaddr 0x100001864)
+1864: 46 01 00 38 ; src/darwin-arm64/tools.0:136
+1868: 4a 05 00 b1 ; src/darwin-arm64/tools.0:137
+186c: d9 1c 00 53 ; src/darwin-arm64/tools.0:138
+1870: 3f 2b 00 71 ; src/darwin-arm64/tools.0:139
+1874: 21 fd ff 54 ; src/darwin-arm64/tools.0:140 @tl_read_byte
+1878: f7 06 00 31 ; src/darwin-arm64/tools.0:141
+187c: d6 06 00 71 ; src/darwin-arm64/tools.0:142
+1880: c1 fc ff 54 ; src/darwin-arm64/tools.0:143 @tl_read_byte
+1884: 06 00 00 14 ; src/darwin-arm64/tools.0:144 @tl_read_finish
+; tl_read_trunc: (vaddr 0x100001888)
+1888: ec 03 0a aa ; src/darwin-arm64/tools.0:146
+188c: 4b 16 01 30 ; src/darwin-arm64/tools.0:147 @tl_trunc
+1890: a8 02 80 52 ; src/darwin-arm64/tools.0:148
+1894: cb fb ff 97 ; src/darwin-arm64/tools.0:149 @copy
+1898: ca 04 00 d1 ; src/darwin-arm64/tools.0:150
+; tl_read_finish: (vaddr 0x10000189c)
+189c: 5f 01 00 38 ; src/darwin-arm64/tools.0:152
+18a0: ec 03 14 2a ; src/darwin-arm64/tools.0:153
+18a4: e6 00 00 94 ; src/darwin-arm64/tools.0:154 @tl_close
+18a8: a6 38 00 b0 ; src/darwin-arm64/tools.0:155 @tl_result
+18ac: c6 d4 02 91 ; src/darwin-arm64/tools.0:156 @tl_result
+18b0: bb 00 00 14 ; src/darwin-arm64/tools.0:157 @tl_return
+; tl_write: (vaddr 0x1000018b4)
+18b4: c2 00 00 94 ; src/darwin-arm64/tools.0:160 @tl_parse_path
+18b8: c6 15 00 34 ; src/darwin-arm64/tools.0:161 @tl_bad_args
+18bc: ec 03 0a aa ; src/darwin-arm64/tools.0:162
+18c0: 2b 13 01 70 ; src/darwin-arm64/tools.0:163 @tl_key_content
+18c4: ba fe ff 97 ; src/darwin-arm64/tools.0:164 @get
+18c8: 46 15 00 b4 ; src/darwin-arm64/tools.0:165 @tl_bad_args
+18cc: ec 03 06 aa ; src/darwin-arm64/tools.0:166
+18d0: ab 30 00 b0 ; src/darwin-arm64/tools.0:167 @tl_content
+18d4: 6b d5 02 91 ; src/darwin-arm64/tools.0:168 @tl_content
+18d8: 08 02 a0 52 ; src/darwin-arm64/tools.0:169
+18dc: c6 fd ff 97 ; src/darwin-arm64/tools.0:170 @decode
+18e0: 86 14 00 b4 ; src/darwin-arm64/tools.0:171 @tl_bad_args
+18e4: ec 03 06 aa ; src/darwin-arm64/tools.0:172
+18e8: a8 fb ff 97 ; src/darwin-arm64/tools.0:173 @strlen
+18ec: f5 03 06 aa ; src/darwin-arm64/tools.0:174
+18f0: de 00 00 94 ; src/darwin-arm64/tools.0:175 @tl_open_write
+18f4: df 00 00 f1 ; src/darwin-arm64/tools.0:176
+18f8: 04 14 00 54 ; src/darwin-arm64/tools.0:177 @tl_open_error
+18fc: f4 03 06 2a ; src/darwin-arm64/tools.0:178
+1900: ec 03 06 2a ; src/darwin-arm64/tools.0:179
+1904: ab 30 00 b0 ; src/darwin-arm64/tools.0:180 @tl_content
+1908: 6b d5 02 91 ; src/darwin-arm64/tools.0:181 @tl_content
+190c: e8 03 15 aa ; src/darwin-arm64/tools.0:182
+1910: fa 00 00 94 ; src/darwin-arm64/tools.0:183 @tl_write_all
+1914: df 00 00 71 ; src/darwin-arm64/tools.0:184
+1918: c4 13 00 54 ; src/darwin-arm64/tools.0:185 @tl_write_error_close
+191c: 89 00 00 14 ; src/darwin-arm64/tools.0:186 @tl_write_finish
+; tl_edit: (vaddr 0x100001920)
+1920: a7 00 00 94 ; src/darwin-arm64/tools.0:189 @tl_parse_path
+1924: 66 12 00 34 ; src/darwin-arm64/tools.0:190 @tl_bad_args
+1928: e9 03 0a aa ; src/darwin-arm64/tools.0:191
+192c: ec 03 0a aa ; src/darwin-arm64/tools.0:192
+1930: eb 0f 01 70 ; src/darwin-arm64/tools.0:193 @tl_key_edits
+1934: 9e fe ff 97 ; src/darwin-arm64/tools.0:194 @get
+1938: 26 03 00 b4 ; src/darwin-arm64/tools.0:195 @tl_edit_fields
+193c: d9 00 40 38 ; src/darwin-arm64/tools.0:196
+1940: 3f 6f 01 71 ; src/darwin-arm64/tools.0:197
+1944: a1 10 00 54 ; src/darwin-arm64/tools.0:198 @tl_bad_edit
+1948: f5 03 06 aa ; src/darwin-arm64/tools.0:199
+194c: ec 03 0a aa ; src/darwin-arm64/tools.0:200
+1950: 2b 0f 01 30 ; src/darwin-arm64/tools.0:201 @tl_key_old
+1954: 96 fe ff 97 ; src/darwin-arm64/tools.0:202 @get
+1958: 06 10 00 b5 ; src/darwin-arm64/tools.0:203 @tl_bad_edit
+195c: ec 03 0a aa ; src/darwin-arm64/tools.0:204
+1960: eb 0e 01 30 ; src/darwin-arm64/tools.0:205 @tl_key_new
+1964: 92 fe ff 97 ; src/darwin-arm64/tools.0:206 @get
+1968: 86 0f 00 b5 ; src/darwin-arm64/tools.0:207 @tl_bad_edit
+196c: ec 03 15 aa ; src/darwin-arm64/tools.0:208
+1970: eb 03 1f 2a ; src/darwin-arm64/tools.0:209
+1974: d4 fe ff 97 ; src/darwin-arm64/tools.0:210 @item
+1978: 06 0f 00 b4 ; src/darwin-arm64/tools.0:211 @tl_bad_edit
+197c: d9 00 40 38 ; src/darwin-arm64/tools.0:212
+1980: 3f ef 01 71 ; src/darwin-arm64/tools.0:213
+1984: a1 0e 00 54 ; src/darwin-arm64/tools.0:214 @tl_bad_edit
+1988: e9 03 06 aa ; src/darwin-arm64/tools.0:215
+198c: ec 03 15 aa ; src/darwin-arm64/tools.0:216
+1990: 2b 00 80 52 ; src/darwin-arm64/tools.0:217
+1994: cc fe ff 97 ; src/darwin-arm64/tools.0:218 @item
+1998: 06 0e 00 b5 ; src/darwin-arm64/tools.0:219 @tl_bad_edit
+; tl_edit_fields: (vaddr 0x10000199c)
+199c: ec 03 09 aa ; src/darwin-arm64/tools.0:221
+19a0: ab 0c 01 30 ; src/darwin-arm64/tools.0:222 @tl_key_old
+19a4: 82 fe ff 97 ; src/darwin-arm64/tools.0:223 @get
+19a8: 86 0d 00 b4 ; src/darwin-arm64/tools.0:224 @tl_bad_edit
+19ac: ec 03 06 aa ; src/darwin-arm64/tools.0:225
+19b0: ab 38 00 b0 ; src/darwin-arm64/tools.0:226 @tl_old
+19b4: 6b d5 02 91 ; src/darwin-arm64/tools.0:227 @tl_old
+19b8: 08 02 a0 52 ; src/darwin-arm64/tools.0:228
+19bc: 8e fd ff 97 ; src/darwin-arm64/tools.0:229 @decode
+19c0: c6 0c 00 b4 ; src/darwin-arm64/tools.0:230 @tl_bad_edit
+19c4: d9 00 40 38 ; src/darwin-arm64/tools.0:231
+19c8: 99 0c 00 34 ; src/darwin-arm64/tools.0:232 @tl_bad_edit
+19cc: ec 03 06 aa ; src/darwin-arm64/tools.0:233
+19d0: 6e fb ff 97 ; src/darwin-arm64/tools.0:234 @strlen
+19d4: ea 03 06 aa ; src/darwin-arm64/tools.0:235
+19d8: ec 03 09 aa ; src/darwin-arm64/tools.0:236
+19dc: 0b 0b 01 30 ; src/darwin-arm64/tools.0:237 @tl_key_new
+19e0: 73 fe ff 97 ; src/darwin-arm64/tools.0:238 @get
+19e4: a6 0b 00 b4 ; src/darwin-arm64/tools.0:239 @tl_bad_edit
+19e8: ec 03 06 aa ; src/darwin-arm64/tools.0:240
+19ec: ab 30 00 b0 ; src/darwin-arm64/tools.0:241 @tl_content
+19f0: 6b d5 02 91 ; src/darwin-arm64/tools.0:242 @tl_content
+19f4: 08 02 a0 52 ; src/darwin-arm64/tools.0:243
+19f8: 7f fd ff 97 ; src/darwin-arm64/tools.0:244 @decode
+19fc: e6 0a 00 b4 ; src/darwin-arm64/tools.0:245 @tl_bad_edit
+1a00: ec 03 06 aa ; src/darwin-arm64/tools.0:246
+1a04: 61 fb ff 97 ; src/darwin-arm64/tools.0:247 @strlen
+1a08: f6 03 06 aa ; src/darwin-arm64/tools.0:248
+1a0c: eb 03 1f 2a ; src/darwin-arm64/tools.0:249
+1a10: e8 03 1f 2a ; src/darwin-arm64/tools.0:250
+1a14: 7d 00 00 94 ; src/darwin-arm64/tools.0:251 @tl_open
+1a18: df 00 00 f1 ; src/darwin-arm64/tools.0:252
+1a1c: e4 0a 00 54 ; src/darwin-arm64/tools.0:253 @tl_open_error
+1a20: f4 03 06 2a ; src/darwin-arm64/tools.0:254
+1a24: f5 03 1f 2a ; src/darwin-arm64/tools.0:255
+; tl_edit_load: (vaddr 0x100001a28)
+1a28: e6 03 1f 2a ; src/darwin-arm64/tools.0:258
+1a2c: ec 03 14 2a ; src/darwin-arm64/tools.0:259
+1a30: ab 60 00 d0 ; src/darwin-arm64/tools.0:260 @tl_file
+1a34: 6b f5 02 91 ; src/darwin-arm64/tools.0:261 @tl_file
+1a38: 6b 01 15 ab ; src/darwin-arm64/tools.0:262
+1a3c: 28 00 80 52 ; src/darwin-arm64/tools.0:263
+1a40: 08 02 a0 72 ; src/darwin-arm64/tools.0:264
+1a44: 08 01 15 eb ; src/darwin-arm64/tools.0:265
+1a48: e0 03 0c aa ; src/darwin-arm64/tools.0:266
+1a4c: e1 03 0b aa ; src/darwin-arm64/tools.0:267
+1a50: e2 03 08 aa ; src/darwin-arm64/tools.0:268
+1a54: 70 00 80 d2 ; src/darwin-arm64/tools.0:269
+1a58: 01 10 00 d4 ; src/darwin-arm64/tools.0:270
+1a5c: 06 34 80 da ; src/darwin-arm64/tools.0:271
+1a60: df 10 00 31 ; src/darwin-arm64/tools.0:272
+1a64: 20 fe ff 54 ; src/darwin-arm64/tools.0:273 @tl_edit_load
+1a68: df 00 00 f1 ; src/darwin-arm64/tools.0:274
+1a6c: a4 08 00 54 ; src/darwin-arm64/tools.0:275 @tl_read_error_close
+1a70: 00 01 00 54 ; src/darwin-arm64/tools.0:276 @tl_edit_loaded
+1a74: b5 02 06 ab ; src/darwin-arm64/tools.0:277
+1a78: bf 02 44 f1 ; src/darwin-arm64/tools.0:278
+1a7c: 69 fd ff 54 ; src/darwin-arm64/tools.0:279 @tl_edit_load
+1a80: ec 03 14 2a ; src/darwin-arm64/tools.0:280
+1a84: 6e 00 00 94 ; src/darwin-arm64/tools.0:281 @tl_close
+1a88: 26 10 01 30 ; src/darwin-arm64/tools.0:282 @tl_err_size
+1a8c: 44 00 00 14 ; src/darwin-arm64/tools.0:283 @tl_return
+; tl_edit_loaded: (vaddr 0x100001a90)
+1a90: ec 03 14 2a ; src/darwin-arm64/tools.0:285
+1a94: 6a 00 00 94 ; src/darwin-arm64/tools.0:286 @tl_close
+1a98: ac 60 00 d0 ; src/darwin-arm64/tools.0:287 @tl_file
+1a9c: 8c f5 02 91 ; src/darwin-arm64/tools.0:288 @tl_file
+1aa0: eb 03 15 aa ; src/darwin-arm64/tools.0:289
+1aa4: a8 38 00 b0 ; src/darwin-arm64/tools.0:290 @tl_old
+1aa8: 08 d5 02 91 ; src/darwin-arm64/tools.0:291 @tl_old
+1aac: e7 03 0a 2a ; src/darwin-arm64/tools.0:292
+1ab0: a8 00 00 94 ; src/darwin-arm64/tools.0:293 @tl_find
+1ab4: 66 05 00 b4 ; src/darwin-arm64/tools.0:294 @tl_edit_missing
+1ab8: df 04 00 b1 ; src/darwin-arm64/tools.0:295
+1abc: 60 05 00 54 ; src/darwin-arm64/tools.0:296 @tl_edit_multiple
+1ac0: f7 03 06 aa ; src/darwin-arm64/tools.0:297
+1ac4: a7 60 00 d0 ; src/darwin-arm64/tools.0:298 @tl_file
+1ac8: e7 f4 02 91 ; src/darwin-arm64/tools.0:299 @tl_file
+1acc: f7 02 07 eb ; src/darwin-arm64/tools.0:300
+1ad0: e9 03 15 aa ; src/darwin-arm64/tools.0:301
+1ad4: 29 01 17 eb ; src/darwin-arm64/tools.0:302
+1ad8: 29 01 0a eb ; src/darwin-arm64/tools.0:303
+1adc: 4a 01 06 ab ; src/darwin-arm64/tools.0:304
+1ae0: 5e 00 00 94 ; src/darwin-arm64/tools.0:305 @tl_open_existing
+1ae4: df 00 00 f1 ; src/darwin-arm64/tools.0:306
+1ae8: 84 04 00 54 ; src/darwin-arm64/tools.0:307 @tl_open_error
+1aec: f4 03 06 2a ; src/darwin-arm64/tools.0:308
+1af0: ec 03 06 2a ; src/darwin-arm64/tools.0:309
+1af4: ab 60 00 d0 ; src/darwin-arm64/tools.0:310 @tl_file
+1af8: 6b f5 02 91 ; src/darwin-arm64/tools.0:311 @tl_file
+1afc: e8 03 17 aa ; src/darwin-arm64/tools.0:312
+1b00: 7e 00 00 94 ; src/darwin-arm64/tools.0:313 @tl_write_all
+1b04: df 00 00 71 ; src/darwin-arm64/tools.0:314
+1b08: 44 04 00 54 ; src/darwin-arm64/tools.0:315 @tl_write_error_close
+1b0c: ec 03 14 2a ; src/darwin-arm64/tools.0:316
+1b10: ab 30 00 b0 ; src/darwin-arm64/tools.0:317 @tl_content
+1b14: 6b d5 02 91 ; src/darwin-arm64/tools.0:318 @tl_content
+1b18: e8 03 16 aa ; src/darwin-arm64/tools.0:319
+1b1c: 77 00 00 94 ; src/darwin-arm64/tools.0:320 @tl_write_all
+1b20: df 00 00 71 ; src/darwin-arm64/tools.0:321
+1b24: 64 03 00 54 ; src/darwin-arm64/tools.0:322 @tl_write_error_close
+1b28: ec 03 14 2a ; src/darwin-arm64/tools.0:323
+1b2c: eb 03 0a aa ; src/darwin-arm64/tools.0:324
+1b30: e8 03 09 aa ; src/darwin-arm64/tools.0:325
+1b34: 71 00 00 94 ; src/darwin-arm64/tools.0:326 @tl_write_all
+1b38: df 00 00 71 ; src/darwin-arm64/tools.0:327
+1b3c: a4 02 00 54 ; src/darwin-arm64/tools.0:328 @tl_write_error_close
+; tl_write_finish: (vaddr 0x100001b40)
+1b40: ec 03 14 2a ; src/darwin-arm64/tools.0:330
+1b44: 3e 00 00 94 ; src/darwin-arm64/tools.0:331 @tl_close
+1b48: df 00 00 f1 ; src/darwin-arm64/tools.0:332
+1b4c: 64 02 00 54 ; src/darwin-arm64/tools.0:333 @tl_write_error
+1b50: c6 00 01 50 ; src/darwin-arm64/tools.0:334 @tl_ok
+1b54: 12 00 00 14 ; src/darwin-arm64/tools.0:335 @tl_return
+; tl_bad_edit: (vaddr 0x100001b58)
+1b58: e6 02 01 30 ; src/darwin-arm64/tools.0:338 @tl_err_edit
+1b5c: 10 00 00 14 ; src/darwin-arm64/tools.0:339 @tl_return
+; tl_edit_missing: (vaddr 0x100001b60)
+1b60: e6 04 01 30 ; src/darwin-arm64/tools.0:341 @tl_err_missing
+1b64: 0e 00 00 14 ; src/darwin-arm64/tools.0:342 @tl_return
+; tl_edit_multiple: (vaddr 0x100001b68)
+1b68: 66 05 01 50 ; src/darwin-arm64/tools.0:344 @tl_err_multiple
+1b6c: 0c 00 00 14 ; src/darwin-arm64/tools.0:345 @tl_return
+; tl_bad_args: (vaddr 0x100001b70)
+1b70: 86 00 01 30 ; src/darwin-arm64/tools.0:347 @tl_err_args
+1b74: 0a 00 00 14 ; src/darwin-arm64/tools.0:348 @tl_return
+; tl_open_error: (vaddr 0x100001b78)
+1b78: 06 06 01 70 ; src/darwin-arm64/tools.0:350 @tl_err_open
+1b7c: 08 00 00 14 ; src/darwin-arm64/tools.0:351 @tl_return
+; tl_read_error_close: (vaddr 0x100001b80)
+1b80: ec 03 14 2a ; src/darwin-arm64/tools.0:353
+1b84: 2e 00 00 94 ; src/darwin-arm64/tools.0:354 @tl_close
+1b88: 66 06 01 50 ; src/darwin-arm64/tools.0:355 @tl_err_read
+1b8c: 04 00 00 14 ; src/darwin-arm64/tools.0:356 @tl_return
+; tl_write_error_close: (vaddr 0x100001b90)
+1b90: ec 03 14 2a ; src/darwin-arm64/tools.0:358
+1b94: 2a 00 00 94 ; src/darwin-arm64/tools.0:359 @tl_close
+; tl_write_error: (vaddr 0x100001b98)
+1b98: c6 06 01 30 ; src/darwin-arm64/tools.0:361 @tl_err_write
+; tl_return: (vaddr 0x100001b9c)
+1b9c: 17 87 40 f8 ; src/darwin-arm64/tools.0:363
+1ba0: 16 87 40 f8 ; src/darwin-arm64/tools.0:364
+1ba4: 15 87 40 f8 ; src/darwin-arm64/tools.0:365
+1ba8: 14 87 40 f8 ; src/darwin-arm64/tools.0:366
+1bac: 0a 87 40 f8 ; src/darwin-arm64/tools.0:367
+1bb0: 09 87 40 f8 ; src/darwin-arm64/tools.0:368
+1bb4: 1e 87 40 f8 ; src/darwin-arm64/tools.0:369
+1bb8: c0 03 5f d6 ; src/darwin-arm64/tools.0:370
+; tl_parse_path: (vaddr 0x100001bbc)
+1bbc: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:373
+; tl_parse_path_body: (vaddr 0x100001bc0)
+1bc0: ec 03 0a aa ; src/darwin-arm64/tools.0:375
+1bc4: 8b fa 00 30 ; src/darwin-arm64/tools.0:376 @tl_key_path
+1bc8: f9 fd ff 97 ; src/darwin-arm64/tools.0:377 @get
+1bcc: a6 01 00 b4 ; src/darwin-arm64/tools.0:378 @tl_parse_path_ret
+1bd0: ec 03 06 aa ; src/darwin-arm64/tools.0:379
+1bd4: ab 30 00 90 ; src/darwin-arm64/tools.0:380 @tl_path
+1bd8: 6b d5 02 91 ; src/darwin-arm64/tools.0:381 @tl_path
+1bdc: 08 00 82 52 ; src/darwin-arm64/tools.0:382
+1be0: 05 fd ff 97 ; src/darwin-arm64/tools.0:383 @decode
+1be4: e6 00 00 b4 ; src/darwin-arm64/tools.0:384 @tl_parse_path_ret
+1be8: d9 00 40 38 ; src/darwin-arm64/tools.0:385
+1bec: 3f 03 00 71 ; src/darwin-arm64/tools.0:386
+1bf0: f9 07 9f 1a ; src/darwin-arm64/tools.0:387
+1bf4: 26 1f 40 b3 ; src/darwin-arm64/tools.0:388
+1bf8: d9 1c 00 53 ; src/darwin-arm64/tools.0:389
+1bfc: e6 03 19 2a ; src/darwin-arm64/tools.0:390
+; tl_parse_path_ret: (vaddr 0x100001c00)
+1c00: 1e 87 40 f8 ; src/darwin-arm64/tools.0:392
+1c04: c0 03 5f d6 ; src/darwin-arm64/tools.0:393
+; tl_open: (vaddr 0x100001c08)
+1c08: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:396
+; tl_open_body: (vaddr 0x100001c0c)
+1c0c: ac 30 00 90 ; src/darwin-arm64/tools.0:398 @tl_path
+1c10: 8c d5 02 91 ; src/darwin-arm64/tools.0:399 @tl_path
+; tl_open_retry: (vaddr 0x100001c14)
+1c14: e0 03 0c aa ; src/darwin-arm64/tools.0:401
+1c18: e1 03 0b aa ; src/darwin-arm64/tools.0:402
+1c1c: e2 03 08 aa ; src/darwin-arm64/tools.0:403
+1c20: b0 00 80 d2 ; src/darwin-arm64/tools.0:404
+1c24: 01 10 00 d4 ; src/darwin-arm64/tools.0:405
+1c28: 06 34 80 da ; src/darwin-arm64/tools.0:406
+1c2c: df 10 00 31 ; src/darwin-arm64/tools.0:407
+1c30: 20 ff ff 54 ; src/darwin-arm64/tools.0:408 @tl_open_retry
+1c34: 1e 87 40 f8 ; src/darwin-arm64/tools.0:409
+1c38: c0 03 5f d6 ; src/darwin-arm64/tools.0:410
+; tl_close: (vaddr 0x100001c3c)
+1c3c: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:413
+; tl_close_body: (vaddr 0x100001c40)
+1c40: e0 03 0c aa ; src/darwin-arm64/tools.0:415
+1c44: d0 00 80 d2 ; src/darwin-arm64/tools.0:416
+1c48: 01 10 00 d4 ; src/darwin-arm64/tools.0:417
+1c4c: 06 34 80 da ; src/darwin-arm64/tools.0:418
+1c50: 1e 87 40 f8 ; src/darwin-arm64/tools.0:419
+1c54: c0 03 5f d6 ; src/darwin-arm64/tools.0:420
+; tl_open_existing: (vaddr 0x100001c58)
+1c58: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:423
+; tl_open_existing_body: (vaddr 0x100001c5c)
+1c5c: 2b 80 80 52 ; src/darwin-arm64/tools.0:425
+1c60: e8 03 1f 2a ; src/darwin-arm64/tools.0:426
+1c64: ea ff ff 17 ; src/darwin-arm64/tools.0:427 @tl_open_body
+; tl_open_write: (vaddr 0x100001c68)
+1c68: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:430
+; tl_open_write_body: (vaddr 0x100001c6c)
+1c6c: 07 00 00 94 ; src/darwin-arm64/tools.0:432 @tl_open_create
+1c70: df 08 00 31 ; src/darwin-arm64/tools.0:433
+1c74: 61 00 00 54 ; src/darwin-arm64/tools.0:434 @tl_open_write_ret
+1c78: 08 00 00 94 ; src/darwin-arm64/tools.0:435 @tl_mkdir_parents
+1c7c: 04 00 00 14 ; src/darwin-arm64/tools.0:436 @tl_open_create_body
+; tl_open_write_ret: (vaddr 0x100001c80)
+1c80: 1e 87 40 f8 ; src/darwin-arm64/tools.0:438
+1c84: c0 03 5f d6 ; src/darwin-arm64/tools.0:439
+; tl_open_create: (vaddr 0x100001c88)
+1c88: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:443
+; tl_open_create_body: (vaddr 0x100001c8c)
+1c8c: 2b c0 80 52 ; src/darwin-arm64/tools.0:445
+1c90: 88 34 80 52 ; src/darwin-arm64/tools.0:446
+1c94: de ff ff 17 ; src/darwin-arm64/tools.0:447 @tl_open_body
+; tl_mkdir_parents: (vaddr 0x100001c98)
+1c98: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:450
+; tl_mkdir_parents_body: (vaddr 0x100001c9c)
+1c9c: ac 30 00 90 ; src/darwin-arm64/tools.0:452 @tl_path
+1ca0: 8c d5 02 91 ; src/darwin-arm64/tools.0:453 @tl_path
+1ca4: 8d 05 00 91 ; src/darwin-arm64/tools.0:454
+1ca8: eb 3f 80 52 ; src/darwin-arm64/tools.0:455
+; tl_mkdir_scan: (vaddr 0x100001cac)
+1cac: b9 01 40 38 ; src/darwin-arm64/tools.0:457
+1cb0: 19 02 00 34 ; src/darwin-arm64/tools.0:458 @tl_mkdir_done
+1cb4: b9 01 40 38 ; src/darwin-arm64/tools.0:459
+1cb8: 3f bf 00 71 ; src/darwin-arm64/tools.0:460
+1cbc: 61 01 00 54 ; src/darwin-arm64/tools.0:461 @tl_mkdir_next
+1cc0: bf 01 00 38 ; src/darwin-arm64/tools.0:462
+; tl_mkdir_retry: (vaddr 0x100001cc4)
+1cc4: e0 03 0c aa ; src/darwin-arm64/tools.0:464
+1cc8: e1 03 0b aa ; src/darwin-arm64/tools.0:465
+1ccc: 10 11 80 d2 ; src/darwin-arm64/tools.0:466
+1cd0: 01 10 00 d4 ; src/darwin-arm64/tools.0:467
+1cd4: 06 34 80 da ; src/darwin-arm64/tools.0:468
+1cd8: df 10 00 31 ; src/darwin-arm64/tools.0:469
+1cdc: 40 ff ff 54 ; src/darwin-arm64/tools.0:470 @tl_mkdir_retry
+1ce0: f9 05 80 52 ; src/darwin-arm64/tools.0:471
+1ce4: b9 01 00 38 ; src/darwin-arm64/tools.0:472
+; tl_mkdir_next: (vaddr 0x100001ce8)
+1ce8: ad 05 00 b1 ; src/darwin-arm64/tools.0:474
+1cec: f0 ff ff 17 ; src/darwin-arm64/tools.0:475 @tl_mkdir_scan
+; tl_mkdir_done: (vaddr 0x100001cf0)
+1cf0: 1e 87 40 f8 ; src/darwin-arm64/tools.0:477
+1cf4: c0 03 5f d6 ; src/darwin-arm64/tools.0:478
+; tl_write_all: (vaddr 0x100001cf8)
+1cf8: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:482
+; tl_write_all_body: (vaddr 0x100001cfc)
+1cfc: c8 01 00 b4 ; src/darwin-arm64/tools.0:484 @tl_write_all_ok
+1d00: e0 03 0c aa ; src/darwin-arm64/tools.0:485
+1d04: e1 03 0b aa ; src/darwin-arm64/tools.0:486
+1d08: e2 03 08 aa ; src/darwin-arm64/tools.0:487
+1d0c: 90 00 80 d2 ; src/darwin-arm64/tools.0:488
+1d10: 01 10 00 d4 ; src/darwin-arm64/tools.0:489
+1d14: 06 34 80 da ; src/darwin-arm64/tools.0:490
+1d18: df 10 00 31 ; src/darwin-arm64/tools.0:491
+1d1c: 00 ff ff 54 ; src/darwin-arm64/tools.0:492 @tl_write_all_body
+1d20: df 00 00 f1 ; src/darwin-arm64/tools.0:493
+1d24: ed 00 00 54 ; src/darwin-arm64/tools.0:494 @tl_write_all_fail
+1d28: 6b 01 06 ab ; src/darwin-arm64/tools.0:495
+1d2c: 08 01 06 eb ; src/darwin-arm64/tools.0:496
+1d30: f3 ff ff 17 ; src/darwin-arm64/tools.0:497 @tl_write_all_body
+; tl_write_all_ok: (vaddr 0x100001d34)
+1d34: e6 03 1f 2a ; src/darwin-arm64/tools.0:499
+1d38: 1e 87 40 f8 ; src/darwin-arm64/tools.0:500
+1d3c: c0 03 5f d6 ; src/darwin-arm64/tools.0:501
+; tl_write_all_fail: (vaddr 0x100001d40)
+1d40: 1a 00 80 12 ; src/darwin-arm64/tools.0:503
+1d44: c6 00 1a 2a ; src/darwin-arm64/tools.0:504
+1d48: 1e 87 40 f8 ; src/darwin-arm64/tools.0:505
+1d4c: c0 03 5f d6 ; src/darwin-arm64/tools.0:506
+; tl_find: (vaddr 0x100001d50)
+1d50: 1e 8f 1f f8 ; src/darwin-arm64/tools.0:510
+; tl_find_body: (vaddr 0x100001d54)
+1d54: 09 8f 1f f8 ; src/darwin-arm64/tools.0:512
+1d58: a9 40 00 b0 ; src/darwin-arm64/tools.0:513 @tl_prefix
+1d5c: 29 d5 02 91 ; src/darwin-arm64/tools.0:514 @tl_prefix
+1d60: 3f 01 00 b8 ; src/darwin-arm64/tools.0:515
+1d64: e6 03 1f 2a ; src/darwin-arm64/tools.0:516
+1d68: 2d 00 80 52 ; src/darwin-arm64/tools.0:517
+; tl_prefix_loop: (vaddr 0x100001d6c)
+1d6c: bf 01 07 6b ; src/darwin-arm64/tools.0:519
+1d70: 42 02 00 54 ; src/darwin-arm64/tools.0:520 @tl_find_start
+1d74: 1b 01 0d 8b ; src/darwin-arm64/tools.0:521
+1d78: 79 03 40 38 ; src/darwin-arm64/tools.0:522
+1d7c: 2e 1f 40 b3 ; src/darwin-arm64/tools.0:523
+; tl_prefix_compare: (vaddr 0x100001d80)
+1d80: d9 1d 00 53 ; src/darwin-arm64/tools.0:525
+1d84: 1b 01 06 8b ; src/darwin-arm64/tools.0:526
+1d88: 7a 03 40 38 ; src/darwin-arm64/tools.0:527
+1d8c: 3f 03 1a 6b ; src/darwin-arm64/tools.0:528
+1d90: a0 00 00 54 ; src/darwin-arm64/tools.0:529 @tl_prefix_extend
+1d94: a6 00 00 34 ; src/darwin-arm64/tools.0:530 @tl_prefix_store
+1d98: 3b 09 06 8b ; src/darwin-arm64/tools.0:531
+1d9c: 66 c3 5f b8 ; src/darwin-arm64/tools.0:532
+1da0: f8 ff ff 17 ; src/darwin-arm64/tools.0:533 @tl_prefix_compare
+; tl_prefix_extend: (vaddr 0x100001da4)
+1da4: c6 04 00 31 ; src/darwin-arm64/tools.0:535
+; tl_prefix_store: (vaddr 0x100001da8)
+1da8: 3b 09 0d 8b ; src/darwin-arm64/tools.0:537
+1dac: 66 03 00 b8 ; src/darwin-arm64/tools.0:538
+1db0: ad 05 00 31 ; src/darwin-arm64/tools.0:539
+1db4: ee ff ff 17 ; src/darwin-arm64/tools.0:540 @tl_prefix_loop
+; tl_find_start: (vaddr 0x100001db8)
+1db8: ed 03 1f 2a ; src/darwin-arm64/tools.0:542
+1dbc: ef 03 1f 2a ; src/darwin-arm64/tools.0:543
+1dc0: e6 03 1f 2a ; src/darwin-arm64/tools.0:544
+; tl_find_loop: (vaddr 0x100001dc4)
+1dc4: bf 01 0b eb ; src/darwin-arm64/tools.0:546
+1dc8: 42 03 00 54 ; src/darwin-arm64/tools.0:547 @tl_find_done
+1dcc: 9b 01 0d 8b ; src/darwin-arm64/tools.0:548
+1dd0: 79 03 40 38 ; src/darwin-arm64/tools.0:549
+1dd4: 2e 1f 40 b3 ; src/darwin-arm64/tools.0:550
+; tl_find_compare: (vaddr 0x100001dd8)
+1dd8: d9 1d 00 53 ; src/darwin-arm64/tools.0:552
+1ddc: 1b 01 06 8b ; src/darwin-arm64/tools.0:553
+1de0: 7a 03 40 38 ; src/darwin-arm64/tools.0:554
+1de4: 3f 03 1a 6b ; src/darwin-arm64/tools.0:555
+1de8: a0 00 00 54 ; src/darwin-arm64/tools.0:556 @tl_find_extend
+1dec: a6 01 00 34 ; src/darwin-arm64/tools.0:557 @tl_find_next
+1df0: 3b 09 06 8b ; src/darwin-arm64/tools.0:558
+1df4: 66 c3 5f b8 ; src/darwin-arm64/tools.0:559
+1df8: f8 ff ff 17 ; src/darwin-arm64/tools.0:560 @tl_find_compare
+; tl_find_extend: (vaddr 0x100001dfc)
+1dfc: c6 04 00 31 ; src/darwin-arm64/tools.0:562
+1e00: df 00 07 6b ; src/darwin-arm64/tools.0:563
+1e04: e1 00 00 54 ; src/darwin-arm64/tools.0:564 @tl_find_next
+1e08: 0f 01 00 b5 ; src/darwin-arm64/tools.0:565 @tl_find_many
+1e0c: b3 05 00 11 ; src/darwin-arm64/tools.0:566
+1e10: 73 02 07 6b ; src/darwin-arm64/tools.0:567
+1e14: 8f 01 13 8b ; src/darwin-arm64/tools.0:568
+1e18: 3b 09 06 8b ; src/darwin-arm64/tools.0:569
+1e1c: 66 c3 5f b8 ; src/darwin-arm64/tools.0:570
+; tl_find_next: (vaddr 0x100001e20)
+1e20: ad 05 00 31 ; src/darwin-arm64/tools.0:572
+1e24: e8 ff ff 17 ; src/darwin-arm64/tools.0:573 @tl_find_loop
+; tl_find_many: (vaddr 0x100001e28)
+1e28: 1a 00 80 92 ; src/darwin-arm64/tools.0:575
+1e2c: ef 01 1a aa ; src/darwin-arm64/tools.0:576
+; tl_find_done: (vaddr 0x100001e30)
+1e30: e6 03 0f aa ; src/darwin-arm64/tools.0:578
+1e34: 09 87 40 f8 ; src/darwin-arm64/tools.0:579
+1e38: 1e 87 40 f8 ; src/darwin-arm64/tools.0:580
+1e3c: c0 03 5f d6 ; src/darwin-arm64/tools.0:581
+; sendrequest: (vaddr 0x100001e40)
+1e40: 1e 8f 1f f8 ; src/darwin-arm64/http.0:4
+; sendrequest_body: (vaddr 0x100001e44)
+1e44: 0a 8f 1f f8 ; src/darwin-arm64/http.0:6
+1e48: ea 03 18 aa ; src/darwin-arm64/http.0:7
+1e4c: 09 8f 1f f8 ; src/darwin-arm64/http.0:8
+1e50: 14 8f 1f f8 ; src/darwin-arm64/http.0:9
+1e54: 15 8f 1f f8 ; src/darwin-arm64/http.0:10
+1e58: 16 8f 1f f8 ; src/darwin-arm64/http.0:11
+1e5c: 17 8f 1f f8 ; src/darwin-arm64/http.0:12
+1e60: 18 c3 01 f1 ; src/darwin-arm64/http.0:13
+1e64: f4 03 0c aa ; src/darwin-arm64/http.0:14
+1e68: f5 03 0b aa ; src/darwin-arm64/http.0:15
+1e6c: ac fe 00 70 ; src/darwin-arm64/http.0:16 @tr_base_env
+1e70: f3 02 00 94 ; src/darwin-arm64/http.0:17 @tr_getenv
+1e74: 86 00 00 b4 ; src/darwin-arm64/http.0:18 @http_url
+1e78: ec fe 00 10 ; src/darwin-arm64/http.0:19 @tr_key_env
+1e7c: f0 02 00 94 ; src/darwin-arm64/http.0:20 @tr_getenv
+1e80: a6 22 00 b5 ; src/darwin-arm64/http.0:21 @http_fallback
+; http_url: (vaddr 0x100001e84)
+1e84: ec 03 14 aa ; src/darwin-arm64/http.0:23
+1e88: 0b f2 00 50 ; src/darwin-arm64/http.0:24 @http_prefix
+; http_prefix_byte: (vaddr 0x100001e8c)
+1e8c: 79 01 40 38 ; src/darwin-arm64/http.0:26
+1e90: 26 1f 40 b3 ; src/darwin-arm64/http.0:27
+1e94: d9 1c 08 53 ; src/darwin-arm64/http.0:28
+1e98: 19 01 00 34 ; src/darwin-arm64/http.0:29 @http_port
+1e9c: d9 1c 00 53 ; src/darwin-arm64/http.0:30
+1ea0: 9a 01 40 38 ; src/darwin-arm64/http.0:31
+1ea4: 3f 03 1a 6b ; src/darwin-arm64/http.0:32
+1ea8: 61 21 00 54 ; src/darwin-arm64/http.0:33 @http_fallback
+1eac: 6b 05 00 b1 ; src/darwin-arm64/http.0:34
+1eb0: 8c 05 00 b1 ; src/darwin-arm64/http.0:35
+1eb4: f6 ff ff 17 ; src/darwin-arm64/http.0:36 @http_prefix_byte
+; http_port: (vaddr 0x100001eb8)
+1eb8: 4c 01 1c f8 ; src/darwin-arm64/http.0:38
+1ebc: e6 03 1f 2a ; src/darwin-arm64/http.0:39
+1ec0: e7 03 1f 2a ; src/darwin-arm64/http.0:40
+; http_port_byte: (vaddr 0x100001ec4)
+1ec4: 88 01 40 38 ; src/darwin-arm64/http.0:42
+1ec8: 08 c1 00 71 ; src/darwin-arm64/http.0:43
+1ecc: 1f 25 00 71 ; src/darwin-arm64/http.0:44
+1ed0: 28 01 00 54 ; src/darwin-arm64/http.0:45 @http_port_end
+1ed4: e7 04 00 31 ; src/darwin-arm64/http.0:46
+1ed8: ff 14 00 71 ; src/darwin-arm64/http.0:47
+1edc: c8 1f 00 54 ; src/darwin-arm64/http.0:48 @http_fallback
+1ee0: 5a 01 80 52 ; src/darwin-arm64/http.0:49
+1ee4: c6 7c 1a 1b ; src/darwin-arm64/http.0:50
+1ee8: c6 00 08 2b ; src/darwin-arm64/http.0:51
+1eec: 8c 05 00 b1 ; src/darwin-arm64/http.0:52
+1ef0: f5 ff ff 17 ; src/darwin-arm64/http.0:53 @http_port_byte
+; http_port_end: (vaddr 0x100001ef4)
+1ef4: 07 1f 00 34 ; src/darwin-arm64/http.0:55 @http_fallback
+1ef8: e6 1e 00 34 ; src/darwin-arm64/http.0:56 @http_fallback
+1efc: fc ff 9f 52 ; src/darwin-arm64/http.0:57
+1f00: df 00 1c 6b ; src/darwin-arm64/http.0:58
+1f04: 88 1e 00 54 ; src/darwin-arm64/http.0:59 @http_fallback
+1f08: 99 01 40 38 ; src/darwin-arm64/http.0:60
+1f0c: 3f bf 00 71 ; src/darwin-arm64/http.0:61
+1f10: 21 1e 00 54 ; src/darwin-arm64/http.0:62 @http_fallback
+1f14: 47 81 1b f8 ; src/darwin-arm64/http.0:63
+1f18: 4c 01 1d f8 ; src/darwin-arm64/http.0:64
+1f1c: c6 04 c0 5a ; src/darwin-arm64/http.0:65
+1f20: 19 42 80 52 ; src/darwin-arm64/http.0:66
+1f24: 59 01 1a 78 ; src/darwin-arm64/http.0:67
+1f28: 46 21 1a 78 ; src/darwin-arm64/http.0:68
+1f2c: f9 0f 80 52 ; src/darwin-arm64/http.0:69
+1f30: 19 20 a0 72 ; src/darwin-arm64/http.0:70
+1f34: 59 41 1a b8 ; src/darwin-arm64/http.0:71
+1f38: 5f 81 1a f8 ; src/darwin-arm64/http.0:72
+1f3c: e7 03 1f 2a ; src/darwin-arm64/http.0:73
+; http_target_byte: (vaddr 0x100001f40)
+1f40: 9b 01 07 8b ; src/darwin-arm64/http.0:75
+1f44: 79 03 40 38 ; src/darwin-arm64/http.0:76
+1f48: 26 1f 40 b3 ; src/darwin-arm64/http.0:77
+1f4c: d9 1c 08 53 ; src/darwin-arm64/http.0:78
+1f50: d9 01 00 34 ; src/darwin-arm64/http.0:79 @http_target_end
+1f54: d9 1c 00 53 ; src/darwin-arm64/http.0:80
+1f58: 3f 87 00 71 ; src/darwin-arm64/http.0:81
+1f5c: c3 1b 00 54 ; src/darwin-arm64/http.0:82 @http_fallback
+1f60: 3f fb 01 71 ; src/darwin-arm64/http.0:83
+1f64: 88 1b 00 54 ; src/darwin-arm64/http.0:84 @http_fallback
+1f68: 3f 8f 00 71 ; src/darwin-arm64/http.0:85
+1f6c: 40 1b 00 54 ; src/darwin-arm64/http.0:86 @http_fallback
+1f70: 3f 73 01 71 ; src/darwin-arm64/http.0:87
+1f74: 00 1b 00 54 ; src/darwin-arm64/http.0:88 @http_fallback
+1f78: e7 04 00 b1 ; src/darwin-arm64/http.0:89
+1f7c: ff 08 40 f1 ; src/darwin-arm64/http.0:90
+1f80: 09 fe ff 54 ; src/darwin-arm64/http.0:91 @http_target_byte
+1f84: d4 00 00 14 ; src/darwin-arm64/http.0:92 @http_fallback
+; http_target_end: (vaddr 0x100001f88)
+1f88: 47 81 1c f8 ; src/darwin-arm64/http.0:94
+1f8c: ec 03 15 aa ; src/darwin-arm64/http.0:95
+1f90: fe f9 ff 97 ; src/darwin-arm64/http.0:96 @strlen
+1f94: 46 01 1b f8 ; src/darwin-arm64/http.0:97
+1f98: d9 00 00 94 ; src/darwin-arm64/http.0:98 @http_now
+1f9c: df 00 00 f1 ; src/darwin-arm64/http.0:99
+1fa0: 64 18 00 54 ; src/darwin-arm64/http.0:100 @http_fail_early
+1fa4: 1c 98 9a d2 ; src/darwin-arm64/http.0:101
+1fa8: 3c 00 a0 f2 ; src/darwin-arm64/http.0:102
+1fac: d7 00 1c 8b ; src/darwin-arm64/http.0:103
+1fb0: 4c 00 80 52 ; src/darwin-arm64/http.0:104
+1fb4: 2b 00 80 52 ; src/darwin-arm64/http.0:105
+1fb8: e8 03 1f 2a ; src/darwin-arm64/http.0:106
+1fbc: e0 03 0c aa ; src/darwin-arm64/http.0:107
+1fc0: e1 03 0b aa ; src/darwin-arm64/http.0:108
+1fc4: e2 03 08 aa ; src/darwin-arm64/http.0:109
+1fc8: 30 0c 80 d2 ; src/darwin-arm64/http.0:110
+1fcc: 01 10 00 d4 ; src/darwin-arm64/http.0:111
+1fd0: 06 34 80 da ; src/darwin-arm64/http.0:112
+1fd4: df 00 00 71 ; src/darwin-arm64/http.0:113
+1fd8: a4 16 00 54 ; src/darwin-arm64/http.0:114 @http_fail_early
+1fdc: f6 03 06 2a ; src/darwin-arm64/http.0:115
+1fe0: e0 03 16 aa ; src/darwin-arm64/http.0:117
+1fe4: 81 00 80 d2 ; src/darwin-arm64/http.0:118
+1fe8: 82 00 80 d2 ; src/darwin-arm64/http.0:119
+1fec: 90 0b 80 d2 ; src/darwin-arm64/http.0:120
+1ff0: 01 10 00 d4 ; src/darwin-arm64/http.0:121
+1ff4: 82 15 00 54 ; src/darwin-arm64/http.0:122 @http_fail
+1ff8: e0 03 16 aa ; src/darwin-arm64/http.0:123
+1ffc: 41 00 80 d2 ; src/darwin-arm64/http.0:124
+2000: 22 00 80 d2 ; src/darwin-arm64/http.0:125
+2004: 90 0b 80 d2 ; src/darwin-arm64/http.0:126
+2008: 01 10 00 d4 ; src/darwin-arm64/http.0:127
+200c: c2 14 00 54 ; src/darwin-arm64/http.0:128 @http_fail
+2010: e0 03 16 aa ; src/darwin-arm64/http.0:129
+2014: e1 ff 9f d2 ; src/darwin-arm64/http.0:130
+2018: 42 04 82 d2 ; src/darwin-arm64/http.0:131
+201c: 43 91 01 d1 ; src/darwin-arm64/http.0:132
+2020: 84 00 80 d2 ; src/darwin-arm64/http.0:133
+2024: 25 00 80 d2 ; src/darwin-arm64/http.0:134
+2028: 65 00 00 b9 ; src/darwin-arm64/http.0:135
+202c: 30 0d 80 d2 ; src/darwin-arm64/http.0:136
+2030: 01 10 00 d4 ; src/darwin-arm64/http.0:137
+2034: 82 13 00 54 ; src/darwin-arm64/http.0:138 @http_fail
+2038: 46 01 19 b8 ; src/darwin-arm64/http.0:139
+203c: ec 03 16 2a ; src/darwin-arm64/http.0:140
+2040: 4b 81 01 d1 ; src/darwin-arm64/http.0:141
+2044: 08 02 80 52 ; src/darwin-arm64/http.0:142
+2048: e0 03 0c aa ; src/darwin-arm64/http.0:143
+204c: e1 03 0b aa ; src/darwin-arm64/http.0:144
+2050: e2 03 08 aa ; src/darwin-arm64/http.0:145
+2054: 50 0c 80 d2 ; src/darwin-arm64/http.0:146
+2058: 01 10 00 d4 ; src/darwin-arm64/http.0:147
+205c: 06 34 80 da ; src/darwin-arm64/http.0:148
+2060: 46 03 00 34 ; src/darwin-arm64/http.0:149 @http_connected
+2064: df 90 00 31 ; src/darwin-arm64/http.0:150
+2068: e1 11 00 54 ; src/darwin-arm64/http.0:151 @http_fail
+206c: 86 00 80 52 ; src/darwin-arm64/http.0:152
+2070: aa 00 00 94 ; src/darwin-arm64/http.0:153 @http_wait
+2074: df 00 00 71 ; src/darwin-arm64/http.0:154
+2078: 64 11 00 54 ; src/darwin-arm64/http.0:155 @http_fail
+207c: ec 03 16 2a ; src/darwin-arm64/http.0:156
+2080: eb ff 9f 52 ; src/darwin-arm64/http.0:157
+2084: e8 00 82 52 ; src/darwin-arm64/http.0:158
+2088: 4f 81 01 d1 ; src/darwin-arm64/http.0:159
+208c: 4d 91 01 d1 ; src/darwin-arm64/http.0:160
+2090: 99 00 80 52 ; src/darwin-arm64/http.0:161
+2094: 59 c1 19 b8 ; src/darwin-arm64/http.0:162
+2098: e0 03 0c aa ; src/darwin-arm64/http.0:163
+209c: e1 03 0b aa ; src/darwin-arm64/http.0:164
+20a0: e2 03 08 aa ; src/darwin-arm64/http.0:165
+20a4: e3 03 0f aa ; src/darwin-arm64/http.0:166
+20a8: e4 03 0d aa ; src/darwin-arm64/http.0:167
+20ac: d0 0e 80 d2 ; src/darwin-arm64/http.0:168
+20b0: 01 10 00 d4 ; src/darwin-arm64/http.0:169
+20b4: 06 34 80 da ; src/darwin-arm64/http.0:170
+20b8: df 00 00 71 ; src/darwin-arm64/http.0:171
+20bc: 44 0f 00 54 ; src/darwin-arm64/http.0:172 @http_fail
+20c0: 59 01 5a b8 ; src/darwin-arm64/http.0:173
+20c4: 19 0f 00 35 ; src/darwin-arm64/http.0:174 @http_fail
+; http_connected: (vaddr 0x1000020c8)
+20c8: ab e0 00 10 ; src/darwin-arm64/http.0:176 @http_post_text
+20cc: a8 00 80 52 ; src/darwin-arm64/http.0:177
+20d0: ad 00 00 94 ; src/darwin-arm64/http.0:178 @http_send
+20d4: df 00 00 71 ; src/darwin-arm64/http.0:179
+20d8: 64 0e 00 54 ; src/darwin-arm64/http.0:180 @http_fail
+20dc: 4b 01 5d f8 ; src/darwin-arm64/http.0:181
+20e0: 48 81 5c f8 ; src/darwin-arm64/http.0:182
+20e4: a8 00 00 94 ; src/darwin-arm64/http.0:183 @http_send
+20e8: df 00 00 71 ; src/darwin-arm64/http.0:184
+20ec: c4 0d 00 54 ; src/darwin-arm64/http.0:185 @http_fail
+20f0: 8b df 00 50 ; src/darwin-arm64/http.0:186 @http_host_text
+20f4: 68 03 80 52 ; src/darwin-arm64/http.0:187
+20f8: a3 00 00 94 ; src/darwin-arm64/http.0:188 @http_send
+20fc: df 00 00 71 ; src/darwin-arm64/http.0:189
+2100: 24 0d 00 54 ; src/darwin-arm64/http.0:190 @http_fail
+2104: 4b 01 5c f8 ; src/darwin-arm64/http.0:191
+2108: 48 81 5b f8 ; src/darwin-arm64/http.0:192
+210c: 9e 00 00 94 ; src/darwin-arm64/http.0:193 @http_send
+2110: df 00 00 71 ; src/darwin-arm64/http.0:194
+2114: 84 0c 00 54 ; src/darwin-arm64/http.0:195 @http_fail
+2118: 2b df 00 50 ; src/darwin-arm64/http.0:196 @http_headers_text
+211c: a8 08 80 52 ; src/darwin-arm64/http.0:197
+2120: 99 00 00 94 ; src/darwin-arm64/http.0:198 @http_send
+2124: df 00 00 71 ; src/darwin-arm64/http.0:199
+2128: e4 0b 00 54 ; src/darwin-arm64/http.0:200 @http_fail
+212c: 46 01 5b f8 ; src/darwin-arm64/http.0:203
+2130: 4b 41 01 d1 ; src/darwin-arm64/http.0:204
+2134: ed 03 0b aa ; src/darwin-arm64/http.0:205
+2138: 47 01 80 52 ; src/darwin-arm64/http.0:206
+; http_decimal: (vaddr 0x10000213c)
+213c: e8 03 1f 2a ; src/darwin-arm64/http.0:208
+2140: d9 08 c7 9a ; src/darwin-arm64/http.0:209
+2144: 28 9b 07 9b ; src/darwin-arm64/http.0:210
+2148: e6 03 19 aa ; src/darwin-arm64/http.0:211
+214c: 19 1d 00 53 ; src/darwin-arm64/http.0:212
+2150: 39 c3 00 31 ; src/darwin-arm64/http.0:213
+2154: 28 1f 40 b3 ; src/darwin-arm64/http.0:214
+2158: 6b 05 00 f1 ; src/darwin-arm64/http.0:215
+215c: 68 01 00 38 ; src/darwin-arm64/http.0:216
+2160: e6 fe ff b5 ; src/darwin-arm64/http.0:217 @http_decimal
+2164: e8 03 0d aa ; src/darwin-arm64/http.0:218
+2168: 08 01 0b eb ; src/darwin-arm64/http.0:219
+216c: 86 00 00 94 ; src/darwin-arm64/http.0:220 @http_send
+2170: df 00 00 71 ; src/darwin-arm64/http.0:221
+2174: 84 09 00 54 ; src/darwin-arm64/http.0:222 @http_fail
+2178: 6b de 00 10 ; src/darwin-arm64/http.0:223 @http_crlf2
+217c: 88 00 80 52 ; src/darwin-arm64/http.0:224
+2180: 81 00 00 94 ; src/darwin-arm64/http.0:225 @http_send
+2184: df 00 00 71 ; src/darwin-arm64/http.0:226
+2188: e4 08 00 54 ; src/darwin-arm64/http.0:227 @http_fail
+218c: eb 03 15 aa ; src/darwin-arm64/http.0:228
+2190: 48 01 5b f8 ; src/darwin-arm64/http.0:229
+2194: 7c 00 00 94 ; src/darwin-arm64/http.0:230 @http_send
+2198: df 00 00 71 ; src/darwin-arm64/http.0:231
+219c: 44 08 00 54 ; src/darwin-arm64/http.0:232 @http_fail
+21a0: b4 60 00 b0 ; src/darwin-arm64/http.0:233 @tr_output
+21a4: 94 f6 02 91 ; src/darwin-arm64/http.0:234 @tr_output
+21a8: e9 03 1f 2a ; src/darwin-arm64/http.0:235
+21ac: f5 03 1f 2a ; src/darwin-arm64/http.0:236
+; http_header_read: (vaddr 0x1000021b0)
+21b0: 8b 02 09 8b ; src/darwin-arm64/http.0:239
+21b4: 08 00 88 52 ; src/darwin-arm64/http.0:240
+21b8: 08 01 09 6b ; src/darwin-arm64/http.0:241
+21bc: 40 07 00 54 ; src/darwin-arm64/http.0:242 @http_fail
+21c0: 8b 00 00 94 ; src/darwin-arm64/http.0:243 @http_recv
+21c4: df 00 00 71 ; src/darwin-arm64/http.0:244
+21c8: ed 06 00 54 ; src/darwin-arm64/http.0:245 @http_fail
+21cc: 29 01 06 ab ; src/darwin-arm64/http.0:246
+; http_header_scan: (vaddr 0x1000021d0)
+21d0: a6 12 00 91 ; src/darwin-arm64/http.0:248
+21d4: df 00 09 eb ; src/darwin-arm64/http.0:249
+21d8: c8 fe ff 54 ; src/darwin-arm64/http.0:250 @http_header_read
+21dc: 9b 02 15 8b ; src/darwin-arm64/http.0:251
+21e0: 79 03 40 b8 ; src/darwin-arm64/http.0:252
+21e4: bc 41 81 52 ; src/darwin-arm64/http.0:253
+21e8: bc 41 a1 72 ; src/darwin-arm64/http.0:254
+21ec: 3f 03 1c 6b ; src/darwin-arm64/http.0:255
+21f0: 60 00 00 54 ; src/darwin-arm64/http.0:256 @http_header_found
+21f4: b5 06 00 b1 ; src/darwin-arm64/http.0:257
+21f8: f6 ff ff 17 ; src/darwin-arm64/http.0:258 @http_header_scan
+; http_header_found: (vaddr 0x1000021fc)
+21fc: f5 03 06 aa ; src/darwin-arm64/http.0:260
+2200: ec 03 14 aa ; src/darwin-arm64/http.0:261
+2204: 8b 02 15 8b ; src/darwin-arm64/http.0:262
+2208: 8e 00 00 94 ; src/darwin-arm64/http.0:263 @http_status
+220c: df 08 00 b1 ; src/darwin-arm64/http.0:264
+2210: a0 04 00 54 ; src/darwin-arm64/http.0:265 @http_fail
+2214: 8b 02 15 8b ; src/darwin-arm64/http.0:266
+2218: 29 01 15 eb ; src/darwin-arm64/http.0:267
+221c: f5 03 06 aa ; src/darwin-arm64/http.0:268
+2220: ec 03 14 aa ; src/darwin-arm64/http.0:269
+2224: e7 03 09 aa ; src/darwin-arm64/http.0:270
+2228: a7 00 00 b4 ; src/darwin-arm64/http.0:271 @http_copy_done
+; http_copy_next: (vaddr 0x10000222c)
+222c: 79 15 40 38 ; src/darwin-arm64/http.0:273
+2230: 99 15 00 38 ; src/darwin-arm64/http.0:274
+2234: e7 04 00 f1 ; src/darwin-arm64/http.0:275
+2238: a1 ff ff 54 ; src/darwin-arm64/http.0:276 @http_copy_next
+; http_copy_done: (vaddr 0x10000223c)
+; http_body_read: (vaddr 0x10000223c)
+223c: 3f 01 15 eb ; src/darwin-arm64/http.0:279
+2240: 28 03 00 54 ; src/darwin-arm64/http.0:280 @http_fail
+2244: 8b 02 09 8b ; src/darwin-arm64/http.0:281
+2248: 08 04 a0 52 ; src/darwin-arm64/http.0:282
+224c: 08 01 09 6b ; src/darwin-arm64/http.0:283
+2250: e0 00 00 54 ; src/darwin-arm64/http.0:284 @http_body_probe
+2254: 66 00 00 94 ; src/darwin-arm64/http.0:285 @http_recv
+2258: df 00 00 71 ; src/darwin-arm64/http.0:286
+225c: 44 02 00 54 ; src/darwin-arm64/http.0:287 @http_fail
+2260: e0 00 00 54 ; src/darwin-arm64/http.0:288 @http_body_eof
+2264: 29 01 06 ab ; src/darwin-arm64/http.0:289
+2268: f5 ff ff 17 ; src/darwin-arm64/http.0:290 @http_body_read
+; http_body_probe: (vaddr 0x10000226c)
+226c: 4b 91 01 d1 ; src/darwin-arm64/http.0:292
+2270: 28 00 80 52 ; src/darwin-arm64/http.0:293
+2274: 5e 00 00 94 ; src/darwin-arm64/http.0:294 @http_recv
+2278: 66 01 00 35 ; src/darwin-arm64/http.0:295 @http_fail
+; http_body_eof: (vaddr 0x10000227c)
+227c: bf 06 00 b1 ; src/darwin-arm64/http.0:297
+2280: 60 00 00 54 ; src/darwin-arm64/http.0:298 @http_good
+2284: 3f 01 15 eb ; src/darwin-arm64/http.0:299
+2288: e1 00 00 54 ; src/darwin-arm64/http.0:300 @http_fail
+; http_good: (vaddr 0x10000228c)
+228c: 9b 02 09 8b ; src/darwin-arm64/http.0:302
+2290: 7f 03 00 38 ; src/darwin-arm64/http.0:303
+2294: ec 03 16 2a ; src/darwin-arm64/http.0:304
+2298: a0 02 00 94 ; src/darwin-arm64/http.0:305 @tr_close
+229c: e6 03 14 aa ; src/darwin-arm64/http.0:306
+22a0: 04 00 00 14 ; src/darwin-arm64/http.0:307 @http_return
+; http_fail: (vaddr 0x1000022a4)
+22a4: ec 03 16 2a ; src/darwin-arm64/http.0:309
+22a8: 9c 02 00 94 ; src/darwin-arm64/http.0:310 @tr_close
+; http_fail_early: (vaddr 0x1000022ac)
+22ac: e6 03 1f 2a ; src/darwin-arm64/http.0:312
+; http_return: (vaddr 0x1000022b0)
+22b0: 18 c3 01 b1 ; src/darwin-arm64/http.0:314
+22b4: 17 87 40 f8 ; src/darwin-arm64/http.0:315
+22b8: 16 87 40 f8 ; src/darwin-arm64/http.0:316
+22bc: 15 87 40 f8 ; src/darwin-arm64/http.0:317
+22c0: 14 87 40 f8 ; src/darwin-arm64/http.0:318
+22c4: 09 87 40 f8 ; src/darwin-arm64/http.0:319
+22c8: 0a 87 40 f8 ; src/darwin-arm64/http.0:320
+22cc: 1e 87 40 f8 ; src/darwin-arm64/http.0:321
+22d0: c0 03 5f d6 ; src/darwin-arm64/http.0:322
+; http_fallback: (vaddr 0x1000022d4)
+22d4: ec 03 14 aa ; src/darwin-arm64/http.0:324
+22d8: eb 03 15 aa ; src/darwin-arm64/http.0:325
+22dc: 18 c3 01 b1 ; src/darwin-arm64/http.0:326
+22e0: 17 87 40 f8 ; src/darwin-arm64/http.0:327
+22e4: 16 87 40 f8 ; src/darwin-arm64/http.0:328
+22e8: 15 87 40 f8 ; src/darwin-arm64/http.0:329
+22ec: 14 87 40 f8 ; src/darwin-arm64/http.0:330
+22f0: 09 87 40 f8 ; src/darwin-arm64/http.0:331
+22f4: 0a 87 40 f8 ; src/darwin-arm64/http.0:332
+22f8: ef 00 00 14 ; src/darwin-arm64/http.0:333 @post
+; http_now: (vaddr 0x1000022fc)
+22fc: 19 e0 3b d5 ; src/darwin-arm64/http.0:337
+2300: df 3f 03 d5 ; src/darwin-arm64/http.0:338
+2304: 46 e0 3b d5 ; src/darwin-arm64/http.0:339
+2308: 1a 7d 80 d2 ; src/darwin-arm64/http.0:340
+230c: 39 0b da 9a ; src/darwin-arm64/http.0:341
+2310: c6 08 d9 9a ; src/darwin-arm64/http.0:342
+2314: c0 03 5f d6 ; src/darwin-arm64/http.0:343
+; http_wait: (vaddr 0x100002318)
+2318: 1e 8f 1f f8 ; src/darwin-arm64/http.0:347
+; http_wait_body: (vaddr 0x10000231c)
+231c: 0b 8f 1f f8 ; src/darwin-arm64/http.0:349
+2320: 08 8f 1f f8 ; src/darwin-arm64/http.0:350
+2324: 46 41 19 b8 ; src/darwin-arm64/http.0:351
+; http_wait_again: (vaddr 0x100002328)
+2328: f5 ff ff 97 ; src/darwin-arm64/http.0:353 @http_now
+232c: df 00 00 f1 ; src/darwin-arm64/http.0:354
+2330: 04 02 00 54 ; src/darwin-arm64/http.0:355 @http_wait_bad
+2334: e8 03 17 aa ; src/darwin-arm64/http.0:356
+2338: 08 01 06 eb ; src/darwin-arm64/http.0:357
+233c: ad 01 00 54 ; src/darwin-arm64/http.0:358 @http_wait_bad
+2340: 4c c1 01 d1 ; src/darwin-arm64/http.0:359
+2344: 2b 00 80 52 ; src/darwin-arm64/http.0:360
+2348: e0 03 0c aa ; src/darwin-arm64/http.0:361
+234c: e1 03 0b aa ; src/darwin-arm64/http.0:362
+2350: e2 03 08 aa ; src/darwin-arm64/http.0:363
+2354: d0 1c 80 d2 ; src/darwin-arm64/http.0:364
+2358: 01 10 00 d4 ; src/darwin-arm64/http.0:365
+235c: 06 34 80 da ; src/darwin-arm64/http.0:366
+2360: df 10 00 31 ; src/darwin-arm64/http.0:367
+2364: 20 fe ff 54 ; src/darwin-arm64/http.0:368 @http_wait_again
+2368: df 00 00 71 ; src/darwin-arm64/http.0:369
+236c: 4c 00 00 54 ; src/darwin-arm64/http.0:370 @http_wait_done
+; http_wait_bad: (vaddr 0x100002370)
+2370: 06 00 80 12 ; src/darwin-arm64/http.0:372
+; http_wait_done: (vaddr 0x100002374)
+2374: 08 87 40 f8 ; src/darwin-arm64/http.0:374
+2378: 0b 87 40 f8 ; src/darwin-arm64/http.0:375
+237c: 1e 87 40 f8 ; src/darwin-arm64/http.0:376
+2380: c0 03 5f d6 ; src/darwin-arm64/http.0:377
+; http_send: (vaddr 0x100002384)
+2384: 1e 8f 1f f8 ; src/darwin-arm64/http.0:380
+; http_send_body: (vaddr 0x100002388)
+2388: c8 02 00 b4 ; src/darwin-arm64/http.0:382 @http_send_done
+238c: 86 00 80 52 ; src/darwin-arm64/http.0:383
+2390: e2 ff ff 97 ; src/darwin-arm64/http.0:384 @http_wait
+2394: df 00 00 71 ; src/darwin-arm64/http.0:385
+2398: e4 04 00 54 ; src/darwin-arm64/http.0:386 @http_io_bad
+239c: ec 03 16 2a ; src/darwin-arm64/http.0:387
+23a0: e0 03 0c aa ; src/darwin-arm64/http.0:388
+23a4: e1 03 0b aa ; src/darwin-arm64/http.0:389
+23a8: e2 03 08 aa ; src/darwin-arm64/http.0:390
+23ac: 90 00 80 d2 ; src/darwin-arm64/http.0:391
+23b0: 01 10 00 d4 ; src/darwin-arm64/http.0:392
+23b4: 06 34 80 da ; src/darwin-arm64/http.0:393
+23b8: df 00 00 f1 ; src/darwin-arm64/http.0:394
+23bc: 8d 00 00 54 ; src/darwin-arm64/http.0:395 @http_send_check
+23c0: 6b 01 06 ab ; src/darwin-arm64/http.0:396
+23c4: 08 01 06 eb ; src/darwin-arm64/http.0:397
+23c8: f0 ff ff 17 ; src/darwin-arm64/http.0:398 @http_send_body
+; http_send_check: (vaddr 0x1000023cc)
+23cc: df 10 00 31 ; src/darwin-arm64/http.0:400
+23d0: c0 fd ff 54 ; src/darwin-arm64/http.0:401 @http_send_body
+23d4: df 8c 00 31 ; src/darwin-arm64/http.0:402
+23d8: 80 fd ff 54 ; src/darwin-arm64/http.0:403 @http_send_body
+23dc: 16 00 00 14 ; src/darwin-arm64/http.0:404 @http_io_bad
+; http_send_done: (vaddr 0x1000023e0)
+23e0: e6 03 1f 2a ; src/darwin-arm64/http.0:406
+23e4: 1e 87 40 f8 ; src/darwin-arm64/http.0:407
+23e8: c0 03 5f d6 ; src/darwin-arm64/http.0:408
+; http_recv: (vaddr 0x1000023ec)
+23ec: 1e 8f 1f f8 ; src/darwin-arm64/http.0:410
+; http_recv_body: (vaddr 0x1000023f0)
+23f0: 26 00 80 52 ; src/darwin-arm64/http.0:412
+23f4: c9 ff ff 97 ; src/darwin-arm64/http.0:413 @http_wait
+23f8: df 00 00 71 ; src/darwin-arm64/http.0:414
+23fc: c4 01 00 54 ; src/darwin-arm64/http.0:415 @http_io_bad
+2400: ec 03 16 2a ; src/darwin-arm64/http.0:416
+2404: e0 03 0c aa ; src/darwin-arm64/http.0:417
+2408: e1 03 0b aa ; src/darwin-arm64/http.0:418
+240c: e2 03 08 aa ; src/darwin-arm64/http.0:419
+2410: 70 00 80 d2 ; src/darwin-arm64/http.0:420
+2414: 01 10 00 d4 ; src/darwin-arm64/http.0:421
+2418: 06 34 80 da ; src/darwin-arm64/http.0:422
+241c: df 10 00 31 ; src/darwin-arm64/http.0:423
+2420: 80 fe ff 54 ; src/darwin-arm64/http.0:424 @http_recv_body
+2424: df 8c 00 31 ; src/darwin-arm64/http.0:425
+2428: 40 fe ff 54 ; src/darwin-arm64/http.0:426 @http_recv_body
+242c: 1e 87 40 f8 ; src/darwin-arm64/http.0:427
+2430: c0 03 5f d6 ; src/darwin-arm64/http.0:428
+; http_io_bad: (vaddr 0x100002434)
+2434: 06 00 80 12 ; src/darwin-arm64/http.0:430
+2438: 1e 87 40 f8 ; src/darwin-arm64/http.0:431
+243c: c0 03 5f d6 ; src/darwin-arm64/http.0:432
+; http_status: (vaddr 0x100002440)
+2440: 1e 8f 1f f8 ; src/darwin-arm64/http.0:436
+; http_status_body: (vaddr 0x100002444)
+2444: e6 03 0b aa ; src/darwin-arm64/http.0:438
+2448: c6 00 0c eb ; src/darwin-arm64/http.0:439
+244c: df 40 00 f1 ; src/darwin-arm64/http.0:440
+2450: c3 0e 00 54 ; src/darwin-arm64/http.0:441 @http_status_bad
+2454: 99 01 40 b8 ; src/darwin-arm64/http.0:442
+2458: 1c 89 8a 52 ; src/darwin-arm64/http.0:443
+245c: 9c 0a aa 72 ; src/darwin-arm64/http.0:444
+2460: 3f 03 1c 6b ; src/darwin-arm64/http.0:445
+2464: 21 0e 00 54 ; src/darwin-arm64/http.0:446 @http_status_bad
+2468: 86 41 40 b8 ; src/darwin-arm64/http.0:447
+246c: fa ff 9f 52 ; src/darwin-arm64/http.0:448
+2470: fa df bf 72 ; src/darwin-arm64/http.0:449
+2474: c6 00 1a 0a ; src/darwin-arm64/http.0:450
+2478: fc 25 86 52 ; src/darwin-arm64/http.0:451
+247c: dc 05 a6 72 ; src/darwin-arm64/http.0:452
+2480: df 00 1c 6b ; src/darwin-arm64/http.0:453
+2484: 21 0d 00 54 ; src/darwin-arm64/http.0:454 @http_status_bad
+2488: 99 81 40 78 ; src/darwin-arm64/http.0:455
+248c: 1c 44 86 52 ; src/darwin-arm64/http.0:456
+2490: 3f 03 1c 6b ; src/darwin-arm64/http.0:457
+2494: a1 0c 00 54 ; src/darwin-arm64/http.0:458 @http_status_bad
+2498: 86 a1 40 38 ; src/darwin-arm64/http.0:459
+249c: c6 c0 00 71 ; src/darwin-arm64/http.0:460
+24a0: df 24 00 71 ; src/darwin-arm64/http.0:461
+24a4: 28 0c 00 54 ; src/darwin-arm64/http.0:462 @http_status_bad
+24a8: 86 b1 40 38 ; src/darwin-arm64/http.0:463
+24ac: c6 c0 00 71 ; src/darwin-arm64/http.0:464
+24b0: df 24 00 71 ; src/darwin-arm64/http.0:465
+24b4: a8 0b 00 54 ; src/darwin-arm64/http.0:466 @http_status_bad
+24b8: 8c 31 00 b1 ; src/darwin-arm64/http.0:467
+24bc: 99 01 40 38 ; src/darwin-arm64/http.0:468
+24c0: 3f 83 00 71 ; src/darwin-arm64/http.0:469
+24c4: 80 00 00 54 ; src/darwin-arm64/http.0:470 @http_status_line
+24c8: 99 01 40 38 ; src/darwin-arm64/http.0:471
+24cc: 3f 37 00 71 ; src/darwin-arm64/http.0:472
+24d0: c1 0a 00 54 ; src/darwin-arm64/http.0:473 @http_status_bad
+; http_status_line: (vaddr 0x1000024d4)
+24d4: 0e 00 80 92 ; src/darwin-arm64/http.0:475
+; http_reason_byte: (vaddr 0x1000024d8)
+24d8: 99 01 40 38 ; src/darwin-arm64/http.0:477
+24dc: 3f 37 00 71 ; src/darwin-arm64/http.0:478
+24e0: c0 00 00 54 ; src/darwin-arm64/http.0:479 @http_reason_end
+24e4: 99 01 40 38 ; src/darwin-arm64/http.0:480
+24e8: 3f 2b 00 71 ; src/darwin-arm64/http.0:481
+24ec: e0 09 00 54 ; src/darwin-arm64/http.0:482 @http_status_bad
+24f0: 8c 05 00 b1 ; src/darwin-arm64/http.0:483
+24f4: f9 ff ff 17 ; src/darwin-arm64/http.0:484 @http_reason_byte
+; http_reason_end: (vaddr 0x1000024f8)
+24f8: 99 11 40 38 ; src/darwin-arm64/http.0:486
+24fc: 3f 2b 00 71 ; src/darwin-arm64/http.0:487
+2500: 41 09 00 54 ; src/darwin-arm64/http.0:488 @http_status_bad
+2504: 8d 09 00 91 ; src/darwin-arm64/http.0:489
+; http_field: (vaddr 0x100002508)
+2508: a6 09 00 91 ; src/darwin-arm64/http.0:491
+250c: df 00 0b eb ; src/darwin-arm64/http.0:492
+2510: 60 08 00 54 ; src/darwin-arm64/http.0:493 @http_status_ok
+2514: a8 08 00 54 ; src/darwin-arm64/http.0:494 @http_status_bad
+2518: e8 03 0d aa ; src/darwin-arm64/http.0:495
+; http_field_name: (vaddr 0x10000251c)
+251c: 19 01 40 38 ; src/darwin-arm64/http.0:497
+2520: 26 1f 40 b3 ; src/darwin-arm64/http.0:498
+2524: d9 1c 00 53 ; src/darwin-arm64/http.0:499
+2528: 3f eb 00 71 ; src/darwin-arm64/http.0:500
+252c: e0 00 00 54 ; src/darwin-arm64/http.0:501 @http_field_colon
+2530: 3f 87 00 71 ; src/darwin-arm64/http.0:502
+2534: a3 07 00 54 ; src/darwin-arm64/http.0:503 @http_status_bad
+2538: 3f fb 01 71 ; src/darwin-arm64/http.0:504
+253c: 68 07 00 54 ; src/darwin-arm64/http.0:505 @http_status_bad
+2540: 08 05 00 b1 ; src/darwin-arm64/http.0:506
+2544: f6 ff ff 17 ; src/darwin-arm64/http.0:507 @http_field_name
+; http_field_colon: (vaddr 0x100002548)
+2548: e7 03 08 aa ; src/darwin-arm64/http.0:509
+254c: e7 00 0d eb ; src/darwin-arm64/http.0:510
+2550: c0 06 00 54 ; src/darwin-arm64/http.0:511 @http_status_bad
+2554: 0f 05 00 91 ; src/darwin-arm64/http.0:512
+; http_field_value: (vaddr 0x100002558)
+2558: f9 01 40 38 ; src/darwin-arm64/http.0:514
+255c: 26 1f 40 b3 ; src/darwin-arm64/http.0:515
+2560: d9 1c 00 53 ; src/darwin-arm64/http.0:516
+2564: 3f 37 00 71 ; src/darwin-arm64/http.0:517
+2568: a0 00 00 54 ; src/darwin-arm64/http.0:518 @http_field_end
+256c: 3f 2b 00 71 ; src/darwin-arm64/http.0:519
+2570: c0 05 00 54 ; src/darwin-arm64/http.0:520 @http_status_bad
+2574: ef 05 00 b1 ; src/darwin-arm64/http.0:521
+2578: f8 ff ff 17 ; src/darwin-arm64/http.0:522 @http_field_value
+; http_field_end: (vaddr 0x10000257c)
+257c: f9 11 40 38 ; src/darwin-arm64/http.0:524
+2580: 3f 2b 00 71 ; src/darwin-arm64/http.0:525
+2584: 21 05 00 54 ; src/darwin-arm64/http.0:526 @http_status_bad
+2588: ff 44 00 f1 ; src/darwin-arm64/http.0:527
+258c: c1 00 00 54 ; src/darwin-arm64/http.0:528 @http_length_name
+2590: ec 03 0d aa ; src/darwin-arm64/http.0:529
+2594: 26 be 00 10 ; src/darwin-arm64/http.0:530 @http_transfer_name
+2598: 32 00 00 94 ; src/darwin-arm64/http.0:531 @http_ieq
+259c: 66 04 00 35 ; src/darwin-arm64/http.0:532 @http_status_bad
+25a0: 1d 00 00 14 ; src/darwin-arm64/http.0:533 @http_next_field
+; http_length_name: (vaddr 0x1000025a4)
+25a4: ff 38 00 f1 ; src/darwin-arm64/http.0:535
+25a8: 61 03 00 54 ; src/darwin-arm64/http.0:536 @http_next_field
+25ac: ec 03 0d aa ; src/darwin-arm64/http.0:537
+25b0: c6 bc 00 30 ; src/darwin-arm64/http.0:538 @http_content_name
+25b4: 2b 00 00 94 ; src/darwin-arm64/http.0:539 @http_ieq
+25b8: e6 02 00 34 ; src/darwin-arm64/http.0:540 @http_next_field
+25bc: df 05 00 b1 ; src/darwin-arm64/http.0:541
+25c0: 41 03 00 54 ; src/darwin-arm64/http.0:542 @http_status_bad
+25c4: 0c 05 00 91 ; src/darwin-arm64/http.0:543
+25c8: 1b 00 00 94 ; src/darwin-arm64/http.0:544 @http_ows
+25cc: f3 03 0c aa ; src/darwin-arm64/http.0:545
+25d0: ee 03 1f 2a ; src/darwin-arm64/http.0:546
+; http_length_digit: (vaddr 0x1000025d4)
+25d4: 86 01 40 38 ; src/darwin-arm64/http.0:548
+25d8: c6 c0 00 71 ; src/darwin-arm64/http.0:549
+25dc: df 24 00 71 ; src/darwin-arm64/http.0:550
+25e0: 08 01 00 54 ; src/darwin-arm64/http.0:551 @http_length_end
+25e4: 5a 01 80 52 ; src/darwin-arm64/http.0:552
+25e8: ce 7d 1a 1b ; src/darwin-arm64/http.0:553
+25ec: ce 01 06 2b ; src/darwin-arm64/http.0:554
+25f0: df 01 48 71 ; src/darwin-arm64/http.0:555
+25f4: a8 01 00 54 ; src/darwin-arm64/http.0:556 @http_status_bad
+25f8: 8c 05 00 b1 ; src/darwin-arm64/http.0:557
+25fc: f6 ff ff 17 ; src/darwin-arm64/http.0:558 @http_length_digit
+; http_length_end: (vaddr 0x100002600)
+2600: 9f 01 13 eb ; src/darwin-arm64/http.0:560
+2604: 20 01 00 54 ; src/darwin-arm64/http.0:561 @http_status_bad
+2608: 0b 00 00 94 ; src/darwin-arm64/http.0:562 @http_ows
+260c: 9f 01 0f eb ; src/darwin-arm64/http.0:563
+2610: c1 00 00 54 ; src/darwin-arm64/http.0:564 @http_status_bad
+; http_next_field: (vaddr 0x100002614)
+2614: ed 09 00 91 ; src/darwin-arm64/http.0:566
+2618: bc ff ff 17 ; src/darwin-arm64/http.0:567 @http_field
+; http_status_ok: (vaddr 0x10000261c)
+261c: e6 03 0e aa ; src/darwin-arm64/http.0:569
+2620: 1e 87 40 f8 ; src/darwin-arm64/http.0:570
+2624: c0 03 5f d6 ; src/darwin-arm64/http.0:571
+; http_status_bad: (vaddr 0x100002628)
+2628: 26 00 80 92 ; src/darwin-arm64/http.0:573
+262c: 1e 87 40 f8 ; src/darwin-arm64/http.0:574
+2630: c0 03 5f d6 ; src/darwin-arm64/http.0:575
+; http_ows: (vaddr 0x100002634)
+2634: 1e 8f 1f f8 ; src/darwin-arm64/http.0:578
+; http_ows_body: (vaddr 0x100002638)
+2638: 99 01 40 38 ; src/darwin-arm64/http.0:580
+263c: 3f 83 00 71 ; src/darwin-arm64/http.0:581
+2640: 80 00 00 54 ; src/darwin-arm64/http.0:582 @http_ows_skip
+2644: 99 01 40 38 ; src/darwin-arm64/http.0:583
+2648: 3f 27 00 71 ; src/darwin-arm64/http.0:584
+264c: 61 00 00 54 ; src/darwin-arm64/http.0:585 @http_ows_done
+; http_ows_skip: (vaddr 0x100002650)
+2650: 8c 05 00 b1 ; src/darwin-arm64/http.0:587
+2654: f9 ff ff 17 ; src/darwin-arm64/http.0:588 @http_ows_body
+; http_ows_done: (vaddr 0x100002658)
+2658: 1e 87 40 f8 ; src/darwin-arm64/http.0:590
+265c: c0 03 5f d6 ; src/darwin-arm64/http.0:591
+; http_ieq: (vaddr 0x100002660)
+2660: 1e 8f 1f f8 ; src/darwin-arm64/http.0:594
+; http_ieq_body: (vaddr 0x100002664)
+2664: 99 01 40 38 ; src/darwin-arm64/http.0:596
+2668: 33 1f 40 b3 ; src/darwin-arm64/http.0:597
+266c: 79 1e 00 53 ; src/darwin-arm64/http.0:598
+2670: 1a 04 80 52 ; src/darwin-arm64/http.0:599
+2674: 39 03 1a 2a ; src/darwin-arm64/http.0:600
+2678: 33 1f 40 b3 ; src/darwin-arm64/http.0:601
+267c: 79 1e 00 53 ; src/darwin-arm64/http.0:602
+2680: da 00 40 38 ; src/darwin-arm64/http.0:603
+2684: 3f 03 1a 6b ; src/darwin-arm64/http.0:604
+2688: 01 01 00 54 ; src/darwin-arm64/http.0:605 @http_ieq_no
+268c: 8c 05 00 b1 ; src/darwin-arm64/http.0:606
+2690: c6 04 00 b1 ; src/darwin-arm64/http.0:607
+2694: e7 04 00 f1 ; src/darwin-arm64/http.0:608
+2698: 61 fe ff 54 ; src/darwin-arm64/http.0:609 @http_ieq_body
+269c: 26 00 80 52 ; src/darwin-arm64/http.0:610
+26a0: 1e 87 40 f8 ; src/darwin-arm64/http.0:611
+26a4: c0 03 5f d6 ; src/darwin-arm64/http.0:612
+; http_ieq_no: (vaddr 0x1000026a8)
+26a8: e6 03 1f 2a ; src/darwin-arm64/http.0:614
+26ac: 1e 87 40 f8 ; src/darwin-arm64/http.0:615
+26b0: c0 03 5f d6 ; src/darwin-arm64/http.0:616
+; post: (vaddr 0x1000026b4)
+26b4: 0a 8f 1f f8 ; src/darwin-arm64/transport.0:4
+26b8: ea 03 18 aa ; src/darwin-arm64/transport.0:5
+26bc: 14 8f 1f f8 ; src/darwin-arm64/transport.0:6
+26c0: 15 8f 1f f8 ; src/darwin-arm64/transport.0:7
+26c4: 16 8f 1f f8 ; src/darwin-arm64/transport.0:8
+26c8: f4 03 0c aa ; src/darwin-arm64/transport.0:9
+26cc: f6 03 0b aa ; src/darwin-arm64/transport.0:10
+26d0: 53 01 00 94 ; src/darwin-arm64/transport.0:11 @tr_memfd
+26d4: df 00 00 71 ; src/darwin-arm64/transport.0:12
+26d8: 24 09 00 54 ; src/darwin-arm64/transport.0:13 @tr_post_early
+26dc: f5 03 06 2a ; src/darwin-arm64/transport.0:14
+26e0: ec 03 16 aa ; src/darwin-arm64/transport.0:15
+26e4: 29 f8 ff 97 ; src/darwin-arm64/transport.0:16 @strlen
+26e8: eb 03 16 aa ; src/darwin-arm64/transport.0:17
+26ec: e8 03 06 aa ; src/darwin-arm64/transport.0:18
+26f0: ec 03 15 2a ; src/darwin-arm64/transport.0:19
+26f4: 9b 01 00 94 ; src/darwin-arm64/transport.0:20 @tr_write
+26f8: e6 07 00 35 ; src/darwin-arm64/transport.0:21 @tr_post_bad_body
+26fc: ec 03 15 2a ; src/darwin-arm64/transport.0:22
+2700: 8d 01 00 94 ; src/darwin-arm64/transport.0:23 @tr_rewind
+2704: 86 07 00 35 ; src/darwin-arm64/transport.0:24 @tr_post_bad_body
+2708: 90 00 00 94 ; src/darwin-arm64/transport.0:25 @tr_auth
+270c: f6 03 06 2a ; src/darwin-arm64/transport.0:26
+2710: 1f 8f 1f f8 ; src/darwin-arm64/transport.0:28
+2714: 14 8f 1f f8 ; src/darwin-arm64/transport.0:29
+2718: 46 b9 00 10 ; src/darwin-arm64/transport.0:30 @tr_arg_end
+271c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:31
+2720: 46 b7 00 50 ; src/darwin-arm64/transport.0:32 @tr_data_value
+2724: 06 8f 1f f8 ; src/darwin-arm64/transport.0:33
+2728: a6 b6 00 10 ; src/darwin-arm64/transport.0:34 @tr_data_arg
+272c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:35
+2730: 26 b7 00 50 ; src/darwin-arm64/transport.0:36 @tr_json_header
+2734: 06 8f 1f f8 ; src/darwin-arm64/transport.0:37
+2738: a6 b6 00 30 ; src/darwin-arm64/transport.0:38 @tr_header_arg
+273c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:39
+2740: df 02 00 71 ; src/darwin-arm64/transport.0:40
+2744: a4 00 00 54 ; src/darwin-arm64/transport.0:41 @tr_post_common
+2748: 66 b7 00 30 ; src/darwin-arm64/transport.0:42 @tr_auth_header
+274c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:43
+2750: e6 b5 00 30 ; src/darwin-arm64/transport.0:44 @tr_header_arg
+2754: 06 8f 1f f8 ; src/darwin-arm64/transport.0:45
+; tr_post_common: (vaddr 0x100002758)
+2758: 06 b5 00 10 ; src/darwin-arm64/transport.0:47 @tr_curl_secs
+275c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:48
+2760: 66 b4 00 30 ; src/darwin-arm64/transport.0:49 @tr_max_time
+2764: 06 8f 1f f8 ; src/darwin-arm64/transport.0:50
+2768: 06 b4 00 70 ; src/darwin-arm64/transport.0:51 @tr_all_hosts
+276c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:52
+2770: 86 b3 00 30 ; src/darwin-arm64/transport.0:53 @tr_no_proxy
+2774: 06 8f 1f f8 ; src/darwin-arm64/transport.0:54
+2778: e6 b2 00 30 ; src/darwin-arm64/transport.0:55 @tr_protocols
+277c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:56
+2780: 66 b2 00 30 ; src/darwin-arm64/transport.0:57 @tr_proto
+2784: 06 8f 1f f8 ; src/darwin-arm64/transport.0:58
+2788: c6 b1 00 70 ; src/darwin-arm64/transport.0:59 @tr_globoff
+278c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:60
+2790: 86 b9 00 70 ; src/darwin-arm64/transport.0:61 @tr_fail_http
+2794: 06 8f 1f f8 ; src/darwin-arm64/transport.0:62
+2798: 06 b1 00 50 ; src/darwin-arm64/transport.0:63 @tr_silent
+279c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:64
+27a0: 86 b0 00 10 ; src/darwin-arm64/transport.0:65 @tr_disable
+27a4: 06 8f 1f f8 ; src/darwin-arm64/transport.0:66
+27a8: cc af 00 50 ; src/darwin-arm64/transport.0:67 @tr_curl
+27ac: 0c 8f 1f f8 ; src/darwin-arm64/transport.0:68
+27b0: eb 03 18 aa ; src/darwin-arm64/transport.0:69
+27b4: e8 03 15 2a ; src/darwin-arm64/transport.0:70
+27b8: e7 03 16 2a ; src/darwin-arm64/transport.0:71
+27bc: 7e 01 00 94 ; src/darwin-arm64/transport.0:72 @tr_run
+27c0: c6 00 08 2a ; src/darwin-arm64/transport.0:73
+27c4: f4 03 06 2a ; src/darwin-arm64/transport.0:74
+27c8: df 02 00 71 ; src/darwin-arm64/transport.0:75
+27cc: 64 00 00 54 ; src/darwin-arm64/transport.0:76 @tr_post_close_body
+27d0: ec 03 16 2a ; src/darwin-arm64/transport.0:77
+27d4: 51 01 00 94 ; src/darwin-arm64/transport.0:78 @tr_close
+; tr_post_close_body: (vaddr 0x1000027d8)
+27d8: ec 03 15 2a ; src/darwin-arm64/transport.0:80
+27dc: 4f 01 00 94 ; src/darwin-arm64/transport.0:81 @tr_close
+27e0: e6 03 1f 2a ; src/darwin-arm64/transport.0:82
+27e4: f4 00 00 35 ; src/darwin-arm64/transport.0:83 @tr_post_done
+27e8: a6 60 00 b0 ; src/darwin-arm64/transport.0:84 @tr_output
+27ec: c6 f4 02 91 ; src/darwin-arm64/transport.0:85 @tr_output
+27f0: 04 00 00 14 ; src/darwin-arm64/transport.0:86 @tr_post_done
+; tr_post_bad_body: (vaddr 0x1000027f4)
+27f4: ec 03 15 2a ; src/darwin-arm64/transport.0:88
+27f8: 48 01 00 94 ; src/darwin-arm64/transport.0:89 @tr_close
+; tr_post_early: (vaddr 0x1000027fc)
+27fc: e6 03 1f 2a ; src/darwin-arm64/transport.0:91
+; tr_post_done: (vaddr 0x100002800)
+2800: 58 61 00 d1 ; src/darwin-arm64/transport.0:93
+2804: 16 87 40 f8 ; src/darwin-arm64/transport.0:94
+2808: 15 87 40 f8 ; src/darwin-arm64/transport.0:95
+280c: 14 87 40 f8 ; src/darwin-arm64/transport.0:96
+2810: 0a 87 40 f8 ; src/darwin-arm64/transport.0:97
+2814: 1e 87 40 f8 ; src/darwin-arm64/transport.0:98
+2818: c0 03 5f d6 ; src/darwin-arm64/transport.0:99
+; shell: (vaddr 0x10000281c)
+281c: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:103
+; shell_body: (vaddr 0x100002820)
+2820: 0a 8f 1f f8 ; src/darwin-arm64/transport.0:105
+2824: ea 03 18 aa ; src/darwin-arm64/transport.0:106
+2828: 14 8f 1f f8 ; src/darwin-arm64/transport.0:107
+282c: f4 03 0c aa ; src/darwin-arm64/transport.0:108
+2830: 18 83 00 f1 ; src/darwin-arm64/transport.0:109
+2834: e6 03 0b 2a ; src/darwin-arm64/transport.0:110
+2838: 46 00 00 35 ; src/darwin-arm64/transport.0:111 @tr_duration
+283c: c6 03 80 52 ; src/darwin-arm64/transport.0:112
+; tr_duration: (vaddr 0x100002840)
+2840: 47 25 00 d1 ; src/darwin-arm64/transport.0:114
+2844: ff 00 00 38 ; src/darwin-arm64/transport.0:115
+2848: 4d 01 80 52 ; src/darwin-arm64/transport.0:116
+; tr_duration_digit: (vaddr 0x10000284c)
+284c: e8 03 1f 2a ; src/darwin-arm64/transport.0:118
+2850: d9 08 cd 1a ; src/darwin-arm64/transport.0:119
+2854: 28 9b 0d 1b ; src/darwin-arm64/transport.0:120
+2858: e6 03 19 2a ; src/darwin-arm64/transport.0:121
+285c: 19 1d 00 53 ; src/darwin-arm64/transport.0:122
+2860: 39 c3 00 31 ; src/darwin-arm64/transport.0:123
+2864: 28 1f 40 b3 ; src/darwin-arm64/transport.0:124
+2868: e7 04 00 f1 ; src/darwin-arm64/transport.0:125
+286c: e8 00 00 38 ; src/darwin-arm64/transport.0:126
+2870: e6 fe ff 35 ; src/darwin-arm64/transport.0:127 @tr_duration_digit
+2874: 1f 8f 1f f8 ; src/darwin-arm64/transport.0:128
+2878: 14 8f 1f f8 ; src/darwin-arm64/transport.0:129
+287c: 06 a9 00 70 ; src/darwin-arm64/transport.0:130 @tr_bash_c
+2880: 06 8f 1f f8 ; src/darwin-arm64/transport.0:131
+2884: 26 a7 00 50 ; src/darwin-arm64/transport.0:132 @tr_bash
+2888: 06 8f 1f f8 ; src/darwin-arm64/transport.0:133
+288c: 07 8f 1f f8 ; src/darwin-arm64/transport.0:134
+2890: 86 ad 00 10 ; src/darwin-arm64/transport.0:135 @tr_arg_end
+2894: 06 8f 1f f8 ; src/darwin-arm64/transport.0:136
+2898: a6 a7 00 70 ; src/darwin-arm64/transport.0:137 @tr_kill_after
+289c: 06 8f 1f f8 ; src/darwin-arm64/transport.0:138
+28a0: ac a6 00 10 ; src/darwin-arm64/transport.0:139 @tr_timeout
+28a4: 0c 8f 1f f8 ; src/darwin-arm64/transport.0:140
+28a8: eb 03 18 aa ; src/darwin-arm64/transport.0:141
+28ac: 08 00 80 12 ; src/darwin-arm64/transport.0:142
+28b0: 07 00 80 12 ; src/darwin-arm64/transport.0:143
+28b4: 40 01 00 94 ; src/darwin-arm64/transport.0:144 @tr_run
+28b8: f4 03 08 2a ; src/darwin-arm64/transport.0:145
+28bc: e6 00 00 34 ; src/darwin-arm64/transport.0:146 @tr_shell_trunc
+28c0: 2b ae 00 30 ; src/darwin-arm64/transport.0:147 @tr_shell_failed
+28c4: 1c 80 8f 52 ; src/darwin-arm64/transport.0:148
+28c8: df 00 1c 6b ; src/darwin-arm64/transport.0:149
+28cc: 41 00 00 54 ; src/darwin-arm64/transport.0:150 @tr_shell_err_append
+28d0: 4b ae 00 10 ; src/darwin-arm64/transport.0:151 @tr_shell_timeout
+; tr_shell_err_append: (vaddr 0x1000028d4)
+28d4: 0b 00 00 94 ; src/darwin-arm64/transport.0:153 @tr_append
+; tr_shell_trunc: (vaddr 0x1000028d8)
+28d8: 74 00 00 34 ; src/darwin-arm64/transport.0:155 @tr_shell_done
+28dc: 8b ae 00 50 ; src/darwin-arm64/transport.0:156 @tr_shell_truncated
+28e0: 08 00 00 94 ; src/darwin-arm64/transport.0:157 @tr_append
+; tr_shell_done: (vaddr 0x1000028e4)
+28e4: a6 60 00 b0 ; src/darwin-arm64/transport.0:159 @tr_output
+28e8: c6 f4 02 91 ; src/darwin-arm64/transport.0:160 @tr_output
+28ec: 58 21 00 d1 ; src/darwin-arm64/transport.0:161
+28f0: 14 87 40 f8 ; src/darwin-arm64/transport.0:162
+28f4: 0a 87 40 f8 ; src/darwin-arm64/transport.0:163
+28f8: 1e 87 40 f8 ; src/darwin-arm64/transport.0:164
+28fc: c0 03 5f d6 ; src/darwin-arm64/transport.0:165
+; tr_append: (vaddr 0x100002900)
+2900: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:168
+; tr_append_body: (vaddr 0x100002904)
+2904: 0b 8f 1f f8 ; src/darwin-arm64/transport.0:170
+2908: ac 60 00 b0 ; src/darwin-arm64/transport.0:171 @tr_output
+290c: 8c f5 02 91 ; src/darwin-arm64/transport.0:172 @tr_output
+2910: 9e f7 ff 97 ; src/darwin-arm64/transport.0:173 @strlen
+2914: 0b 87 40 f8 ; src/darwin-arm64/transport.0:174
+2918: ac 60 00 b0 ; src/darwin-arm64/transport.0:175 @tr_output
+291c: 8c f5 02 91 ; src/darwin-arm64/transport.0:176 @tr_output
+2920: 8c 01 06 ab ; src/darwin-arm64/transport.0:177
+; tr_append_byte: (vaddr 0x100002924)
+2924: 79 01 40 38 ; src/darwin-arm64/transport.0:179
+2928: 26 1f 40 b3 ; src/darwin-arm64/transport.0:180
+292c: 86 01 00 38 ; src/darwin-arm64/transport.0:181
+2930: 6b 05 00 b1 ; src/darwin-arm64/transport.0:182
+2934: 8c 05 00 b1 ; src/darwin-arm64/transport.0:183
+2938: d9 1c 08 53 ; src/darwin-arm64/transport.0:184
+293c: 59 ff ff 35 ; src/darwin-arm64/transport.0:185 @tr_append_byte
+2940: 1e 87 40 f8 ; src/darwin-arm64/transport.0:186
+2944: c0 03 5f d6 ; src/darwin-arm64/transport.0:187
+; tr_auth: (vaddr 0x100002948)
+2948: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:190
+; tr_auth_body: (vaddr 0x10000294c)
+294c: 15 8f 1f f8 ; src/darwin-arm64/transport.0:192
+2950: 16 8f 1f f8 ; src/darwin-arm64/transport.0:193
+2954: 6c a7 00 70 ; src/darwin-arm64/transport.0:194 @tr_base_env
+2958: 39 00 00 94 ; src/darwin-arm64/transport.0:195 @tr_getenv
+295c: 66 06 00 b4 ; src/darwin-arm64/transport.0:196 @tr_auth_none
+2960: eb 03 06 aa ; src/darwin-arm64/transport.0:197
+2964: ec 03 14 aa ; src/darwin-arm64/transport.0:198
+2968: 4e 00 00 94 ; src/darwin-arm64/transport.0:199 @tr_baseok
+296c: e6 05 00 34 ; src/darwin-arm64/transport.0:200 @tr_auth_none
+2970: 2c a7 00 10 ; src/darwin-arm64/transport.0:201 @tr_key_env
+2974: 32 00 00 94 ; src/darwin-arm64/transport.0:202 @tr_getenv
+2978: 86 05 00 b4 ; src/darwin-arm64/transport.0:203 @tr_auth_none
+297c: f6 03 06 aa ; src/darwin-arm64/transport.0:204
+2980: e7 03 06 aa ; src/darwin-arm64/transport.0:205
+; tr_key_scan: (vaddr 0x100002984)
+2984: e8 00 40 38 ; src/darwin-arm64/transport.0:207
+2988: 19 1d 08 53 ; src/darwin-arm64/transport.0:208
+298c: 19 01 00 34 ; src/darwin-arm64/transport.0:209 @tr_key_end
+2990: 19 1d 00 53 ; src/darwin-arm64/transport.0:210
+2994: 3f 87 00 71 ; src/darwin-arm64/transport.0:211
+2998: 83 04 00 54 ; src/darwin-arm64/transport.0:212 @tr_auth_none
+299c: 3f fb 01 71 ; src/darwin-arm64/transport.0:213
+29a0: 48 04 00 54 ; src/darwin-arm64/transport.0:214 @tr_auth_none
+29a4: e7 04 00 b1 ; src/darwin-arm64/transport.0:215
+29a8: f7 ff ff 17 ; src/darwin-arm64/transport.0:216 @tr_key_scan
+; tr_key_end: (vaddr 0x1000029ac)
+29ac: e7 00 16 eb ; src/darwin-arm64/transport.0:218
+29b0: c0 03 00 54 ; src/darwin-arm64/transport.0:219 @tr_auth_none
+29b4: 07 8f 1f f8 ; src/darwin-arm64/transport.0:220
+29b8: 99 00 00 94 ; src/darwin-arm64/transport.0:221 @tr_memfd
+29bc: 07 87 40 f8 ; src/darwin-arm64/transport.0:222
+29c0: df 00 00 71 ; src/darwin-arm64/transport.0:223
+29c4: 24 03 00 54 ; src/darwin-arm64/transport.0:224 @tr_auth_none
+29c8: f5 03 06 2a ; src/darwin-arm64/transport.0:225
+29cc: 07 8f 1f f8 ; src/darwin-arm64/transport.0:226
+29d0: ec 03 06 2a ; src/darwin-arm64/transport.0:227
+29d4: cb a4 00 10 ; src/darwin-arm64/transport.0:228 @tr_bearer
+29d8: c8 02 80 52 ; src/darwin-arm64/transport.0:229
+29dc: e1 00 00 94 ; src/darwin-arm64/transport.0:230 @tr_write
+29e0: 08 87 40 f8 ; src/darwin-arm64/transport.0:231
+29e4: e6 01 00 35 ; src/darwin-arm64/transport.0:232 @tr_auth_bad
+29e8: ec 03 15 2a ; src/darwin-arm64/transport.0:233
+29ec: eb 03 16 aa ; src/darwin-arm64/transport.0:234
+29f0: dc 00 00 94 ; src/darwin-arm64/transport.0:235 @tr_write
+29f4: 66 01 00 35 ; src/darwin-arm64/transport.0:236 @tr_auth_bad
+29f8: ec 03 15 2a ; src/darwin-arm64/transport.0:237
+29fc: 2b a4 00 70 ; src/darwin-arm64/transport.0:238 @tr_linefeed
+2a00: 28 00 80 52 ; src/darwin-arm64/transport.0:239
+2a04: d7 00 00 94 ; src/darwin-arm64/transport.0:240 @tr_write
+2a08: c6 00 00 35 ; src/darwin-arm64/transport.0:241 @tr_auth_bad
+2a0c: ec 03 15 2a ; src/darwin-arm64/transport.0:242
+2a10: c9 00 00 94 ; src/darwin-arm64/transport.0:243 @tr_rewind
+2a14: 66 00 00 35 ; src/darwin-arm64/transport.0:244 @tr_auth_bad
+2a18: e6 03 15 2a ; src/darwin-arm64/transport.0:245
+2a1c: 04 00 00 14 ; src/darwin-arm64/transport.0:246 @tr_auth_done
+; tr_auth_bad: (vaddr 0x100002a20)
+2a20: ec 03 15 2a ; src/darwin-arm64/transport.0:248
+2a24: bd 00 00 94 ; src/darwin-arm64/transport.0:249 @tr_close
+; tr_auth_none: (vaddr 0x100002a28)
+2a28: 06 00 80 12 ; src/darwin-arm64/transport.0:251
+; tr_auth_done: (vaddr 0x100002a2c)
+2a2c: 16 87 40 f8 ; src/darwin-arm64/transport.0:253
+2a30: 15 87 40 f8 ; src/darwin-arm64/transport.0:254
+2a34: 1e 87 40 f8 ; src/darwin-arm64/transport.0:255
+2a38: c0 03 5f d6 ; src/darwin-arm64/transport.0:256
+; tr_getenv: (vaddr 0x100002a3c)
+2a3c: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:259
+; tr_getenv_body: (vaddr 0x100002a40)
+2a40: 1b ae 00 10 ; src/darwin-arm64/transport.0:261 @envp
+2a44: 6d 03 40 f8 ; src/darwin-arm64/transport.0:262
+2a48: 6d 02 00 b4 ; src/darwin-arm64/transport.0:263 @tr_env_none
+; tr_env_next: (vaddr 0x100002a4c)
+2a4c: ab 01 40 f8 ; src/darwin-arm64/transport.0:265
+2a50: 2b 02 00 b4 ; src/darwin-arm64/transport.0:266 @tr_env_none
+2a54: ad 21 00 b1 ; src/darwin-arm64/transport.0:267
+2a58: e7 03 0c aa ; src/darwin-arm64/transport.0:268
+; tr_env_compare: (vaddr 0x100002a5c)
+2a5c: f9 00 40 38 ; src/darwin-arm64/transport.0:270
+2a60: 26 1f 40 b3 ; src/darwin-arm64/transport.0:271
+2a64: d9 1c 08 53 ; src/darwin-arm64/transport.0:272
+2a68: 19 01 00 34 ; src/darwin-arm64/transport.0:273 @tr_env_found
+2a6c: d9 1c 00 53 ; src/darwin-arm64/transport.0:274
+2a70: 7a 01 40 38 ; src/darwin-arm64/transport.0:275
+2a74: 3f 03 1a 6b ; src/darwin-arm64/transport.0:276
+2a78: a1 fe ff 54 ; src/darwin-arm64/transport.0:277 @tr_env_next
+2a7c: e7 04 00 b1 ; src/darwin-arm64/transport.0:278
+2a80: 6b 05 00 b1 ; src/darwin-arm64/transport.0:279
+2a84: f6 ff ff 17 ; src/darwin-arm64/transport.0:280 @tr_env_compare
+; tr_env_found: (vaddr 0x100002a88)
+2a88: e6 03 0b aa ; src/darwin-arm64/transport.0:282
+2a8c: 1e 87 40 f8 ; src/darwin-arm64/transport.0:283
+2a90: c0 03 5f d6 ; src/darwin-arm64/transport.0:284
+; tr_env_none: (vaddr 0x100002a94)
+2a94: e6 03 1f 2a ; src/darwin-arm64/transport.0:286
+2a98: 1e 87 40 f8 ; src/darwin-arm64/transport.0:287
+2a9c: c0 03 5f d6 ; src/darwin-arm64/transport.0:288
+; tr_baseok: (vaddr 0x100002aa0)
+2aa0: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:292
+; tr_baseok_body: (vaddr 0x100002aa4)
+2aa4: e6 03 1f 2a ; src/darwin-arm64/transport.0:294
+2aa8: 79 01 40 38 ; src/darwin-arm64/transport.0:295
+2aac: 3f a3 01 71 ; src/darwin-arm64/transport.0:296
+2ab0: 21 0b 00 54 ; src/darwin-arm64/transport.0:297 @tr_base_return
+2ab4: 79 11 40 38 ; src/darwin-arm64/transport.0:298
+2ab8: 3f d3 01 71 ; src/darwin-arm64/transport.0:299
+2abc: c1 0a 00 54 ; src/darwin-arm64/transport.0:300 @tr_base_return
+2ac0: 79 21 40 38 ; src/darwin-arm64/transport.0:301
+2ac4: 3f d3 01 71 ; src/darwin-arm64/transport.0:302
+2ac8: 61 0a 00 54 ; src/darwin-arm64/transport.0:303 @tr_base_return
+2acc: 79 31 40 38 ; src/darwin-arm64/transport.0:304
+2ad0: 3f c3 01 71 ; src/darwin-arm64/transport.0:305
+2ad4: 01 0a 00 54 ; src/darwin-arm64/transport.0:306 @tr_base_return
+2ad8: 67 11 00 91 ; src/darwin-arm64/transport.0:307
+2adc: f9 00 40 38 ; src/darwin-arm64/transport.0:308
+2ae0: 3f cf 01 71 ; src/darwin-arm64/transport.0:309
+2ae4: 41 00 00 54 ; src/darwin-arm64/transport.0:310 @tr_base_colon
+2ae8: e7 04 00 b1 ; src/darwin-arm64/transport.0:311
+; tr_base_colon: (vaddr 0x100002aec)
+2aec: f9 00 40 38 ; src/darwin-arm64/transport.0:313
+2af0: 3f eb 00 71 ; src/darwin-arm64/transport.0:314
+2af4: 01 09 00 54 ; src/darwin-arm64/transport.0:315 @tr_base_return
+2af8: f9 10 40 38 ; src/darwin-arm64/transport.0:316
+2afc: 3f bf 00 71 ; src/darwin-arm64/transport.0:317
+2b00: a1 08 00 54 ; src/darwin-arm64/transport.0:318 @tr_base_return
+2b04: f9 20 40 38 ; src/darwin-arm64/transport.0:319
+2b08: 3f bf 00 71 ; src/darwin-arm64/transport.0:320
+2b0c: 41 08 00 54 ; src/darwin-arm64/transport.0:321 @tr_base_return
+2b10: e7 0c 00 b1 ; src/darwin-arm64/transport.0:322
+2b14: f9 00 40 38 ; src/darwin-arm64/transport.0:323
+2b18: f9 07 00 34 ; src/darwin-arm64/transport.0:324 @tr_base_return
+2b1c: f9 00 40 38 ; src/darwin-arm64/transport.0:325
+2b20: 3f bf 00 71 ; src/darwin-arm64/transport.0:326
+2b24: 80 07 00 54 ; src/darwin-arm64/transport.0:327 @tr_base_return
+2b28: ee 03 1f 2a ; src/darwin-arm64/transport.0:328
+; tr_base_compare: (vaddr 0x100002b2c)
+2b2c: 79 01 40 38 ; src/darwin-arm64/transport.0:330
+2b30: 28 1f 40 b3 ; src/darwin-arm64/transport.0:331
+2b34: 19 1d 08 53 ; src/darwin-arm64/transport.0:332
+2b38: f9 03 00 34 ; src/darwin-arm64/transport.0:333 @tr_base_boundary
+2b3c: 19 1d 00 53 ; src/darwin-arm64/transport.0:334
+2b40: 9a 01 40 38 ; src/darwin-arm64/transport.0:335
+2b44: 3f 03 1a 6b ; src/darwin-arm64/transport.0:336
+2b48: 61 06 00 54 ; src/darwin-arm64/transport.0:337 @tr_base_return
+2b4c: 19 1d 00 53 ; src/darwin-arm64/transport.0:338
+2b50: 3f 87 00 71 ; src/darwin-arm64/transport.0:339
+2b54: 03 06 00 54 ; src/darwin-arm64/transport.0:340 @tr_base_return
+2b58: 3f fb 01 71 ; src/darwin-arm64/transport.0:341
+2b5c: c8 05 00 54 ; src/darwin-arm64/transport.0:342 @tr_base_return
+2b60: 3f ff 00 71 ; src/darwin-arm64/transport.0:343
+2b64: 80 05 00 54 ; src/darwin-arm64/transport.0:344 @tr_base_return
+2b68: 3f 8f 00 71 ; src/darwin-arm64/transport.0:345
+2b6c: 40 05 00 54 ; src/darwin-arm64/transport.0:346 @tr_base_return
+2b70: 3f 73 01 71 ; src/darwin-arm64/transport.0:347
+2b74: 00 05 00 54 ; src/darwin-arm64/transport.0:348 @tr_base_return
+2b78: 7f 01 07 eb ; src/darwin-arm64/transport.0:349
+2b7c: 43 01 00 54 ; src/darwin-arm64/transport.0:350 @tr_base_advance
+2b80: 3f bf 00 71 ; src/darwin-arm64/transport.0:351
+2b84: 61 00 00 54 ; src/darwin-arm64/transport.0:352 @tr_base_auth_char
+2b88: 07 00 80 92 ; src/darwin-arm64/transport.0:353
+2b8c: 06 00 00 14 ; src/darwin-arm64/transport.0:354 @tr_base_advance
+; tr_base_auth_char: (vaddr 0x100002b90)
+2b90: 19 1d 00 53 ; src/darwin-arm64/transport.0:356
+2b94: 3f 03 01 71 ; src/darwin-arm64/transport.0:357
+2b98: e0 03 00 54 ; src/darwin-arm64/transport.0:358 @tr_base_return
+2b9c: 3f 97 00 71 ; src/darwin-arm64/transport.0:359
+2ba0: a0 03 00 54 ; src/darwin-arm64/transport.0:360 @tr_base_return
+; tr_base_advance: (vaddr 0x100002ba4)
+2ba4: 0e 1d 40 b3 ; src/darwin-arm64/transport.0:362
+2ba8: 6b 05 00 b1 ; src/darwin-arm64/transport.0:363
+2bac: 8c 05 00 b1 ; src/darwin-arm64/transport.0:364
+2bb0: df ff ff 17 ; src/darwin-arm64/transport.0:365 @tr_base_compare
+; tr_base_boundary: (vaddr 0x100002bb4)
+2bb4: 99 01 40 38 ; src/darwin-arm64/transport.0:367
+2bb8: 28 1f 40 b3 ; src/darwin-arm64/transport.0:368
+2bbc: 19 1d 08 53 ; src/darwin-arm64/transport.0:369
+2bc0: 99 02 00 34 ; src/darwin-arm64/transport.0:370 @tr_base_ok
+2bc4: d9 1d 00 53 ; src/darwin-arm64/transport.0:371
+2bc8: 3f bf 00 71 ; src/darwin-arm64/transport.0:372
+2bcc: 80 00 00 54 ; src/darwin-arm64/transport.0:373 @tr_base_url_scan
+2bd0: 19 1d 00 53 ; src/darwin-arm64/transport.0:374
+2bd4: 3f bf 00 71 ; src/darwin-arm64/transport.0:375
+2bd8: e1 01 00 54 ; src/darwin-arm64/transport.0:376 @tr_base_return
+; tr_base_url_scan: (vaddr 0x100002bdc)
+2bdc: 99 01 40 38 ; src/darwin-arm64/transport.0:378
+2be0: 28 1f 40 b3 ; src/darwin-arm64/transport.0:379
+2be4: 19 1d 08 53 ; src/darwin-arm64/transport.0:380
+2be8: 59 01 00 34 ; src/darwin-arm64/transport.0:381 @tr_base_ok
+2bec: 19 1d 00 53 ; src/darwin-arm64/transport.0:382
+2bf0: 3f 87 00 71 ; src/darwin-arm64/transport.0:383
+2bf4: 03 01 00 54 ; src/darwin-arm64/transport.0:384 @tr_base_return
+2bf8: 3f fb 01 71 ; src/darwin-arm64/transport.0:385
+2bfc: c8 00 00 54 ; src/darwin-arm64/transport.0:386 @tr_base_return
+2c00: 3f 73 01 71 ; src/darwin-arm64/transport.0:387
+2c04: 80 00 00 54 ; src/darwin-arm64/transport.0:388 @tr_base_return
+2c08: 8c 05 00 b1 ; src/darwin-arm64/transport.0:389
+2c0c: f4 ff ff 17 ; src/darwin-arm64/transport.0:390 @tr_base_url_scan
+; tr_base_ok: (vaddr 0x100002c10)
+2c10: 26 00 80 52 ; src/darwin-arm64/transport.0:392
+; tr_base_return: (vaddr 0x100002c14)
+2c14: 1e 87 40 f8 ; src/darwin-arm64/transport.0:394
+2c18: c0 03 5f d6 ; src/darwin-arm64/transport.0:395
+; tr_memfd: (vaddr 0x100002c1c)
+2c1c: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:398
+; tr_memfd_body: (vaddr 0x100002c20)
+2c20: 90 02 80 d2 ; src/darwin-arm64/transport.0:401
+2c24: 01 10 00 d4 ; src/darwin-arm64/transport.0:402
+2c28: 47 e0 3b d5 ; src/darwin-arm64/transport.0:403
+2c2c: 00 00 07 4a ; src/darwin-arm64/transport.0:404
+2c30: ac 70 00 b0 ; src/darwin-arm64/transport.0:405 @tr_tmp
+2c34: 8c f5 04 91 ; src/darwin-arm64/transport.0:406 @tr_tmp
+2c38: 0b 00 00 b0 ; src/darwin-arm64/transport.0:407 @tr_tmp_prefix
+2c3c: 6b 29 3b 91 ; src/darwin-arm64/transport.0:408 @tr_tmp_prefix
+2c40: a2 01 80 d2 ; src/darwin-arm64/transport.0:409
+; tmp_copy: (vaddr 0x100002c44)
+2c44: 63 15 40 38 ; src/darwin-arm64/transport.0:411
+2c48: 83 15 00 38 ; src/darwin-arm64/transport.0:412
+2c4c: 42 04 00 f1 ; src/darwin-arm64/transport.0:413
+2c50: a1 ff ff 54 ; src/darwin-arm64/transport.0:414 @tmp_copy
+2c54: 02 01 80 d2 ; src/darwin-arm64/transport.0:415
+; tmp_digit: (vaddr 0x100002c58)
+2c58: 03 0c 00 53 ; src/darwin-arm64/transport.0:417
+2c5c: 63 04 01 91 ; src/darwin-arm64/transport.0:418
+2c60: 83 15 00 38 ; src/darwin-arm64/transport.0:419
+2c64: 00 7c 04 53 ; src/darwin-arm64/transport.0:420
+2c68: 42 04 00 f1 ; src/darwin-arm64/transport.0:421
+2c6c: 61 ff ff 54 ; src/darwin-arm64/transport.0:422 @tmp_digit
+2c70: ac 70 00 b0 ; src/darwin-arm64/transport.0:423 @tr_tmp
+2c74: 8c f5 04 91 ; src/darwin-arm64/transport.0:424 @tr_tmp
+2c78: 4b 40 81 d2 ; src/darwin-arm64/transport.0:425
+2c7c: 0b 20 a0 f2 ; src/darwin-arm64/transport.0:426
+2c80: 08 30 80 d2 ; src/darwin-arm64/transport.0:427
+2c84: e0 03 0c aa ; src/darwin-arm64/transport.0:428
+2c88: e1 03 0b aa ; src/darwin-arm64/transport.0:429
+2c8c: e2 03 08 aa ; src/darwin-arm64/transport.0:430
+2c90: b0 00 80 d2 ; src/darwin-arm64/transport.0:431
+2c94: 01 10 00 d4 ; src/darwin-arm64/transport.0:432
+2c98: 06 34 80 da ; src/darwin-arm64/transport.0:433
+2c9c: a2 03 00 54 ; src/darwin-arm64/transport.0:434 @tr_memfd_done
+2ca0: f9 03 06 aa ; src/darwin-arm64/transport.0:435
+2ca4: e0 03 0c aa ; src/darwin-arm64/transport.0:436
+2ca8: 50 01 80 d2 ; src/darwin-arm64/transport.0:437
+2cac: 01 10 00 d4 ; src/darwin-arm64/transport.0:438
+2cb0: e6 03 19 aa ; src/darwin-arm64/transport.0:439
+2cb4: e3 00 00 54 ; src/darwin-arm64/transport.0:440 @tmp_ok
+2cb8: e0 03 19 aa ; src/darwin-arm64/transport.0:441
+2cbc: d0 00 80 d2 ; src/darwin-arm64/transport.0:442
+2cc0: 01 10 00 d4 ; src/darwin-arm64/transport.0:443
+2cc4: 06 00 80 92 ; src/darwin-arm64/transport.0:444
+2cc8: 1e 87 40 f8 ; src/darwin-arm64/transport.0:445
+2ccc: c0 03 5f d6 ; src/darwin-arm64/transport.0:446
+; tmp_ok: (vaddr 0x100002cd0)
+2cd0: df 00 00 71 ; src/darwin-arm64/transport.0:448
+2cd4: e4 01 00 54 ; src/darwin-arm64/transport.0:449 @tr_memfd_done
+2cd8: 06 8f 1f f8 ; src/darwin-arm64/transport.0:450
+2cdc: ec 03 06 2a ; src/darwin-arm64/transport.0:451
+2ce0: 6b 08 80 52 ; src/darwin-arm64/transport.0:452
+2ce4: 48 01 80 52 ; src/darwin-arm64/transport.0:453
+2ce8: e0 03 0c aa ; src/darwin-arm64/transport.0:454
+2cec: e1 03 0b aa ; src/darwin-arm64/transport.0:455
+2cf0: e2 03 08 aa ; src/darwin-arm64/transport.0:456
+2cf4: 90 0b 80 d2 ; src/darwin-arm64/transport.0:457
+2cf8: 01 10 00 d4 ; src/darwin-arm64/transport.0:458
+2cfc: 06 34 80 da ; src/darwin-arm64/transport.0:459
+2d00: 0c 87 40 f8 ; src/darwin-arm64/transport.0:460
+2d04: 06 8f 1f f8 ; src/darwin-arm64/transport.0:461
+2d08: 04 00 00 94 ; src/darwin-arm64/transport.0:462 @tr_close
+2d0c: 06 87 40 f8 ; src/darwin-arm64/transport.0:463
+; tr_memfd_done: (vaddr 0x100002d10)
+2d10: 1e 87 40 f8 ; src/darwin-arm64/transport.0:465
+2d14: c0 03 5f d6 ; src/darwin-arm64/transport.0:466
+; tr_close: (vaddr 0x100002d18)
+2d18: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:468
+; tr_close_body: (vaddr 0x100002d1c)
+2d1c: e0 03 0c aa ; src/darwin-arm64/transport.0:470
+2d20: d0 00 80 d2 ; src/darwin-arm64/transport.0:471
+2d24: 01 10 00 d4 ; src/darwin-arm64/transport.0:472
+2d28: 06 34 80 da ; src/darwin-arm64/transport.0:473
+2d2c: 1e 87 40 f8 ; src/darwin-arm64/transport.0:474
+2d30: c0 03 5f d6 ; src/darwin-arm64/transport.0:475
+; tr_rewind: (vaddr 0x100002d34)
+2d34: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:477
+; tr_rewind_body: (vaddr 0x100002d38)
+2d38: eb 03 1f 2a ; src/darwin-arm64/transport.0:479
+2d3c: e8 03 1f 2a ; src/darwin-arm64/transport.0:480
+2d40: e0 03 0c aa ; src/darwin-arm64/transport.0:481
+2d44: e1 03 0b aa ; src/darwin-arm64/transport.0:482
+2d48: e2 03 08 aa ; src/darwin-arm64/transport.0:483
+2d4c: f0 18 80 d2 ; src/darwin-arm64/transport.0:484
+2d50: 01 10 00 d4 ; src/darwin-arm64/transport.0:485
+2d54: 06 34 80 da ; src/darwin-arm64/transport.0:486
+2d58: 1e 87 40 f8 ; src/darwin-arm64/transport.0:487
+2d5c: c0 03 5f d6 ; src/darwin-arm64/transport.0:488
+; tr_write: (vaddr 0x100002d60)
+2d60: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:490
+; tr_write_body: (vaddr 0x100002d64)
+2d64: 28 02 00 b4 ; src/darwin-arm64/transport.0:492 @tr_write_done
+2d68: e0 03 0c aa ; src/darwin-arm64/transport.0:493
+2d6c: e1 03 0b aa ; src/darwin-arm64/transport.0:494
+2d70: e2 03 08 aa ; src/darwin-arm64/transport.0:495
+2d74: 90 00 80 d2 ; src/darwin-arm64/transport.0:496
+2d78: 01 10 00 d4 ; src/darwin-arm64/transport.0:497
+2d7c: 06 34 80 da ; src/darwin-arm64/transport.0:498
+2d80: df 00 00 f1 ; src/darwin-arm64/transport.0:499
+2d84: 8d 00 00 54 ; src/darwin-arm64/transport.0:500 @tr_write_check
+2d88: 6b 01 06 ab ; src/darwin-arm64/transport.0:501
+2d8c: 08 01 06 eb ; src/darwin-arm64/transport.0:502
+2d90: f5 ff ff 17 ; src/darwin-arm64/transport.0:503 @tr_write_body
+; tr_write_check: (vaddr 0x100002d94)
+2d94: df 10 00 31 ; src/darwin-arm64/transport.0:505
+2d98: 60 fe ff 54 ; src/darwin-arm64/transport.0:506 @tr_write_body
+2d9c: 06 00 80 12 ; src/darwin-arm64/transport.0:507
+2da0: 1e 87 40 f8 ; src/darwin-arm64/transport.0:508
+2da4: c0 03 5f d6 ; src/darwin-arm64/transport.0:509
+; tr_write_done: (vaddr 0x100002da8)
+2da8: e6 03 1f 2a ; src/darwin-arm64/transport.0:511
+2dac: 1e 87 40 f8 ; src/darwin-arm64/transport.0:512
+2db0: c0 03 5f d6 ; src/darwin-arm64/transport.0:513
+; tr_run: (vaddr 0x100002db4)
+2db4: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:516
+; tr_run_body: (vaddr 0x100002db8)
+2db8: 0a 8f 1f f8 ; src/darwin-arm64/transport.0:518
+2dbc: ea 03 18 aa ; src/darwin-arm64/transport.0:519
+2dc0: 09 8f 1f f8 ; src/darwin-arm64/transport.0:520
+2dc4: 14 8f 1f f8 ; src/darwin-arm64/transport.0:521
+2dc8: 15 8f 1f f8 ; src/darwin-arm64/transport.0:522
+2dcc: 16 8f 1f f8 ; src/darwin-arm64/transport.0:523
+2dd0: 17 8f 1f f8 ; src/darwin-arm64/transport.0:524
+2dd4: 18 e3 00 f1 ; src/darwin-arm64/transport.0:525
+2dd8: 4c 01 1d f8 ; src/darwin-arm64/transport.0:526
+2ddc: 4b 81 1c f8 ; src/darwin-arm64/transport.0:527
+2de0: 48 41 1c b8 ; src/darwin-arm64/transport.0:528
+2de4: 47 01 1c b8 ; src/darwin-arm64/transport.0:529
+2de8: 4c 21 01 d1 ; src/darwin-arm64/transport.0:530
+2dec: 50 05 80 d2 ; src/darwin-arm64/transport.0:532
+2df0: 01 10 00 d4 ; src/darwin-arm64/transport.0:533
+2df4: 22 10 00 54 ; src/darwin-arm64/transport.0:534 @tr_run_early
+2df8: 80 05 00 29 ; src/darwin-arm64/transport.0:535
+2dfc: e0 03 01 aa ; src/darwin-arm64/transport.0:536
+2e00: 41 00 80 d2 ; src/darwin-arm64/transport.0:537
+2e04: 22 00 80 d2 ; src/darwin-arm64/transport.0:538
+2e08: 90 0b 80 d2 ; src/darwin-arm64/transport.0:539
+2e0c: 01 10 00 d4 ; src/darwin-arm64/transport.0:540
+2e10: c2 0e 00 54 ; src/darwin-arm64/transport.0:541 @tr_run_close_both
+2e14: 4c 81 5b b8 ; src/darwin-arm64/transport.0:542
+2e18: 8b 00 80 52 ; src/darwin-arm64/transport.0:543
+2e1c: 88 00 80 52 ; src/darwin-arm64/transport.0:544
+2e20: e0 03 0c aa ; src/darwin-arm64/transport.0:545
+2e24: e1 03 0b aa ; src/darwin-arm64/transport.0:546
+2e28: e2 03 08 aa ; src/darwin-arm64/transport.0:547
+2e2c: 90 0b 80 d2 ; src/darwin-arm64/transport.0:548
+2e30: 01 10 00 d4 ; src/darwin-arm64/transport.0:549
+2e34: 06 34 80 da ; src/darwin-arm64/transport.0:550
+2e38: df 00 00 71 ; src/darwin-arm64/transport.0:551
+2e3c: 64 0d 00 54 ; src/darwin-arm64/transport.0:552 @tr_run_close_both
+2e40: 50 00 80 d2 ; src/darwin-arm64/transport.0:554
+2e44: 01 10 00 d4 ; src/darwin-arm64/transport.0:555
+2e48: 02 0d 00 54 ; src/darwin-arm64/transport.0:556 @tr_run_close_both
+2e4c: 21 0f 00 b5 ; src/darwin-arm64/transport.0:557 @tr_child
+2e50: e6 03 00 aa ; src/darwin-arm64/transport.0:558
+2e54: f4 03 06 2a ; src/darwin-arm64/transport.0:559
+2e58: 4c c1 5b b8 ; src/darwin-arm64/transport.0:560
+2e5c: af ff ff 97 ; src/darwin-arm64/transport.0:561 @tr_close
+2e60: a9 60 00 b0 ; src/darwin-arm64/transport.0:562 @tr_output
+2e64: 29 f5 02 91 ; src/darwin-arm64/transport.0:563 @tr_output
+2e68: f5 03 1f 2a ; src/darwin-arm64/transport.0:564
+2e6c: f6 03 1f 2a ; src/darwin-arm64/transport.0:565
+2e70: f7 03 1f 2a ; src/darwin-arm64/transport.0:566
+2e74: 46 81 5b b8 ; src/darwin-arm64/transport.0:567
+2e78: 46 81 1a b8 ; src/darwin-arm64/transport.0:568
+2e7c: 39 00 80 52 ; src/darwin-arm64/transport.0:569
+2e80: 59 c1 1a b8 ; src/darwin-arm64/transport.0:570
+; tr_read_loop: (vaddr 0x100002e84)
+2e84: 15 02 00 35 ; src/darwin-arm64/transport.0:573 @tr_pipe_read
+2e88: ec 03 14 2a ; src/darwin-arm64/transport.0:574
+2e8c: 4b 31 01 d1 ; src/darwin-arm64/transport.0:575
+2e90: 28 00 80 52 ; src/darwin-arm64/transport.0:576
+2e94: ef 03 1f 2a ; src/darwin-arm64/transport.0:577
+2e98: e0 03 0c aa ; src/darwin-arm64/transport.0:578
+2e9c: e1 03 0b aa ; src/darwin-arm64/transport.0:579
+2ea0: e2 03 08 aa ; src/darwin-arm64/transport.0:580
+2ea4: e3 03 0f aa ; src/darwin-arm64/transport.0:581
+2ea8: f0 00 80 d2 ; src/darwin-arm64/transport.0:582
+2eac: 01 10 00 d4 ; src/darwin-arm64/transport.0:583
+2eb0: 06 34 80 da ; src/darwin-arm64/transport.0:584
+2eb4: df 00 00 71 ; src/darwin-arm64/transport.0:585
+2eb8: 24 04 00 54 ; src/darwin-arm64/transport.0:586 @tr_wait_nonblock_error
+2ebc: 40 00 00 54 ; src/darwin-arm64/transport.0:587 @tr_pipe_read
+2ec0: 35 00 80 52 ; src/darwin-arm64/transport.0:588
+; tr_pipe_read: (vaddr 0x100002ec4)
+2ec4: 4c 81 5b b8 ; src/darwin-arm64/transport.0:590
+2ec8: 2b 01 16 8b ; src/darwin-arm64/transport.0:591
+2ecc: 08 04 a0 52 ; src/darwin-arm64/transport.0:592
+2ed0: 59 41 5c b8 ; src/darwin-arm64/transport.0:593
+2ed4: 3f 03 00 71 ; src/darwin-arm64/transport.0:594
+2ed8: 45 00 00 54 ; src/darwin-arm64/transport.0:595 @tr_cap_ready
+2edc: 08 00 99 52 ; src/darwin-arm64/transport.0:596
+; tr_cap_ready: (vaddr 0x100002ee0)
+2ee0: 08 01 16 6b ; src/darwin-arm64/transport.0:598
+2ee4: 81 00 00 54 ; src/darwin-arm64/transport.0:599 @tr_read_call
+2ee8: ab 60 00 90 ; src/darwin-arm64/transport.0:600 @tr_discard
+2eec: 6b f5 02 91 ; src/darwin-arm64/transport.0:601 @tr_discard
+2ef0: 08 00 82 52 ; src/darwin-arm64/transport.0:602
+; tr_read_call: (vaddr 0x100002ef4)
+2ef4: e0 03 0c aa ; src/darwin-arm64/transport.0:604
+2ef8: e1 03 0b aa ; src/darwin-arm64/transport.0:605
+2efc: e2 03 08 aa ; src/darwin-arm64/transport.0:606
+2f00: 70 00 80 d2 ; src/darwin-arm64/transport.0:607
+2f04: 01 10 00 d4 ; src/darwin-arm64/transport.0:608
+2f08: 06 34 80 da ; src/darwin-arm64/transport.0:609
+2f0c: df 00 00 71 ; src/darwin-arm64/transport.0:610
+2f10: a0 03 00 54 ; src/darwin-arm64/transport.0:611 @tr_block_wait
+2f14: a4 01 00 54 ; src/darwin-arm64/transport.0:612 @tr_read_error
+2f18: a8 60 00 90 ; src/darwin-arm64/transport.0:613 @tr_discard
+2f1c: 08 f5 02 91 ; src/darwin-arm64/transport.0:614 @tr_discard
+2f20: 7f 01 08 eb ; src/darwin-arm64/transport.0:615
+2f24: 60 00 00 54 ; src/darwin-arm64/transport.0:616 @tr_read_overflow
+2f28: d6 02 06 2b ; src/darwin-arm64/transport.0:617
+2f2c: d6 ff ff 17 ; src/darwin-arm64/transport.0:618 @tr_read_loop
+; tr_read_overflow: (vaddr 0x100002f30)
+2f30: 37 00 80 52 ; src/darwin-arm64/transport.0:620
+2f34: d5 04 00 35 ; src/darwin-arm64/transport.0:621 @tr_run_done
+2f38: d3 ff ff 17 ; src/darwin-arm64/transport.0:622 @tr_read_loop
+; tr_wait_nonblock_error: (vaddr 0x100002f3c)
+2f3c: df 10 00 31 ; src/darwin-arm64/transport.0:624
+2f40: 20 fa ff 54 ; src/darwin-arm64/transport.0:625 @tr_read_loop
+2f44: 20 00 00 14 ; src/darwin-arm64/transport.0:626 @tr_run_failed
+; tr_read_error: (vaddr 0x100002f48)
+2f48: df 10 00 31 ; src/darwin-arm64/transport.0:628
+2f4c: c0 f9 ff 54 ; src/darwin-arm64/transport.0:629 @tr_read_loop
+2f50: df 8c 00 31 ; src/darwin-arm64/transport.0:630
+2f54: 81 03 00 54 ; src/darwin-arm64/transport.0:631 @tr_run_failed
+2f58: b5 03 00 35 ; src/darwin-arm64/transport.0:632 @tr_run_done
+2f5c: 4c 61 01 d1 ; src/darwin-arm64/transport.0:633
+2f60: 2b 00 80 52 ; src/darwin-arm64/transport.0:634
+2f64: 88 0c 80 52 ; src/darwin-arm64/transport.0:635
+2f68: e0 03 0c aa ; src/darwin-arm64/transport.0:636
+2f6c: e1 03 0b aa ; src/darwin-arm64/transport.0:637
+2f70: e2 03 08 aa ; src/darwin-arm64/transport.0:638
+2f74: d0 1c 80 d2 ; src/darwin-arm64/transport.0:639
+2f78: 01 10 00 d4 ; src/darwin-arm64/transport.0:640
+2f7c: 06 34 80 da ; src/darwin-arm64/transport.0:641
+2f80: c1 ff ff 17 ; src/darwin-arm64/transport.0:642 @tr_read_loop
+; tr_block_wait: (vaddr 0x100002f84)
+2f84: 55 02 00 35 ; src/darwin-arm64/transport.0:644 @tr_run_done
+2f88: ec 03 14 2a ; src/darwin-arm64/transport.0:645
+2f8c: 4b 31 01 d1 ; src/darwin-arm64/transport.0:646
+2f90: e8 03 1f 2a ; src/darwin-arm64/transport.0:647
+2f94: ef 03 1f 2a ; src/darwin-arm64/transport.0:648
+2f98: e0 03 0c aa ; src/darwin-arm64/transport.0:649
+2f9c: e1 03 0b aa ; src/darwin-arm64/transport.0:650
+2fa0: e2 03 08 aa ; src/darwin-arm64/transport.0:651
+2fa4: e3 03 0f aa ; src/darwin-arm64/transport.0:652
+2fa8: f0 00 80 d2 ; src/darwin-arm64/transport.0:653
+2fac: 01 10 00 d4 ; src/darwin-arm64/transport.0:654
+2fb0: 06 34 80 da ; src/darwin-arm64/transport.0:655
+2fb4: df 00 00 71 ; src/darwin-arm64/transport.0:656
+2fb8: a5 00 00 54 ; src/darwin-arm64/transport.0:657 @tr_run_done
+2fbc: df 10 00 31 ; src/darwin-arm64/transport.0:658
+2fc0: 20 fe ff 54 ; src/darwin-arm64/transport.0:659 @tr_block_wait
+; tr_run_failed: (vaddr 0x100002fc4)
+2fc4: 19 00 80 12 ; src/darwin-arm64/transport.0:661
+2fc8: 59 41 1b b8 ; src/darwin-arm64/transport.0:662
+; tr_run_done: (vaddr 0x100002fcc)
+2fcc: 4c 81 5b b8 ; src/darwin-arm64/transport.0:664
+2fd0: 52 ff ff 97 ; src/darwin-arm64/transport.0:665 @tr_close
+2fd4: 3b 01 16 8b ; src/darwin-arm64/transport.0:666
+2fd8: 7f 03 00 38 ; src/darwin-arm64/transport.0:667
+2fdc: 46 41 5b b8 ; src/darwin-arm64/transport.0:668
+2fe0: e8 03 17 2a ; src/darwin-arm64/transport.0:669
+2fe4: 0a 00 00 14 ; src/darwin-arm64/transport.0:670 @tr_run_return
+; tr_run_close_both: (vaddr 0x100002fe8)
+2fe8: 4c c1 5b b8 ; src/darwin-arm64/transport.0:672
+2fec: 4b ff ff 97 ; src/darwin-arm64/transport.0:673 @tr_close
+2ff0: 4c 81 5b b8 ; src/darwin-arm64/transport.0:674
+2ff4: 49 ff ff 97 ; src/darwin-arm64/transport.0:675 @tr_close
+; tr_run_early: (vaddr 0x100002ff8)
+2ff8: a6 60 00 b0 ; src/darwin-arm64/transport.0:677 @tr_output
+2ffc: c6 f4 02 91 ; src/darwin-arm64/transport.0:678 @tr_output
+3000: df 00 00 38 ; src/darwin-arm64/transport.0:679
+3004: 06 00 80 12 ; src/darwin-arm64/transport.0:680
+3008: e8 03 1f 2a ; src/darwin-arm64/transport.0:681
+; tr_run_return: (vaddr 0x10000300c)
+300c: 18 e3 00 b1 ; src/darwin-arm64/transport.0:683
+3010: 17 87 40 f8 ; src/darwin-arm64/transport.0:684
+3014: 16 87 40 f8 ; src/darwin-arm64/transport.0:685
+3018: 15 87 40 f8 ; src/darwin-arm64/transport.0:686
+301c: 14 87 40 f8 ; src/darwin-arm64/transport.0:687
+3020: 09 87 40 f8 ; src/darwin-arm64/transport.0:688
+3024: 0a 87 40 f8 ; src/darwin-arm64/transport.0:689
+3028: 1e 87 40 f8 ; src/darwin-arm64/transport.0:690
+302c: c0 03 5f d6 ; src/darwin-arm64/transport.0:691
+; tr_child: (vaddr 0x100003030)
+3030: 4c 81 5b b8 ; src/darwin-arm64/transport.0:694
+3034: 39 ff ff 97 ; src/darwin-arm64/transport.0:695 @tr_close
+3038: 4c 01 5c b8 ; src/darwin-arm64/transport.0:696
+303c: 9f 01 00 71 ; src/darwin-arm64/transport.0:697
+3040: 24 01 00 54 ; src/darwin-arm64/transport.0:698 @tr_child_input
+3044: 2b 01 80 52 ; src/darwin-arm64/transport.0:699
+3048: e0 03 0c aa ; src/darwin-arm64/transport.0:700
+304c: e1 03 0b aa ; src/darwin-arm64/transport.0:701
+3050: 50 0b 80 d2 ; src/darwin-arm64/transport.0:702
+3054: 01 10 00 d4 ; src/darwin-arm64/transport.0:703
+3058: 06 34 80 da ; src/darwin-arm64/transport.0:704
+305c: df 00 00 71 ; src/darwin-arm64/transport.0:705
+3060: 04 07 00 54 ; src/darwin-arm64/transport.0:706 @tr_child_failed
+; tr_child_input: (vaddr 0x100003064)
+3064: 4c 41 5c b8 ; src/darwin-arm64/transport.0:708
+3068: 9f 01 00 71 ; src/darwin-arm64/transport.0:709
+306c: 45 03 00 54 ; src/darwin-arm64/transport.0:710 @tr_child_dup_input
+3070: ac 68 00 30 ; src/darwin-arm64/transport.0:711 @tr_devnull
+3074: eb 03 1f 2a ; src/darwin-arm64/transport.0:712
+3078: e8 03 1f 2a ; src/darwin-arm64/transport.0:713
+307c: e0 03 0c aa ; src/darwin-arm64/transport.0:714
+3080: e1 03 0b aa ; src/darwin-arm64/transport.0:715
+3084: e2 03 08 aa ; src/darwin-arm64/transport.0:716
+3088: b0 00 80 d2 ; src/darwin-arm64/transport.0:717
+308c: 01 10 00 d4 ; src/darwin-arm64/transport.0:718
+3090: 06 34 80 da ; src/darwin-arm64/transport.0:719
+3094: df 00 00 71 ; src/darwin-arm64/transport.0:720
+3098: 44 05 00 54 ; src/darwin-arm64/transport.0:721 @tr_child_failed
+309c: c0 02 00 54 ; src/darwin-arm64/transport.0:722 @tr_child_output
+30a0: f4 03 06 2a ; src/darwin-arm64/transport.0:723
+30a4: ec 03 06 2a ; src/darwin-arm64/transport.0:724
+30a8: eb 03 1f 2a ; src/darwin-arm64/transport.0:725
+30ac: e0 03 0c aa ; src/darwin-arm64/transport.0:726
+30b0: e1 03 0b aa ; src/darwin-arm64/transport.0:727
+30b4: 50 0b 80 d2 ; src/darwin-arm64/transport.0:728
+30b8: 01 10 00 d4 ; src/darwin-arm64/transport.0:729
+30bc: 06 34 80 da ; src/darwin-arm64/transport.0:730
+30c0: df 00 00 71 ; src/darwin-arm64/transport.0:731
+30c4: e4 03 00 54 ; src/darwin-arm64/transport.0:732 @tr_child_failed
+30c8: ec 03 14 2a ; src/darwin-arm64/transport.0:733
+30cc: 13 ff ff 97 ; src/darwin-arm64/transport.0:734 @tr_close
+30d0: 09 00 00 14 ; src/darwin-arm64/transport.0:735 @tr_child_output
+; tr_child_dup_input: (vaddr 0x1000030d4)
+30d4: eb 03 1f 2a ; src/darwin-arm64/transport.0:737
+30d8: e0 03 0c aa ; src/darwin-arm64/transport.0:738
+30dc: e1 03 0b aa ; src/darwin-arm64/transport.0:739
+30e0: 50 0b 80 d2 ; src/darwin-arm64/transport.0:740
+30e4: 01 10 00 d4 ; src/darwin-arm64/transport.0:741
+30e8: 06 34 80 da ; src/darwin-arm64/transport.0:742
+30ec: df 00 00 71 ; src/darwin-arm64/transport.0:743
+30f0: 84 02 00 54 ; src/darwin-arm64/transport.0:744 @tr_child_failed
+; tr_child_output: (vaddr 0x1000030f4)
+30f4: 4c c1 5b b8 ; src/darwin-arm64/transport.0:746
+30f8: 2b 00 80 52 ; src/darwin-arm64/transport.0:747
+30fc: 15 00 00 94 ; src/darwin-arm64/transport.0:748 @tr_dup_output
+3100: 59 41 5c b8 ; src/darwin-arm64/transport.0:749
+3104: 3f 03 00 71 ; src/darwin-arm64/transport.0:750
+3108: 85 00 00 54 ; src/darwin-arm64/transport.0:751 @tr_child_exec
+310c: 4c c1 5b b8 ; src/darwin-arm64/transport.0:752
+3110: 4b 00 80 52 ; src/darwin-arm64/transport.0:753
+3114: 0f 00 00 94 ; src/darwin-arm64/transport.0:754 @tr_dup_output
+; tr_child_exec: (vaddr 0x100003118)
+3118: 4c 01 5d f8 ; src/darwin-arm64/transport.0:757
+311c: 4b 81 5c f8 ; src/darwin-arm64/transport.0:758
+3120: 88 60 00 f0 ; src/darwin-arm64/transport.0:759 @tr_emptyenv
+3124: 08 d5 02 91 ; src/darwin-arm64/transport.0:760 @tr_emptyenv
+3128: e0 03 0c aa ; src/darwin-arm64/transport.0:761
+312c: e1 03 0b aa ; src/darwin-arm64/transport.0:762
+3130: e2 03 08 aa ; src/darwin-arm64/transport.0:763
+3134: 70 07 80 d2 ; src/darwin-arm64/transport.0:764
+3138: 01 10 00 d4 ; src/darwin-arm64/transport.0:765
+313c: 06 34 80 da ; src/darwin-arm64/transport.0:766
+; tr_child_failed: (vaddr 0x100003140)
+3140: ec 0f 80 52 ; src/darwin-arm64/transport.0:768
+3144: e0 03 0c aa ; src/darwin-arm64/transport.0:769
+3148: 30 00 80 d2 ; src/darwin-arm64/transport.0:770
+314c: 01 10 00 d4 ; src/darwin-arm64/transport.0:771
+; tr_dup_output: (vaddr 0x100003150)
+3150: 1e 8f 1f f8 ; src/darwin-arm64/transport.0:773
+; tr_dup_output_body: (vaddr 0x100003154)
+3154: e0 03 0c aa ; src/darwin-arm64/transport.0:775
+3158: e1 03 0b aa ; src/darwin-arm64/transport.0:776
+315c: 50 0b 80 d2 ; src/darwin-arm64/transport.0:777
+3160: 01 10 00 d4 ; src/darwin-arm64/transport.0:778
+3164: 06 34 80 da ; src/darwin-arm64/transport.0:779
+3168: df 00 00 71 ; src/darwin-arm64/transport.0:780
+316c: a4 fe ff 54 ; src/darwin-arm64/transport.0:781 @tr_child_failed
+3170: ec 03 0b 2a ; src/darwin-arm64/transport.0:782
+3174: 4b 00 80 52 ; src/darwin-arm64/transport.0:783
+3178: e8 03 1f 2a ; src/darwin-arm64/transport.0:784
+317c: e0 03 0c aa ; src/darwin-arm64/transport.0:785
+3180: e1 03 0b aa ; src/darwin-arm64/transport.0:786
+3184: e2 03 08 aa ; src/darwin-arm64/transport.0:787
+3188: 90 0b 80 d2 ; src/darwin-arm64/transport.0:788
+318c: 01 10 00 d4 ; src/darwin-arm64/transport.0:789
+3190: 06 34 80 da ; src/darwin-arm64/transport.0:790
+3194: df 00 00 71 ; src/darwin-arm64/transport.0:791
+3198: 44 fd ff 54 ; src/darwin-arm64/transport.0:792 @tr_child_failed
+319c: 1e 87 40 f8 ; src/darwin-arm64/transport.0:793
+31a0: c0 03 5f d6 ; src/darwin-arm64/transport.0:794
+
+; .rodata
+; cli_default_model: (vaddr 0x1000031a4)
+31a4: 67 70 74 2d 34 6f 2d 6d 69 6e 69 00 ; src/darwin-arm64/cli.0:294
+; cli_default_url: (vaddr 0x1000031b0)
+31b0: 68 74 74 70 73 3a 2f 2f 61 70 69 2e 6f 70 65 6e ; src/darwin-arm64/cli.0:296
+31c0: 61 69 2e 63 6f 6d 2f 76 31 2f 63 68 61 74 2f 63
+31d0: 6f 6d 70 6c 65 74 69 6f 6e 73 00
+; cli_flag_end: (vaddr 0x1000031db)
+31db: 2d 2d 00 ; src/darwin-arm64/cli.0:298
+; cli_flag_print_short: (vaddr 0x1000031de)
+31de: 2d 70 00 ; src/darwin-arm64/cli.0:300
+; cli_flag_print: (vaddr 0x1000031e1)
+31e1: 2d 2d 70 72 69 6e 74 00 ; src/darwin-arm64/cli.0:302
+; cli_flag_json: (vaddr 0x1000031e9)
+31e9: 2d 2d 6a 73 6f 6e 00 ; src/darwin-arm64/cli.0:304
+; cli_flag_model: (vaddr 0x1000031f0)
+31f0: 2d 2d 6d 6f 64 65 6c 00 ; src/darwin-arm64/cli.0:306
+; cli_flag_url: (vaddr 0x1000031f8)
+31f8: 2d 2d 61 70 69 2d 75 72 6c 00 ; src/darwin-arm64/cli.0:308
+; cli_flag_system: (vaddr 0x100003202)
+3202: 2d 2d 73 79 73 74 65 6d 00 ; src/darwin-arm64/cli.0:310
+; cli_flag_turns: (vaddr 0x10000320b)
+320b: 2d 2d 6d 61 78 2d 74 75 72 6e 73 00 ; src/darwin-arm64/cli.0:312
+; cli_flag_help: (vaddr 0x100003217)
+3217: 2d 2d 68 65 6c 70 00 ; src/darwin-arm64/cli.0:314
+; cli_flag_help_short: (vaddr 0x10000321e)
+321e: 2d 68 00 ; src/darwin-arm64/cli.0:316
+; cli_flag_version: (vaddr 0x100003221)
+3221: 2d 2d 76 65 72 73 69 6f 6e 00 ; src/darwin-arm64/cli.0:318
+; cli_flag_version_short: (vaddr 0x10000322b)
+322b: 2d 76 00 ; src/darwin-arm64/cli.0:320
+; cli_version_text: (vaddr 0x10000322e)
+322e: 70 69 2d 7a 65 72 6f 20 30 2e 31 2e 30 00 ; src/darwin-arm64/cli.0:322
+; cli_usage: (vaddr 0x10000323c)
+323c: 55 73 61 67 65 3a 20 70 69 2d 7a 65 72 6f 20 5b ; src/darwin-arm64/cli.0:324
+324c: 6f 70 74 69 6f 6e 73 5d 20 5b 2d 2d 5d 20 5b 70
+325c: 72 6f 6d 70 74 5d 0a 20 20 2d 70 2c 20 2d 2d 70
+326c: 72 69 6e 74 20 20 41 73 6b 20 6f 6e 63 65 20 28
+327c: 70 72 6f 6d 70 74 20 6f 72 20 73 74 64 69 6e 29
+328c: 0a 20 20 2d 2d 6d 6f 64 65 6c 20 4d 4f 44 45 4c
+329c: 20 28 67 70 74 2d 34 6f 2d 6d 69 6e 69 29 0a 20
+32ac: 20 2d 2d 61 70 69 2d 75 72 6c 20 55 52 4c 20 28
+32bc: 66 75 6c 6c 20 65 6e 64 70 6f 69 6e 74 29 0a 20
+32cc: 20 2d 2d 73 79 73 74 65 6d 20 54 45 58 54 0a 20
+32dc: 20 2d 2d 6d 61 78 2d 74 75 72 6e 73 20 4e 20 28
+32ec: 31 30 29 0a 20 20 2d 2d 6a 73 6f 6e 20 20 41 73
+32fc: 73 69 73 74 61 6e 74 20 4a 53 4f 4e 4c 0a 20 20
+330c: 2d 76 2c 20 2d 2d 76 65 72 73 69 6f 6e 20 20 20
+331c: 2d 68 2c 20 2d 2d 68 65 6c 70 0a 44 65 66 61 75
+332c: 6c 74 3a 20 6c 69 6e 65 20 52 45 50 4c 20 75 6e
+333c: 74 69 6c 20 45 4f 46 2e 00
+; cli_err_flag: (vaddr 0x100003345)
+3345: 70 69 2d 7a 65 72 6f 3a 20 75 6e 6b 6e 6f 77 6e ; src/darwin-arm64/cli.0:326
+3355: 20 6f 70 74 69 6f 6e 20 28 73 65 65 20 2d 2d 68
+3365: 65 6c 70 29 00
+; cli_err_extra: (vaddr 0x10000336a)
+336a: 70 69 2d 7a 65 72 6f 3a 20 65 78 70 65 63 74 65 ; src/darwin-arm64/cli.0:328
+337a: 64 20 61 74 20 6d 6f 73 74 20 6f 6e 65 20 70 72
+338a: 6f 6d 70 74 20 61 72 67 75 6d 65 6e 74 00
+; cli_err_value: (vaddr 0x100003398)
+3398: 70 69 2d 7a 65 72 6f 3a 20 6d 69 73 73 69 6e 67 ; src/darwin-arm64/cli.0:330
+33a8: 20 6f 70 74 69 6f 6e 20 76 61 6c 75 65 20 28 73
+33b8: 65 65 20 2d 2d 68 65 6c 70 29 00
+; cli_err_turns: (vaddr 0x1000033c3)
+33c3: 70 69 2d 7a 65 72 6f 3a 20 2d 2d 6d 61 78 2d 74 ; src/darwin-arm64/cli.0:332
+33d3: 75 72 6e 73 20 72 65 71 75 69 72 65 73 20 61 20
+33e3: 70 6f 73 69 74 69 76 65 20 69 6e 74 65 67 65 72
+33f3: 20 6e 6f 20 67 72 65 61 74 65 72 20 74 68 61 6e
+3403: 20 32 31 34 37 34 38 33 36 34 37 00
+; cli_err_read: (vaddr 0x10000340f)
+340f: 70 69 2d 7a 65 72 6f 3a 20 63 6f 75 6c 64 20 6e ; src/darwin-arm64/cli.0:334
+341f: 6f 74 20 72 65 61 64 20 73 74 64 69 6e 00
+; cli_err_full: (vaddr 0x10000342d)
+342d: 70 69 2d 7a 65 72 6f 3a 20 73 74 64 69 6e 20 70 ; src/darwin-arm64/cli.0:336
+343d: 72 6f 6d 70 74 20 65 78 63 65 65 64 73 20 36 35
+344d: 35 33 35 20 62 79 74 65 73 00
+; cli_err_nul: (vaddr 0x100003457)
+3457: 70 69 2d 7a 65 72 6f 3a 20 73 74 64 69 6e 20 70 ; src/darwin-arm64/cli.0:338
+3467: 72 6f 6d 70 74 20 63 6f 6e 74 61 69 6e 73 20 61
+3477: 20 4e 55 4c 20 62 79 74 65 00
+; cli_err_no_prompt: (vaddr 0x100003481)
+3481: 70 69 2d 7a 65 72 6f 3a 20 6e 6f 20 70 72 6f 6d ; src/darwin-arm64/cli.0:340
+3491: 70 74 20 70 72 6f 76 69 64 65 64 00
+; lf: (vaddr 0x10000349d)
+349d: 0a 00 ; src/darwin-arm64/core.0:377
+; err_full: (vaddr 0x10000349f)
+349f: 70 69 2d 7a 65 72 6f 3a 20 34 20 4d 69 42 20 68 ; src/darwin-arm64/core.0:379
+34af: 69 73 74 6f 72 79 20 6c 69 6d 69 74 20 72 65 61
+34bf: 63 68 65 64 00
+; err_json: (vaddr 0x1000034c4)
+34c4: 70 69 2d 7a 65 72 6f 3a 20 69 6e 76 61 6c 69 64 ; src/darwin-arm64/core.0:381
+34d4: 20 63 6f 6d 70 6c 65 74 69 6f 6e 20 6f 72 20 74
+34e4: 6f 6f 6c 20 61 72 67 75 6d 65 6e 74 73 00
+; err_turns: (vaddr 0x1000034f2)
+34f2: 70 69 2d 7a 65 72 6f 3a 20 6d 61 78 69 6d 75 6d ; src/darwin-arm64/core.0:383
+3502: 20 74 75 72 6e 73 20 72 65 61 63 68 65 64 00
+; err_post: (vaddr 0x100003511)
+3511: 70 69 2d 7a 65 72 6f 3a 20 72 65 71 75 65 73 74 ; src/darwin-arm64/core.0:385
+3521: 20 66 61 69 6c 65 64 20 28 74 72 61 6e 73 70 6f
+3531: 72 74 2c 20 48 54 54 50 20 73 74 61 74 75 73 20
+3541: 6f 72 20 72 65 73 70 6f 6e 73 65 20 73 69 7a 65
+3551: 29 00
+; prompt: (vaddr 0x100003553)
+3553: 59 6f 75 20 61 72 65 20 61 20 63 6f 64 69 6e 67 ; src/darwin-arm64/core.0:387
+3563: 20 61 73 73 69 73 74 61 6e 74 20 72 75 6e 6e 69
+3573: 6e 67 20 69 6e 73 69 64 65 20 70 69 2c 20 61 20
+3583: 63 6f 64 69 6e 67 20 61 67 65 6e 74 20 68 61 72
+3593: 6e 65 73 73 2e 20 48 65 6c 70 20 75 73 65 72 73
+35a3: 20 69 6e 73 70 65 63 74 20 66 69 6c 65 73 2c 20
+35b3: 72 75 6e 20 63 6f 6d 6d 61 6e 64 73 2c 20 61 6e
+35c3: 64 20 6d 6f 64 69 66 79 20 63 6f 64 65 2e 20 52
+35d3: 65 61 64 20 62 65 66 6f 72 65 20 65 64 69 74 69
+35e3: 6e 67 2e 20 55 73 65 20 72 65 61 64 20 66 6f 72
+35f3: 20 74 65 78 74 20 28 6f 66 66 73 65 74 20 69 73
+3603: 20 31 2d 62 61 73 65 64 29 2c 20 65 64 69 74 20
+3613: 66 6f 72 20 6f 6e 65 20 75 6e 69 71 75 65 20 65
+3623: 78 61 63 74 20 72 65 70 6c 61 63 65 6d 65 6e 74
+3633: 2c 20 77 72 69 74 65 20 66 6f 72 20 63 6f 6d 70
+3643: 6c 65 74 65 20 66 69 6c 65 73 20 61 6e 64 20 62
+3653: 61 73 68 20 66 6f 72 20 63 6f 6d 6d 61 6e 64 73
+3663: 2e 20 56 65 72 69 66 79 20 63 68 61 6e 67 65 73
+3673: 20 61 6e 64 20 72 65 70 6f 72 74 20 63 6f 6e 63
+3683: 69 73 65 20 72 65 73 75 6c 74 73 2e 00
+; prefix: (vaddr 0x100003690)
+3690: 7b 22 6d 6f 64 65 6c 22 3a 00 ; src/darwin-arm64/core.0:389
+; user_start: (vaddr 0x10000369a)
+369a: 2c 7b 22 72 6f 6c 65 22 3a 22 75 73 65 72 22 2c ; src/darwin-arm64/core.0:391
+36aa: 22 63 6f 6e 74 65 6e 74 22 3a 00
+; tool_start: (vaddr 0x1000036b5)
+36b5: 2c 7b 22 72 6f 6c 65 22 3a 22 74 6f 6f 6c 22 2c ; src/darwin-arm64/core.0:393
+36c5: 22 74 6f 6f 6c 5f 63 61 6c 6c 5f 69 64 22 3a 00
+; tool_content: (vaddr 0x1000036d5)
+36d5: 2c 22 63 6f 6e 74 65 6e 74 22 3a 00 ; src/darwin-arm64/core.0:395
+; choices: (vaddr 0x1000036e1)
+36e1: 63 68 6f 69 63 65 73 00 ; src/darwin-arm64/core.0:397
+; message: (vaddr 0x1000036e9)
+36e9: 6d 65 73 73 61 67 65 00 ; src/darwin-arm64/core.0:399
+; calls: (vaddr 0x1000036f1)
+36f1: 74 6f 6f 6c 5f 63 61 6c 6c 73 00 ; src/darwin-arm64/core.0:401
+; id: (vaddr 0x1000036fc)
+36fc: 69 64 00 ; src/darwin-arm64/core.0:403
+; function: (vaddr 0x1000036ff)
+36ff: 66 75 6e 63 74 69 6f 6e 00 ; src/darwin-arm64/core.0:405
+; name: (vaddr 0x100003708)
+3708: 6e 61 6d 65 00 ; src/darwin-arm64/core.0:407
+; arguments: (vaddr 0x10000370d)
+370d: 61 72 67 75 6d 65 6e 74 73 00 ; src/darwin-arm64/core.0:409
+; content: (vaddr 0x100003717)
+3717: 63 6f 6e 74 65 6e 74 00 ; src/darwin-arm64/core.0:411
+; schema: (vaddr 0x10000371f)
+371f: 2c 22 74 6f 6f 6c 73 22 3a 5b 7b 22 74 79 70 65 ; src/darwin-arm64/core.0:413
+372f: 22 3a 22 66 75 6e 63 74 69 6f 6e 22 2c 22 66 75
+373f: 6e 63 74 69 6f 6e 22 3a 7b 22 6e 61 6d 65 22 3a
+374f: 22 72 65 61 64 22 2c 22 70 61 72 61 6d 65 74 65
+375f: 72 73 22 3a 7b 22 74 79 70 65 22 3a 22 6f 62 6a
+376f: 65 63 74 22 2c 22 70 72 6f 70 65 72 74 69 65 73
+377f: 22 3a 7b 22 70 61 74 68 22 3a 7b 22 74 79 70 65
+378f: 22 3a 22 73 74 72 69 6e 67 22 7d 2c 22 6f 66 66
+379f: 73 65 74 22 3a 7b 22 74 79 70 65 22 3a 22 69 6e
+37af: 74 65 67 65 72 22 2c 22 6d 69 6e 69 6d 75 6d 22
+37bf: 3a 31 7d 2c 22 6c 69 6d 69 74 22 3a 7b 22 74 79
+37cf: 70 65 22 3a 22 69 6e 74 65 67 65 72 22 2c 22 6d
+37df: 69 6e 69 6d 75 6d 22 3a 31 7d 7d 2c 22 72 65 71
+37ef: 75 69 72 65 64 22 3a 5b 22 70 61 74 68 22 5d 7d
+37ff: 7d 7d 2c 7b 22 74 79 70 65 22 3a 22 66 75 6e 63
+380f: 74 69 6f 6e 22 2c 22 66 75 6e 63 74 69 6f 6e 22
+381f: 3a 7b 22 6e 61 6d 65 22 3a 22 77 72 69 74 65 22
+382f: 2c 22 70 61 72 61 6d 65 74 65 72 73 22 3a 7b 22
+383f: 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22 2c 22
+384f: 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22 70 61
+385f: 74 68 22 3a 7b 22 74 79 70 65 22 3a 22 73 74 72
+386f: 69 6e 67 22 7d 2c 22 63 6f 6e 74 65 6e 74 22 3a
+387f: 7b 22 74 79 70 65 22 3a 22 73 74 72 69 6e 67 22
+388f: 7d 7d 2c 22 72 65 71 75 69 72 65 64 22 3a 5b 22
+389f: 70 61 74 68 22 2c 22 63 6f 6e 74 65 6e 74 22 5d
+38af: 7d 7d 7d 2c 7b 22 74 79 70 65 22 3a 22 66 75 6e
+38bf: 63 74 69 6f 6e 22 2c 22 66 75 6e 63 74 69 6f 6e
+38cf: 22 3a 7b 22 6e 61 6d 65 22 3a 22 65 64 69 74 22
+38df: 2c 22 70 61 72 61 6d 65 74 65 72 73 22 3a 7b 22
+38ef: 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22 2c 22
+38ff: 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22 70 61
+390f: 74 68 22 3a 7b 22 74 79 70 65 22 3a 22 73 74 72
+391f: 69 6e 67 22 7d 2c 22 65 64 69 74 73 22 3a 7b 22
+392f: 74 79 70 65 22 3a 22 61 72 72 61 79 22 2c 22 6d
+393f: 69 6e 49 74 65 6d 73 22 3a 31 2c 22 6d 61 78 49
+394f: 74 65 6d 73 22 3a 31 2c 22 69 74 65 6d 73 22 3a
+395f: 7b 22 74 79 70 65 22 3a 22 6f 62 6a 65 63 74 22
+396f: 2c 22 70 72 6f 70 65 72 74 69 65 73 22 3a 7b 22
+397f: 6f 6c 64 54 65 78 74 22 3a 7b 22 74 79 70 65 22
+398f: 3a 22 73 74 72 69 6e 67 22 7d 2c 22 6e 65 77 54
+399f: 65 78 74 22 3a 7b 22 74 79 70 65 22 3a 22 73 74
+39af: 72 69 6e 67 22 7d 7d 2c 22 72 65 71 75 69 72 65
+39bf: 64 22 3a 5b 22 6f 6c 64 54 65 78 74 22 2c 22 6e
+39cf: 65 77 54 65 78 74 22 5d 7d 7d 7d 2c 22 72 65 71
+39df: 75 69 72 65 64 22 3a 5b 22 70 61 74 68 22 2c 22
+39ef: 65 64 69 74 73 22 5d 7d 7d 7d 2c 7b 22 74 79 70
+39ff: 65 22 3a 22 66 75 6e 63 74 69 6f 6e 22 2c 22 66
+3a0f: 75 6e 63 74 69 6f 6e 22 3a 7b 22 6e 61 6d 65 22
+3a1f: 3a 22 62 61 73 68 22 2c 22 70 61 72 61 6d 65 74
+3a2f: 65 72 73 22 3a 7b 22 74 79 70 65 22 3a 22 6f 62
+3a3f: 6a 65 63 74 22 2c 22 70 72 6f 70 65 72 74 69 65
+3a4f: 73 22 3a 7b 22 63 6f 6d 6d 61 6e 64 22 3a 7b 22
+3a5f: 74 79 70 65 22 3a 22 73 74 72 69 6e 67 22 7d 2c
+3a6f: 22 74 69 6d 65 6f 75 74 22 3a 7b 22 74 79 70 65
+3a7f: 22 3a 22 69 6e 74 65 67 65 72 22 2c 22 6d 69 6e
+3a8f: 69 6d 75 6d 22 3a 31 7d 7d 2c 22 72 65 71 75 69
+3a9f: 72 65 64 22 3a 5b 22 63 6f 6d 6d 61 6e 64 22 5d
+3aaf: 7d 7d 7d 5d 2c 22 6d 65 73 73 61 67 65 73 22 3a
+3abf: 5b 7b 22 72 6f 6c 65 22 3a 22 73 79 73 74 65 6d
+3acf: 22 2c 22 63 6f 6e 74 65 6e 74 22 3a 00
+; role: (vaddr 0x100003adc)
+3adc: 72 6f 6c 65 00 ; src/darwin-arm64/core.0:415
+; assistant: (vaddr 0x100003ae1)
+3ae1: 61 73 73 69 73 74 61 6e 74 00 ; src/darwin-arm64/core.0:417
+; call_type: (vaddr 0x100003aeb)
+3aeb: 74 79 70 65 00 ; src/darwin-arm64/core.0:419
+; j_true_data: (vaddr 0x100003af0)
+3af0: 74 72 75 65 00 ; src/darwin-arm64/json.0:377
+; j_false_data: (vaddr 0x100003af5)
+3af5: 66 61 6c 73 65 00 ; src/darwin-arm64/json.0:379
+; j_null_data: (vaddr 0x100003afb)
+3afb: 6e 75 6c 6c 00 ; src/darwin-arm64/json.0:381
+; tl_name_read: (vaddr 0x100003b00)
+3b00: 72 65 61 64 00 ; src/darwin-arm64/tools.0:584
+; tl_name_write: (vaddr 0x100003b05)
+3b05: 77 72 69 74 65 00 ; src/darwin-arm64/tools.0:586
+; tl_name_edit: (vaddr 0x100003b0b)
+3b0b: 65 64 69 74 00 ; src/darwin-arm64/tools.0:588
+; tl_name_bash: (vaddr 0x100003b10)
+3b10: 62 61 73 68 00 ; src/darwin-arm64/tools.0:590
+; tl_key_path: (vaddr 0x100003b15)
+3b15: 70 61 74 68 00 ; src/darwin-arm64/tools.0:592
+; tl_key_offset: (vaddr 0x100003b1a)
+3b1a: 6f 66 66 73 65 74 00 ; src/darwin-arm64/tools.0:594
+; tl_key_limit: (vaddr 0x100003b21)
+3b21: 6c 69 6d 69 74 00 ; src/darwin-arm64/tools.0:596
+; tl_key_content: (vaddr 0x100003b27)
+3b27: 63 6f 6e 74 65 6e 74 00 ; src/darwin-arm64/tools.0:598
+; tl_key_edits: (vaddr 0x100003b2f)
+3b2f: 65 64 69 74 73 00 ; src/darwin-arm64/tools.0:600
+; tl_key_old: (vaddr 0x100003b35)
+3b35: 6f 6c 64 54 65 78 74 00 ; src/darwin-arm64/tools.0:602
+; tl_key_new: (vaddr 0x100003b3d)
+3b3d: 6e 65 77 54 65 78 74 00 ; src/darwin-arm64/tools.0:604
+; tl_key_command: (vaddr 0x100003b45)
+3b45: 63 6f 6d 6d 61 6e 64 00 ; src/darwin-arm64/tools.0:606
+; tl_key_timeout: (vaddr 0x100003b4d)
+3b4d: 74 69 6d 65 6f 75 74 00 ; src/darwin-arm64/tools.0:608
+; tl_trunc: (vaddr 0x100003b55)
+3b55: 0a 5b 4f 75 74 70 75 74 20 74 72 75 6e 63 61 74 ; src/darwin-arm64/tools.0:610
+3b65: 65 64 5d 0a 00
+; tl_ok: (vaddr 0x100003b6a)
+3b6a: 4f 4b 00 ; src/darwin-arm64/tools.0:612
+; tl_err_tool: (vaddr 0x100003b6d)
+3b6d: 45 72 72 6f 72 3a 20 75 6e 6b 6e 6f 77 6e 20 74 ; src/darwin-arm64/tools.0:614
+3b7d: 6f 6f 6c 00
+; tl_err_args: (vaddr 0x100003b81)
+3b81: 45 72 72 6f 72 3a 20 6d 69 73 73 69 6e 67 2c 20 ; src/darwin-arm64/tools.0:616
+3b91: 69 6e 76 61 6c 69 64 2c 20 6f 72 20 6f 76 65 72
+3ba1: 73 69 7a 65 64 20 74 6f 6f 6c 20 61 72 67 75 6d
+3bb1: 65 6e 74 00
+; tl_err_edit: (vaddr 0x100003bb5)
+3bb5: 45 72 72 6f 72 3a 20 70 72 6f 76 69 64 65 20 6f ; src/darwin-arm64/tools.0:618
+3bc5: 6e 65 20 72 65 70 6c 61 63 65 6d 65 6e 74 20 77
+3bd5: 69 74 68 20 6e 6f 6e 65 6d 70 74 79 20 6f 6c 64
+3be5: 54 65 78 74 20 61 6e 64 20 73 74 72 69 6e 67 20
+3bf5: 6e 65 77 54 65 78 74 00
+; tl_err_missing: (vaddr 0x100003bfd)
+3bfd: 45 72 72 6f 72 3a 20 6f 6c 64 54 65 78 74 20 6e ; src/darwin-arm64/tools.0:620
+3c0d: 6f 74 20 66 6f 75 6e 64 00
+; tl_err_multiple: (vaddr 0x100003c16)
+3c16: 45 72 72 6f 72 3a 20 6f 6c 64 54 65 78 74 20 6f ; src/darwin-arm64/tools.0:622
+3c26: 63 63 75 72 73 20 6d 6f 72 65 20 74 68 61 6e 20
+3c36: 6f 6e 63 65 00
+; tl_err_open: (vaddr 0x100003c3b)
+3c3b: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/darwin-arm64/tools.0:624
+3c4b: 20 6f 70 65 6e 20 66 69 6c 65 00
+; tl_err_read: (vaddr 0x100003c56)
+3c56: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/darwin-arm64/tools.0:626
+3c66: 20 72 65 61 64 20 66 69 6c 65 00
+; tl_err_write: (vaddr 0x100003c71)
+3c71: 45 72 72 6f 72 3a 20 63 6f 75 6c 64 20 6e 6f 74 ; src/darwin-arm64/tools.0:628
+3c81: 20 77 72 69 74 65 20 66 69 6c 65 00
+; tl_err_size: (vaddr 0x100003c8d)
+3c8d: 45 72 72 6f 72 3a 20 66 69 6c 65 20 65 78 63 65 ; src/darwin-arm64/tools.0:630
+3c9d: 65 64 73 20 74 68 65 20 31 20 4d 69 42 20 65 64
+3cad: 69 74 20 6c 69 6d 69 74 00
+; tl_err_shell: (vaddr 0x100003cb6)
+3cb6: 45 72 72 6f 72 3a 20 73 68 65 6c 6c 20 66 61 69 ; src/darwin-arm64/tools.0:632
+3cc6: 6c 65 64 00
+; http_prefix: (vaddr 0x100003cca)
+3cca: 68 74 74 70 3a 2f 2f 31 32 37 2e 30 2e 30 2e 31 ; src/darwin-arm64/http.0:619
+3cda: 3a 00
+; http_post_text: (vaddr 0x100003cdc)
+3cdc: 50 4f 53 54 20 00 ; src/darwin-arm64/http.0:621
+; http_host_text: (vaddr 0x100003ce2)
+3ce2: 20 48 54 54 50 2f 31 2e 30 0d 0a 48 6f 73 74 3a ; src/darwin-arm64/http.0:623
+3cf2: 20 31 32 37 2e 30 2e 30 2e 31 3a 00
+; http_headers_text: (vaddr 0x100003cfe)
+3cfe: 0d 0a 43 6f 6e 74 65 6e 74 2d 54 79 70 65 3a 20 ; src/darwin-arm64/http.0:625
+3d0e: 61 70 70 6c 69 63 61 74 69 6f 6e 2f 6a 73 6f 6e
+3d1e: 0d 0a 43 6f 6e 6e 65 63 74 69 6f 6e 3a 20 63 6c
+3d2e: 6f 73 65 0d 0a 43 6f 6e 74 65 6e 74 2d 4c 65 6e
+3d3e: 67 74 68 3a 20 00
+; http_crlf2: (vaddr 0x100003d44)
+3d44: 0d 0a 0d 0a 00 ; src/darwin-arm64/http.0:627
+; http_content_name: (vaddr 0x100003d49)
+3d49: 63 6f 6e 74 65 6e 74 2d 6c 65 6e 67 74 68 00 ; src/darwin-arm64/http.0:629
+; http_transfer_name: (vaddr 0x100003d58)
+3d58: 74 72 61 6e 73 66 65 72 2d 65 6e 63 6f 64 69 6e ; src/darwin-arm64/http.0:631
+3d68: 67 00
+; tr_bash: (vaddr 0x100003d6a)
+3d6a: 2f 62 69 6e 2f 62 61 73 68 00 ; src/darwin-arm64/transport.0:797
+; tr_timeout: (vaddr 0x100003d74)
+3d74: 2f 75 73 72 2f 62 69 6e 2f 74 69 6d 65 6f 75 74 ; src/darwin-arm64/transport.0:799
+3d84: 00
+; tr_devnull: (vaddr 0x100003d85)
+3d85: 2f 64 65 76 2f 6e 75 6c 6c 00 ; src/darwin-arm64/transport.0:801
+; tr_kill_after: (vaddr 0x100003d8f)
+3d8f: 2d 2d 6b 69 6c 6c 2d 61 66 74 65 72 3d 32 73 00 ; src/darwin-arm64/transport.0:803
+; tr_bash_c: (vaddr 0x100003d9f)
+3d9f: 2d 63 00 ; src/darwin-arm64/transport.0:805
+; tr_curl: (vaddr 0x100003da2)
+3da2: 2f 75 73 72 2f 62 69 6e 2f 63 75 72 6c 00 ; src/darwin-arm64/transport.0:807
+; tr_disable: (vaddr 0x100003db0)
+3db0: 2d 2d 64 69 73 61 62 6c 65 00 ; src/darwin-arm64/transport.0:809
+; tr_silent: (vaddr 0x100003dba)
+3dba: 2d 2d 73 69 6c 65 6e 74 00 ; src/darwin-arm64/transport.0:811
+; tr_globoff: (vaddr 0x100003dc3)
+3dc3: 2d 2d 67 6c 6f 62 6f 66 66 00 ; src/darwin-arm64/transport.0:813
+; tr_proto: (vaddr 0x100003dcd)
+3dcd: 2d 2d 70 72 6f 74 6f 00 ; src/darwin-arm64/transport.0:815
+; tr_protocols: (vaddr 0x100003dd5)
+3dd5: 3d 68 74 74 70 2c 68 74 74 70 73 00 ; src/darwin-arm64/transport.0:817
+; tr_no_proxy: (vaddr 0x100003de1)
+3de1: 2d 2d 6e 6f 70 72 6f 78 79 00 ; src/darwin-arm64/transport.0:819
+; tr_all_hosts: (vaddr 0x100003deb)
+3deb: 2a 00 ; src/darwin-arm64/transport.0:821
+; tr_max_time: (vaddr 0x100003ded)
+3ded: 2d 2d 6d 61 78 2d 74 69 6d 65 00 ; src/darwin-arm64/transport.0:823
+; tr_curl_secs: (vaddr 0x100003df8)
+3df8: 31 32 30 00 ; src/darwin-arm64/transport.0:825
+; tr_data_arg: (vaddr 0x100003dfc)
+3dfc: 2d 2d 64 61 74 61 2d 62 69 6e 61 72 79 00 ; src/darwin-arm64/transport.0:827
+; tr_data_value: (vaddr 0x100003e0a)
+3e0a: 40 2d 00 ; src/darwin-arm64/transport.0:829
+; tr_header_arg: (vaddr 0x100003e0d)
+3e0d: 2d 2d 68 65 61 64 65 72 00 ; src/darwin-arm64/transport.0:831
+; tr_json_header: (vaddr 0x100003e16)
+3e16: 43 6f 6e 74 65 6e 74 2d 54 79 70 65 3a 20 61 70 ; src/darwin-arm64/transport.0:833
+3e26: 70 6c 69 63 61 74 69 6f 6e 2f 6a 73 6f 6e 00
+; tr_auth_header: (vaddr 0x100003e35)
+3e35: 40 2f 64 65 76 2f 66 64 2f 39 00 ; src/darwin-arm64/transport.0:835
+; tr_arg_end: (vaddr 0x100003e40)
+3e40: 2d 2d 00 ; src/darwin-arm64/transport.0:837
+; tr_base_env: (vaddr 0x100003e43)
+3e43: 4f 50 45 4e 41 49 5f 42 41 53 45 5f 55 52 4c 3d ; src/darwin-arm64/transport.0:839
+3e53: 00
+; tr_key_env: (vaddr 0x100003e54)
+3e54: 4f 50 45 4e 41 49 5f 41 50 49 5f 4b 45 59 3d 00 ; src/darwin-arm64/transport.0:841
+; tr_mem_name: (vaddr 0x100003e64)
+3e64: 70 69 2d 7a 65 72 6f 00 ; src/darwin-arm64/transport.0:843
+; tr_bearer: (vaddr 0x100003e6c)
+3e6c: 41 75 74 68 6f 72 69 7a 61 74 69 6f 6e 3a 20 42 ; src/darwin-arm64/transport.0:845
+3e7c: 65 61 72 65 72 20 00
+; tr_linefeed: (vaddr 0x100003e83)
+3e83: 0a 00 ; src/darwin-arm64/transport.0:847
+; tr_shell_failed: (vaddr 0x100003e85)
+3e85: 0a 5b 63 6f 6d 6d 61 6e 64 20 66 61 69 6c 65 64 ; src/darwin-arm64/transport.0:849
+3e95: 5d 0a 00
+; tr_shell_timeout: (vaddr 0x100003e98)
+3e98: 0a 5b 63 6f 6d 6d 61 6e 64 20 74 69 6d 65 64 20 ; src/darwin-arm64/transport.0:851
+3ea8: 6f 75 74 5d 0a 00
+; tr_shell_truncated: (vaddr 0x100003eae)
+3eae: 0a 5b 6f 75 74 70 75 74 20 74 72 75 6e 63 61 74 ; src/darwin-arm64/transport.0:853
+3ebe: 65 64 5d 0a 00
+; tr_fail_http: (vaddr 0x100003ec3)
+3ec3: 2d 2d 66 61 69 6c 00 ; src/darwin-arm64/transport.0:863
+; tr_tmp_prefix: (vaddr 0x100003eca)
+3eca: 2f 74 6d 70 2f 70 69 2d 7a 65 72 6f 2d 00 ; src/darwin-arm64/transport.0:865
+
+; .bss
+; envp: (vaddr 0x100004000)
+; src/darwin-arm64/cli.0:274: 8 zero-filled bytes at 0x100004000
+; model: (vaddr 0x100004008)
+; src/darwin-arm64/cli.0:276: 8 zero-filled bytes at 0x100004008
+; url: (vaddr 0x100004010)
+; src/darwin-arm64/cli.0:278: 8 zero-filled bytes at 0x100004010
+; system: (vaddr 0x100004018)
+; src/darwin-arm64/cli.0:280: 8 zero-filled bytes at 0x100004018
+; jsonmode: (vaddr 0x100004020)
+; src/darwin-arm64/cli.0:282: 4 zero-filled bytes at 0x100004020
+; turns: (vaddr 0x100004024)
+; src/darwin-arm64/cli.0:284: 4 zero-filled bytes at 0x100004024
+; cursor: (vaddr 0x100004028)
+; src/darwin-arm64/cli.0:286: 8 zero-filled bytes at 0x100004028
+; toolname: (vaddr 0x100004030)
+; src/darwin-arm64/cli.0:288: 128 zero-filled bytes at 0x100004030
+; cli_input: (vaddr 0x1000040b0)
+; src/darwin-arm64/cli.0:290: 65536 zero-filled bytes at 0x1000040b0
+; cli_chunk: (vaddr 0x1000140b0)
+; src/darwin-arm64/cli.0:292: 4096 zero-filled bytes at 0x1000140b0
+; body: (vaddr 0x1000150b0)
+; src/darwin-arm64/core.0:371: 4194304 zero-filled bytes at 0x1000150b0
+; body_end: (vaddr 0x1004150b0)
+; src/darwin-arm64/core.0:373: 4 zero-filled bytes at 0x1004150b0
+; scratch: (vaddr 0x1004150b4)
+; src/darwin-arm64/core.0:375: 2097153 zero-filled bytes at 0x1004150b4
+; tl_path: (vaddr 0x1006150b5)
+; src/darwin-arm64/tools.0:635: 4096 zero-filled bytes at 0x1006150b5
+; tl_block: (vaddr 0x1006160b5)
+; tl_content: (vaddr 0x1006160b5)
+; src/darwin-arm64/tools.0:638: 1048576 zero-filled bytes at 0x1006160b5
+; tl_result: (vaddr 0x1007160b5)
+; tl_old: (vaddr 0x1007160b5)
+; src/darwin-arm64/tools.0:641: 1048576 zero-filled bytes at 0x1007160b5
+; tl_prefix: (vaddr 0x1008160b5)
+; src/darwin-arm64/tools.0:643: 4194304 zero-filled bytes at 0x1008160b5
+; tr_emptyenv: (vaddr 0x100c160b5)
+; src/darwin-arm64/transport.0:855: 8 zero-filled bytes at 0x100c160b5
+; tr_discard: (vaddr 0x100c160bd)
+; src/darwin-arm64/transport.0:857: 4096 zero-filled bytes at 0x100c160bd
+; tl_file: (vaddr 0x100c170bd)
+; tr_output: (vaddr 0x100c170bd)
+; src/darwin-arm64/transport.0:860: 2097280 zero-filled bytes at 0x100c170bd
+; tr_tmp: (vaddr 0x100e1713d)
+; src/darwin-arm64/transport.0:867: 24 zero-filled bytes at 0x100e1713d
+3ed8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ; Padding to __LINKEDIT
+3ee8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3ef8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f08: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f18: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f28: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f38: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f48: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f58: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f68: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f78: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f88: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3f98: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3fa8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3fb8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3fc8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3fd8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3fe8: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+3ff8: 00 00 00 00 00 00 00 00
+4000: 00 00 00 00 20 00 00 00 38 00 00 00 38 00 00 00 ; Chained fixups
+4010: 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00
+4020: 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+4030: 00 00 00 00 00 00 00 00
+4038: 00 00 00 00 00 00 00 00 ; Exports trie

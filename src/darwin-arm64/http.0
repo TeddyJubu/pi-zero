@@ -1,0 +1,631 @@
+; pi-zero | Darwin arm64 | http
+; x12 URL, x11 JSON. Fall back before connect only: do not replay a POST.
+sendrequest:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+sendrequest_body:
+0a8f1ff8                          ; str x10, [x24, #-8]!
+ea0318aa                          ; mov x10, x24
+098f1ff8                          ; str x9, [x24, #-8]!
+148f1ff8                          ; str x20, [x24, #-8]!
+158f1ff8                          ; str x21, [x24, #-8]!
+168f1ff8                          ; str x22, [x24, #-8]!
+178f1ff8                          ; str x23, [x24, #-8]!
+18c301f1                          ; subs x24, x24, #0x70
+f4030caa                          ; mov x20, x12
+f5030baa                          ; mov x21, x11
+0c000010 @tr_base_env             ; adr x12, tr_base_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b4 @http_url                ; cbz x6, http_url
+0c000010 @tr_key_env              ; adr x12, tr_key_env
+00000094 @tr_getenv               ; bl tr_getenv
+060000b5 @http_fallback           ; cbnz x6, http_fallback
+http_url:
+ec0314aa                          ; mov x12, x20
+0b000010 @http_prefix             ; adr x11, http_prefix
+http_prefix_byte:
+79014038                          ; ldurb w25, [x11]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @http_port               ; cbz w25, http_port
+d91c0053                          ; uxtb w25, w6
+9a014038                          ; ldurb w26, [x12]
+3f031a6b                          ; cmp w25, w26
+01000054 @http_fallback           ; b.ne http_fallback
+6b0500b1                          ; adds x11, x11, #1
+8c0500b1                          ; adds x12, x12, #1
+00000014 @http_prefix_byte        ; b http_prefix_byte
+http_port:
+4c011cf8                          ; stur x12, [x10, #-0x40]
+e6031f2a                          ; mov w6, wzr
+e7031f2a                          ; mov w7, wzr
+http_port_byte:
+88014038                          ; ldurb w8, [x12]
+08c10071                          ; subs w8, w8, #0x30
+1f250071                          ; cmp w8, #9
+08000054 @http_port_end           ; b.hi http_port_end
+e7040031                          ; adds w7, w7, #1
+ff140071                          ; cmp w7, #5
+08000054 @http_fallback           ; b.hi http_fallback
+5a018052                          ; mov w26, #0xa
+c67c1a1b                          ; mul w6, w6, w26
+c600082b                          ; adds w6, w6, w8
+8c0500b1                          ; adds x12, x12, #1
+00000014 @http_port_byte          ; b http_port_byte
+http_port_end:
+07000034 @http_fallback           ; cbz w7, http_fallback
+06000034 @http_fallback           ; cbz w6, http_fallback
+fcff9f52                          ; mov w28, #0xffff
+df001c6b                          ; cmp w6, w28
+08000054 @http_fallback           ; b.hi http_fallback
+99014038                          ; ldurb w25, [x12]
+3fbf0071                          ; cmp w25, #0x2f
+01000054 @http_fallback           ; b.ne http_fallback
+47811bf8                          ; stur x7, [x10, #-0x48]
+4c011df8                          ; stur x12, [x10, #-0x30]
+c604c05a                          ; rev16 w6, w6
+19428052                          ; mov w25, #0x210
+59011a78                          ; sturh w25, [x10, #-0x60]
+46211a78                          ; sturh w6, [x10, #-0x5e]
+f90f8052                          ; mov w25, #0x7f
+1920a072                          ; movk w25, #0x100, lsl #16
+59411ab8                          ; stur w25, [x10, #-0x5c]
+5f811af8                          ; stur xzr, [x10, #-0x58]
+e7031f2a                          ; mov w7, wzr
+http_target_byte:
+9b01078b                          ; add x27, x12, x7
+79034038                          ; ldurb w25, [x27]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0853                          ; lsl w25, w6, #0x18
+19000034 @http_target_end         ; cbz w25, http_target_end
+d91c0053                          ; uxtb w25, w6
+3f870071                          ; cmp w25, #0x21
+03000054 @http_fallback           ; b.lo http_fallback
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @http_fallback           ; b.hi http_fallback
+3f8f0071                          ; cmp w25, #0x23
+00000054 @http_fallback           ; b.eq http_fallback
+3f730171                          ; cmp w25, #0x5c
+00000054 @http_fallback           ; b.eq http_fallback
+e70400b1                          ; adds x7, x7, #1
+ff0840f1                          ; cmp x7, #2, lsl #12
+09000054 @http_target_byte        ; b.ls http_target_byte
+00000014 @http_fallback           ; b http_fallback
+http_target_end:
+47811cf8                          ; stur x7, [x10, #-0x38]
+ec0315aa                          ; mov x12, x21
+00000094 @strlen                  ; bl strlen
+46011bf8                          ; stur x6, [x10, #-0x50]
+00000094 @http_now                ; bl http_now
+df0000f1                          ; cmp x6, #0
+04000054 @http_fail_early         ; b.mi http_fail_early
+1c989ad2                          ; mov x28, #0xd4c0
+3c00a0f2                          ; movk x28, #1, lsl #16
+d7001c8b                          ; add x23, x6, x28
+4c008052                          ; mov w12, #2
+2b008052                          ; mov w11, #1
+e8031f2a                          ; mov w8, wzr
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+300c80d2                          ; mov x16, #0x61
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @http_fail_early         ; b.mi http_fail_early
+f603062a                          ; mov w22, w6
+; Configure the socket before connect: nonblocking, close-on-exec, no SIGPIPE.
+e00316aa                          ; mov x0, x22
+810080d2                          ; mov x1, #4
+820080d2                          ; mov x2, #4
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+02000054 @http_fail               ; b.hs http_fail
+e00316aa                          ; mov x0, x22
+410080d2                          ; mov x1, #2
+220080d2                          ; mov x2, #1
+900b80d2                          ; mov x16, #0x5c
+011000d4                          ; svc #0x80
+02000054 @http_fail               ; b.hs http_fail
+e00316aa                          ; mov x0, x22
+e1ff9fd2                          ; mov x1, #0xffff
+420482d2                          ; mov x2, #0x1022
+439101d1                          ; sub x3, x10, #0x64
+840080d2                          ; mov x4, #4
+250080d2                          ; mov x5, #1
+650000b9                          ; str w5, [x3]
+300d80d2                          ; mov x16, #0x69
+011000d4                          ; svc #0x80
+02000054 @http_fail               ; b.hs http_fail
+460119b8                          ; stur w6, [x10, #-0x70]
+ec03162a                          ; mov w12, w22
+4b8101d1                          ; sub x11, x10, #0x60
+08028052                          ; mov w8, #0x10
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+500c80d2                          ; mov x16, #0x62
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+06000034 @http_connected          ; cbz w6, http_connected
+df900031                          ; cmn w6, #0x24
+01000054 @http_fail               ; b.ne http_fail
+86008052                          ; mov w6, #4
+00000094 @http_wait               ; bl http_wait
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+ec03162a                          ; mov w12, w22
+ebff9f52                          ; mov w11, #0xffff
+e8008252                          ; mov w8, #0x1007
+4f8101d1                          ; sub x15, x10, #0x60
+4d9101d1                          ; sub x13, x10, #0x64
+99008052                          ; mov w25, #4
+59c119b8                          ; stur w25, [x10, #-0x64]
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+e3030faa                          ; mov x3, x15
+e4030daa                          ; mov x4, x13
+d00e80d2                          ; mov x16, #0x76
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+59015ab8                          ; ldur w25, [x10, #-0x60]
+19000035 @http_fail               ; cbnz w25, http_fail
+http_connected:
+0b000010 @http_post_text          ; adr x11, http_post_text
+a8008052                          ; mov w8, #5
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+4b015df8                          ; ldur x11, [x10, #-0x30]
+48815cf8                          ; ldur x8, [x10, #-0x38]
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+0b000010 @http_host_text          ; adr x11, http_host_text
+68038052                          ; mov w8, #0x1b
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+4b015cf8                          ; ldur x11, [x10, #-0x40]
+48815bf8                          ; ldur x8, [x10, #-0x48]
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+0b000010 @http_headers_text       ; adr x11, http_headers_text
+a8088052                          ; mov w8, #0x45
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+; Write decimal Content-Length backwards into the now unused sockaddr
+; and adjacent port locals (a uint64 needs at most 20 bytes).
+46015bf8                          ; ldur x6, [x10, #-0x50]
+4b4101d1                          ; sub x11, x10, #0x50
+ed030baa                          ; mov x13, x11
+47018052                          ; mov w7, #0xa
+http_decimal:
+e8031f2a                          ; mov w8, wzr
+d908c79a                          ; udiv x25, x6, x7
+289b079b                          ; msub x8, x25, x7, x6
+e60319aa                          ; mov x6, x25
+191d0053                          ; uxtb w25, w8
+39c30031                          ; adds w25, w25, #0x30
+281f40b3                          ; bfxil x8, x25, #0, #8
+6b0500f1                          ; subs x11, x11, #1
+68010038                          ; sturb w8, [x11]
+060000b5 @http_decimal            ; cbnz x6, http_decimal
+e8030daa                          ; mov x8, x13
+08010beb                          ; subs x8, x8, x11
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+0b000010 @http_crlf2              ; adr x11, http_crlf2
+88008052                          ; mov w8, #4
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+eb0315aa                          ; mov x11, x21
+48015bf8                          ; ldur x8, [x10, #-0x50]
+00000094 @http_send               ; bl http_send
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+14000090 @tr_output               ; adrp x20, tr_output
+94020091 @tr_output               ; add x20, x20, tr_output
+e9031f2a                          ; mov w9, wzr
+f5031f2a                          ; mov w21, wzr
+; Accumulate headers in the first 16 KiB and preserve partial terminators.
+http_header_read:
+8b02098b                          ; add x11, x20, x9
+08008852                          ; mov w8, #0x4000
+0801096b                          ; subs w8, w8, w9
+00000054 @http_fail               ; b.eq http_fail
+00000094 @http_recv               ; bl http_recv
+df000071                          ; cmp w6, #0
+0d000054 @http_fail               ; b.le http_fail
+290106ab                          ; adds x9, x9, x6
+http_header_scan:
+a6120091                          ; add x6, x21, #4
+df0009eb                          ; cmp x6, x9
+08000054 @http_header_read        ; b.hi http_header_read
+9b02158b                          ; add x27, x20, x21
+790340b8                          ; ldur w25, [x27]
+bc418152                          ; mov w28, #0xa0d
+bc41a172                          ; movk w28, #0xa0d, lsl #16
+3f031c6b                          ; cmp w25, w28
+00000054 @http_header_found       ; b.eq http_header_found
+b50600b1                          ; adds x21, x21, #1
+00000014 @http_header_scan        ; b http_header_scan
+http_header_found:
+f50306aa                          ; mov x21, x6
+ec0314aa                          ; mov x12, x20
+8b02158b                          ; add x11, x20, x21
+00000094 @http_status             ; bl http_status
+df0800b1                          ; cmn x6, #2
+00000054 @http_fail               ; b.eq http_fail
+8b02158b                          ; add x11, x20, x21
+290115eb                          ; subs x9, x9, x21
+f50306aa                          ; mov x21, x6
+ec0314aa                          ; mov x12, x20
+e70309aa                          ; mov x7, x9
+070000b4 @http_copy_done          ; cbz x7, http_copy_done
+http_copy_next:
+79154038                          ; ldrb w25, [x11], #1
+99150038                          ; strb w25, [x12], #1
+e70400f1                          ; subs x7, x7, #1
+01000054 @http_copy_next          ; b.ne http_copy_next
+http_copy_done:
+http_body_read:
+3f0115eb                          ; cmp x9, x21
+08000054 @http_fail               ; b.hi http_fail
+8b02098b                          ; add x11, x20, x9
+0804a052                          ; mov w8, #0x200000
+0801096b                          ; subs w8, w8, w9
+00000054 @http_body_probe         ; b.eq http_body_probe
+00000094 @http_recv               ; bl http_recv
+df000071                          ; cmp w6, #0
+04000054 @http_fail               ; b.mi http_fail
+00000054 @http_body_eof           ; b.eq http_body_eof
+290106ab                          ; adds x9, x9, x6
+00000014 @http_body_read          ; b http_body_read
+http_body_probe:
+4b9101d1                          ; sub x11, x10, #0x64
+28008052                          ; mov w8, #1
+00000094 @http_recv               ; bl http_recv
+06000035 @http_fail               ; cbnz w6, http_fail
+http_body_eof:
+bf0600b1                          ; cmn x21, #1
+00000054 @http_good               ; b.eq http_good
+3f0115eb                          ; cmp x9, x21
+01000054 @http_fail               ; b.ne http_fail
+http_good:
+9b02098b                          ; add x27, x20, x9
+7f030038                          ; sturb wzr, [x27]
+ec03162a                          ; mov w12, w22
+00000094 @tr_close                ; bl tr_close
+e60314aa                          ; mov x6, x20
+00000014 @http_return             ; b http_return
+http_fail:
+ec03162a                          ; mov w12, w22
+00000094 @tr_close                ; bl tr_close
+http_fail_early:
+e6031f2a                          ; mov w6, wzr
+http_return:
+18c301b1                          ; adds x24, x24, #0x70
+178740f8                          ; ldr x23, [x24], #8
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+098740f8                          ; ldr x9, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+http_fallback:
+ec0314aa                          ; mov x12, x20
+eb0315aa                          ; mov x11, x21
+18c301b1                          ; adds x24, x24, #0x70
+178740f8                          ; ldr x23, [x24], #8
+168740f8                          ; ldr x22, [x24], #8
+158740f8                          ; ldr x21, [x24], #8
+148740f8                          ; ldr x20, [x24], #8
+098740f8                          ; ldr x9, [x24], #8
+0a8740f8                          ; ldr x10, [x24], #8
+00000014 @post                    ; b post
+
+; Monotonic milliseconds. Divide ticks by ticks/ms, avoiding uptime overflow.
+http_now:
+19e03bd5                          ; mrs x25, cntfrq_el0
+df3f03d5                          ; isb
+46e03bd5                          ; mrs x6, cntvct_el0
+1a7d80d2                          ; mov x26, #1000
+390bda9a                          ; udiv x25, x25, x26
+c608d99a                          ; udiv x6, x6, x25
+c0035fd6                          ; ret
+
+; x23 is one 120 s deadline shared by connect, send, receive, and retries.
+http_wait:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_wait_body:
+0b8f1ff8                          ; str x11, [x24, #-8]!
+088f1ff8                          ; str x8, [x24, #-8]!
+464119b8                          ; stur w6, [x10, #-0x6c]
+http_wait_again:
+00000094 @http_now                ; bl http_now
+df0000f1                          ; cmp x6, #0
+04000054 @http_wait_bad           ; b.mi http_wait_bad
+e80317aa                          ; mov x8, x23
+080106eb                          ; subs x8, x8, x6
+0d000054 @http_wait_bad           ; b.le http_wait_bad
+4cc101d1                          ; sub x12, x10, #0x70
+2b008052                          ; mov w11, #1
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+d01c80d2                          ; mov x16, #0xe6
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @http_wait_again         ; b.eq http_wait_again
+df000071                          ; cmp w6, #0
+0c000054 @http_wait_done          ; b.gt http_wait_done
+http_wait_bad:
+06008012                          ; mov w6, #-1
+http_wait_done:
+088740f8                          ; ldr x8, [x24], #8
+0b8740f8                          ; ldr x11, [x24], #8
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+http_send:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_send_body:
+080000b4 @http_send_done          ; cbz x8, http_send_done
+86008052                          ; mov w6, #4
+00000094 @http_wait               ; bl http_wait
+df000071                          ; cmp w6, #0
+04000054 @http_io_bad             ; b.mi http_io_bad
+ec03162a                          ; mov w12, w22
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+900080d2                          ; mov x16, #4
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df0000f1                          ; cmp x6, #0
+0d000054 @http_send_check         ; b.le http_send_check
+6b0106ab                          ; adds x11, x11, x6
+080106eb                          ; subs x8, x8, x6
+00000014 @http_send_body          ; b http_send_body
+http_send_check:
+df100031                          ; cmn w6, #4
+00000054 @http_send_body          ; b.eq http_send_body
+df8c0031                          ; cmn w6, #0x23
+00000054 @http_send_body          ; b.eq http_send_body
+00000014 @http_io_bad             ; b http_io_bad
+http_send_done:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+http_recv:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_recv_body:
+26008052                          ; mov w6, #1
+00000094 @http_wait               ; bl http_wait
+df000071                          ; cmp w6, #0
+04000054 @http_io_bad             ; b.mi http_io_bad
+ec03162a                          ; mov w12, w22
+e0030caa                          ; mov x0, x12
+e1030baa                          ; mov x1, x11
+e20308aa                          ; mov x2, x8
+700080d2                          ; mov x16, #3
+011000d4                          ; svc #0x80
+063480da                          ; cneg x6, x0, hs
+df100031                          ; cmn w6, #4
+00000054 @http_recv_body          ; b.eq http_recv_body
+df8c0031                          ; cmn w6, #0x23
+00000054 @http_recv_body          ; b.eq http_recv_body
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+http_io_bad:
+06008012                          ; mov w6, #-1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+; Content-Length, -1 for close-delimited, -2 for invalid/unsupported framing.
+http_status:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_status_body:
+e6030baa                          ; mov x6, x11
+c6000ceb                          ; subs x6, x6, x12
+df4000f1                          ; cmp x6, #0x10
+03000054 @http_status_bad         ; b.lo http_status_bad
+990140b8                          ; ldur w25, [x12]
+1c898a52                          ; mov w28, #0x5448
+9c0aaa72                          ; movk w28, #0x5054, lsl #16
+3f031c6b                          ; cmp w25, w28
+01000054 @http_status_bad         ; b.ne http_status_bad
+864140b8                          ; ldur w6, [x12, #4]
+faff9f52                          ; mov w26, #0xffff
+fadfbf72                          ; movk w26, #0xfeff, lsl #16
+c6001a0a                          ; and w6, w6, w26
+fc258652                          ; mov w28, #0x312f
+dc05a672                          ; movk w28, #0x302e, lsl #16
+df001c6b                          ; cmp w6, w28
+01000054 @http_status_bad         ; b.ne http_status_bad
+99814078                          ; ldurh w25, [x12, #8]
+1c448652                          ; mov w28, #0x3220
+3f031c6b                          ; cmp w25, w28
+01000054 @http_status_bad         ; b.ne http_status_bad
+86a14038                          ; ldurb w6, [x12, #0xa]
+c6c00071                          ; subs w6, w6, #0x30
+df240071                          ; cmp w6, #9
+08000054 @http_status_bad         ; b.hi http_status_bad
+86b14038                          ; ldurb w6, [x12, #0xb]
+c6c00071                          ; subs w6, w6, #0x30
+df240071                          ; cmp w6, #9
+08000054 @http_status_bad         ; b.hi http_status_bad
+8c3100b1                          ; adds x12, x12, #0xc
+99014038                          ; ldurb w25, [x12]
+3f830071                          ; cmp w25, #0x20
+00000054 @http_status_line        ; b.eq http_status_line
+99014038                          ; ldurb w25, [x12]
+3f370071                          ; cmp w25, #0xd
+01000054 @http_status_bad         ; b.ne http_status_bad
+http_status_line:
+0e008092                          ; mov x14, #-1
+http_reason_byte:
+99014038                          ; ldurb w25, [x12]
+3f370071                          ; cmp w25, #0xd
+00000054 @http_reason_end         ; b.eq http_reason_end
+99014038                          ; ldurb w25, [x12]
+3f2b0071                          ; cmp w25, #0xa
+00000054 @http_status_bad         ; b.eq http_status_bad
+8c0500b1                          ; adds x12, x12, #1
+00000014 @http_reason_byte        ; b http_reason_byte
+http_reason_end:
+99114038                          ; ldurb w25, [x12, #1]
+3f2b0071                          ; cmp w25, #0xa
+01000054 @http_status_bad         ; b.ne http_status_bad
+8d090091                          ; add x13, x12, #2
+http_field:
+a6090091                          ; add x6, x13, #2
+df000beb                          ; cmp x6, x11
+00000054 @http_status_ok          ; b.eq http_status_ok
+08000054 @http_status_bad         ; b.hi http_status_bad
+e8030daa                          ; mov x8, x13
+http_field_name:
+19014038                          ; ldurb w25, [x8]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3feb0071                          ; cmp w25, #0x3a
+00000054 @http_field_colon        ; b.eq http_field_colon
+3f870071                          ; cmp w25, #0x21
+03000054 @http_status_bad         ; b.lo http_status_bad
+3ffb0171                          ; cmp w25, #0x7e
+08000054 @http_status_bad         ; b.hi http_status_bad
+080500b1                          ; adds x8, x8, #1
+00000014 @http_field_name         ; b http_field_name
+http_field_colon:
+e70308aa                          ; mov x7, x8
+e7000deb                          ; subs x7, x7, x13
+00000054 @http_status_bad         ; b.eq http_status_bad
+0f050091                          ; add x15, x8, #1
+http_field_value:
+f9014038                          ; ldurb w25, [x15]
+261f40b3                          ; bfxil x6, x25, #0, #8
+d91c0053                          ; uxtb w25, w6
+3f370071                          ; cmp w25, #0xd
+00000054 @http_field_end          ; b.eq http_field_end
+3f2b0071                          ; cmp w25, #0xa
+00000054 @http_status_bad         ; b.eq http_status_bad
+ef0500b1                          ; adds x15, x15, #1
+00000014 @http_field_value        ; b http_field_value
+http_field_end:
+f9114038                          ; ldurb w25, [x15, #1]
+3f2b0071                          ; cmp w25, #0xa
+01000054 @http_status_bad         ; b.ne http_status_bad
+ff4400f1                          ; cmp x7, #0x11
+01000054 @http_length_name        ; b.ne http_length_name
+ec030daa                          ; mov x12, x13
+06000010 @http_transfer_name      ; adr x6, http_transfer_name
+00000094 @http_ieq                ; bl http_ieq
+06000035 @http_status_bad         ; cbnz w6, http_status_bad
+00000014 @http_next_field         ; b http_next_field
+http_length_name:
+ff3800f1                          ; cmp x7, #0xe
+01000054 @http_next_field         ; b.ne http_next_field
+ec030daa                          ; mov x12, x13
+06000010 @http_content_name       ; adr x6, http_content_name
+00000094 @http_ieq                ; bl http_ieq
+06000034 @http_next_field         ; cbz w6, http_next_field
+df0500b1                          ; cmn x14, #1
+01000054 @http_status_bad         ; b.ne http_status_bad
+0c050091                          ; add x12, x8, #1
+00000094 @http_ows                ; bl http_ows
+f3030caa                          ; mov x19, x12
+ee031f2a                          ; mov w14, wzr
+http_length_digit:
+86014038                          ; ldurb w6, [x12]
+c6c00071                          ; subs w6, w6, #0x30
+df240071                          ; cmp w6, #9
+08000054 @http_length_end         ; b.hi http_length_end
+5a018052                          ; mov w26, #0xa
+ce7d1a1b                          ; mul w14, w14, w26
+ce01062b                          ; adds w14, w14, w6
+df014871                          ; cmp w14, #0x200, lsl #12
+08000054 @http_status_bad         ; b.hi http_status_bad
+8c0500b1                          ; adds x12, x12, #1
+00000014 @http_length_digit       ; b http_length_digit
+http_length_end:
+9f0113eb                          ; cmp x12, x19
+00000054 @http_status_bad         ; b.eq http_status_bad
+00000094 @http_ows                ; bl http_ows
+9f010feb                          ; cmp x12, x15
+01000054 @http_status_bad         ; b.ne http_status_bad
+http_next_field:
+ed090091                          ; add x13, x15, #2
+00000014 @http_field              ; b http_field
+http_status_ok:
+e6030eaa                          ; mov x6, x14
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+http_status_bad:
+26008092                          ; mov x6, #-2
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+http_ows:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_ows_body:
+99014038                          ; ldurb w25, [x12]
+3f830071                          ; cmp w25, #0x20
+00000054 @http_ows_skip           ; b.eq http_ows_skip
+99014038                          ; ldurb w25, [x12]
+3f270071                          ; cmp w25, #9
+01000054 @http_ows_done           ; b.ne http_ows_done
+http_ows_skip:
+8c0500b1                          ; adds x12, x12, #1
+00000014 @http_ows_body           ; b http_ows_body
+http_ows_done:
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+http_ieq:
+1e8f1ff8                          ; str x30, [x24, #-8]!
+http_ieq_body:
+99014038                          ; ldurb w25, [x12]
+331f40b3                          ; bfxil x19, x25, #0, #8
+791e0053                          ; uxtb w25, w19
+1a048052                          ; mov w26, #0x20
+39031a2a                          ; orr w25, w25, w26
+331f40b3                          ; bfxil x19, x25, #0, #8
+791e0053                          ; uxtb w25, w19
+da004038                          ; ldurb w26, [x6]
+3f031a6b                          ; cmp w25, w26
+01000054 @http_ieq_no             ; b.ne http_ieq_no
+8c0500b1                          ; adds x12, x12, #1
+c60400b1                          ; adds x6, x6, #1
+e70400f1                          ; subs x7, x7, #1
+01000054 @http_ieq_body           ; b.ne http_ieq_body
+26008052                          ; mov w6, #1
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+http_ieq_no:
+e6031f2a                          ; mov w6, wzr
+1e8740f8                          ; ldr x30, [x24], #8
+c0035fd6                          ; ret
+
+http_prefix:
+.str "http://127.0.0.1:"
+http_post_text:
+.str "POST "
+http_host_text:
+.str " HTTP/1.0\r\nHost: 127.0.0.1:"
+http_headers_text:
+.str "\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "
+http_crlf2:
+.str "\r\n\r\n"
+http_content_name:
+.str "content-length"
+http_transfer_name:
+.str "transfer-encoding"

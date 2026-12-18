@@ -14,7 +14,9 @@ import time
 import unittest
 
 
-BIN = Path(__file__).resolve().parent.parent / "bin" / "pi-zero"
+import platform
+_default_bin = "pi-zero-darwin-arm64" if (platform.system() == "Darwin" and platform.machine() == "arm64") else "pi-zero"
+BIN = Path(os.environ.get("PI_ZERO_BIN", str(Path(__file__).resolve().parent.parent / "bin" / _default_bin)))
 ENDPOINT = "/mock/v1/chat/completions"
 TIMEOUT = 15
 
